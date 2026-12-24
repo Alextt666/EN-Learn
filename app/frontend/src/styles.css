@@ -661,6 +661,38 @@ label {
   line-height: 1.75;
 }
 
+.due-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  animation: slide-down 0.22s ease both;
+}
+
+.due-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+.due-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.due-row .chunk-en {
+  font-size: 13.5px;
+}
+
 .chunk-list {
   display: flex;
   flex-direction: column;
