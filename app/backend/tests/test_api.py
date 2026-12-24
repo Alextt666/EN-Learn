@@ -341,6 +341,28 @@ def test_recordings_older_than_three_days_are_cleaned(client):
     assert rid not in ids
 
 
+def test_switch_active_module(client):
+    _login(client)  # alex; active is G2 at this point in the suite
+    mods = client.get("/api/modules").json()["modules"]
+    d1 = next(m for m in mods if m["code"] == "D1")
+    r = client.post(f"/api/modules/{d1['id']}/activate")
+    assert r.status_code == 200
+
+    active = client.get("/api/modules/active").json()
+    assert active["module"]["code"] == "D1"
+    assert len(active["chunks"]) == 10
+
+    status = {m["code"]: m["status"] for m in client.get("/api/modules").json()["modules"]}
+    assert status["D1"] == "active"
+    assert status["G2"] == "planned"  # previous active goes back to planned
+    assert status["G1"] == "done"     # completed modules stay done
+
+    # switching back restores G2 as active
+    g2 = next(m for m in mods if m["code"] == "G2")
+    assert client.post(f"/api/modules/{g2['id']}/activate").status_code == 200
+    assert client.get("/api/modules/active").json()["module"]["code"] == "G2"
+
+
 def test_generate_audio_falls_back_to_kokoro(monkeypatch):
     from app import tts
 

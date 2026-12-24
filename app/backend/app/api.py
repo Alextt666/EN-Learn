@@ -337,6 +337,25 @@ def advance_module(user_id: int = Depends(current_uid)):
         return {"module": nxt}
 
 
+@protected.post("/modules/{module_id}/activate")
+def activate_module(module_id: int, user_id: int = Depends(current_uid)):
+    """Switch the current user's active module (previous active goes back to planned)."""
+    with db() as conn:
+        mod = conn.execute("SELECT id, code FROM modules WHERE id = ?", (module_id,)).fetchone()
+        if not mod:
+            raise HTTPException(status_code=404, detail="模块不存在")
+        conn.execute(
+            "UPDATE user_modules SET status = 'planned' WHERE user_id = ? AND status = 'active'",
+            (user_id,),
+        )
+        conn.execute(
+            "INSERT INTO user_modules(user_id, module_id, status) VALUES(?, ?, 'active') "
+            "ON CONFLICT(user_id, module_id) DO UPDATE SET status = 'active'",
+            (user_id, module_id),
+        )
+    return {"ok": True, "module_id": module_id, "code": mod["code"]}
+
+
 # -------------------------------------------------------------- review ----
 
 
