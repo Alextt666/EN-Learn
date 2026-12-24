@@ -31,8 +31,18 @@ def verify_password(password: str, stored: str) -> bool:
 
 
 def ensure_user_progress(conn, user_id: int, now: str | None = None) -> None:
-    """Give a user their own module statuses and card states for all chunks."""
+    """Give a user their own module statuses, order and card states for all chunks."""
     now = now or now_iso()
+    existing = {
+        r["module_id"]
+        for r in conn.execute(
+            "SELECT module_id FROM user_modules WHERE user_id = ?", (user_id,)
+        ).fetchall()
+    }
+    max_pos = conn.execute(
+        "SELECT COALESCE(MAX(position), 0) AS p FROM user_modules WHERE user_id = ?",
+        (user_id,),
+    ).fetchone()["p"]
     has_active = (
         conn.execute(
             "SELECT 1 FROM user_modules WHERE user_id = ? AND status = 'active' LIMIT 1",
@@ -41,19 +51,16 @@ def ensure_user_progress(conn, user_id: int, now: str | None = None) -> None:
         is not None
     )
     for m in conn.execute("SELECT id FROM modules ORDER BY week_no, id").fetchall():
-        exists = conn.execute(
-            "SELECT 1 FROM user_modules WHERE user_id = ? AND module_id = ?",
-            (user_id, m["id"]),
-        ).fetchone()
-        if exists:
+        if m["id"] in existing:
             continue
         status = "planned"
         if not has_active:
             status = "active"
             has_active = True
+        max_pos += 1
         conn.execute(
-            "INSERT INTO user_modules(user_id, module_id, status) VALUES(?,?,?)",
-            (user_id, m["id"], status),
+            "INSERT INTO user_modules(user_id, module_id, status, position) VALUES(?,?,?,?)",
+            (user_id, m["id"], status, max_pos),
         )
     conn.execute(
         """INSERT OR IGNORE INTO card_state(user_id, chunk_id, due)

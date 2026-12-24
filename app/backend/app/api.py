@@ -108,7 +108,7 @@ def _active_module(conn, user_id: int):
             FROM modules m
             JOIN user_modules um ON um.module_id = m.id AND um.user_id = ?
             WHERE um.status = 'active'
-            ORDER BY m.week_no, m.id LIMIT 1""",
+            ORDER BY um.position, m.id LIMIT 1""",
         (user_id,),
     ).fetchone()
 
@@ -166,7 +166,7 @@ def _next_module(conn, user_id: int):
            FROM modules m
            JOIN user_modules um ON um.module_id = m.id AND um.user_id = ?
            WHERE um.status = 'planned'
-           ORDER BY m.week_no, m.id LIMIT 1""",
+           ORDER BY um.position, m.id LIMIT 1""",
         (user_id,),
     ).fetchone()
     return dict(row) if row else None
@@ -186,7 +186,7 @@ def list_modules(user_id: int = Depends(current_uid)):
                   WHERE c.module_id = m.id AND c.archived = 0 AND cs.reps > 0) AS learned_count
                FROM modules m
                JOIN user_modules um ON um.module_id = m.id AND um.user_id = ?
-               ORDER BY m.week_no, m.id""",
+               ORDER BY um.position, m.id""",
             (user_id, user_id),
         ).fetchall()
     return {"modules": [_mod(r) for r in rows]}
@@ -354,6 +354,30 @@ def activate_module(module_id: int, user_id: int = Depends(current_uid)):
             (user_id, module_id),
         )
     return {"ok": True, "module_id": module_id, "code": mod["code"]}
+
+
+class ReorderIn(BaseModel):
+    module_ids: list[int]
+
+
+@protected.post("/modules/reorder")
+def reorder_modules(body: ReorderIn, user_id: int = Depends(current_uid)):
+    """Persist the current user's custom module order."""
+    with db() as conn:
+        owned = {
+            r["module_id"]
+            for r in conn.execute(
+                "SELECT module_id FROM user_modules WHERE user_id = ?", (user_id,)
+            ).fetchall()
+        }
+        if len(body.module_ids) != len(set(body.module_ids)) or set(body.module_ids) != owned:
+            raise HTTPException(status_code=400, detail="模块列表不匹配")
+        for idx, mid in enumerate(body.module_ids, 1):
+            conn.execute(
+                "UPDATE user_modules SET position = ? WHERE user_id = ? AND module_id = ?",
+                (idx, user_id, mid),
+            )
+    return {"ok": True}
 
 
 # -------------------------------------------------------------- review ----

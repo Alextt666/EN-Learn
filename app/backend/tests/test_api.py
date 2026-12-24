@@ -363,6 +363,36 @@ def test_switch_active_module(client):
     assert client.get("/api/modules/active").json()["module"]["code"] == "G2"
 
 
+def test_reorder_modules(client):
+    _login(client)  # active is G2, G1 done, D1 planned at this point
+    mods = client.get("/api/modules").json()["modules"]
+    original_ids = [m["id"] for m in mods]
+    d1 = next(m for m in mods if m["code"] == "D1")
+    g2 = next(m for m in mods if m["code"] == "G2")
+
+    # move D1 to the front
+    new_order = [d1["id"]] + [i for i in original_ids if i != d1["id"]]
+    assert client.post("/api/modules/reorder", json={"module_ids": new_order}).status_code == 200
+    ordered = client.get("/api/modules").json()["modules"]
+    assert ordered[0]["code"] == "D1"
+
+    # invalid payload (missing a module) is rejected
+    assert (
+        client.post("/api/modules/reorder", json={"module_ids": original_ids[:-1]}).status_code
+        == 400
+    )
+
+    # advancing follows the custom order: D1 is now the first planned module
+    r = client.post("/api/modules/next")
+    assert r.json()["module"]["code"] == "D1"
+    assert client.get("/api/modules/active").json()["module"]["code"] == "D1"
+
+    # restore G2 as active and put the default order back
+    assert client.post(f"/api/modules/{g2['id']}/activate").status_code == 200
+    assert client.post("/api/modules/reorder", json={"module_ids": original_ids}).status_code == 200
+    assert [m["id"] for m in client.get("/api/modules").json()["modules"]] == original_ids
+
+
 def test_generate_audio_falls_back_to_kokoro(monkeypatch):
     from app import tts
 

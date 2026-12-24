@@ -54,6 +54,7 @@ CREATE TABLE IF NOT EXISTS user_modules (
   user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   module_id INTEGER NOT NULL REFERENCES modules(id) ON DELETE CASCADE,
   status TEXT NOT NULL DEFAULT 'planned',
+  position INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (user_id, module_id)
 );
 
@@ -198,6 +199,26 @@ def init_db() -> None:
                 conn.execute(f"ALTER TABLE modules ADD COLUMN {col} TEXT NOT NULL DEFAULT ''")
         if "quiz_json" not in mod_cols:
             conn.execute("ALTER TABLE modules ADD COLUMN quiz_json TEXT NOT NULL DEFAULT '[]'")
+        um_cols = {r["name"] for r in conn.execute("PRAGMA table_info(user_modules)").fetchall()}
+        if "position" not in um_cols:
+            conn.execute("ALTER TABLE user_modules ADD COLUMN position INTEGER NOT NULL DEFAULT 0")
+            # initialize per-user order from the default roadmap (week_no)
+            users = [
+                r["user_id"]
+                for r in conn.execute("SELECT DISTINCT user_id FROM user_modules").fetchall()
+            ]
+            for u in users:
+                rows = conn.execute(
+                    """SELECT um.module_id FROM user_modules um
+                       JOIN modules m ON m.id = um.module_id
+                       WHERE um.user_id = ? ORDER BY m.week_no, m.id""",
+                    (u,),
+                ).fetchall()
+                for idx, r in enumerate(rows, 1):
+                    conn.execute(
+                        "UPDATE user_modules SET position = ? WHERE user_id = ? AND module_id = ?",
+                        (idx, u, r["module_id"]),
+                    )
 
 
 def get_setting(conn: sqlite3.Connection, key: str, default: str | None = None) -> str | None:
