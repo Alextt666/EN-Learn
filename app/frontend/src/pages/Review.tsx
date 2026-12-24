@@ -135,7 +135,6 @@ export default function Review() {
                     onClick={() => {
                       setCurrentIdx(i)
                       setRevealed(false)
-                      setPickerOpen(false)
                     }}
                   >
                     <span className="chip">{c.module_code}</span>
