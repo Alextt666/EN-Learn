@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { api } from './api'
+import { applyMode, getStoredMode, saveMode, type ResolvedTheme, type ThemeMode } from './theme'
 import Inbox from './pages/Inbox'
 import Login from './pages/Login'
 import ModuleDetail from './pages/ModuleDetail'
@@ -39,6 +40,58 @@ function BottomNav() {
   )
 }
 
+function SunIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+    </svg>
+  )
+}
+
+function MoonIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+    </svg>
+  )
+}
+
+function Topbar() {
+  const [mode, setMode] = useState<ThemeMode>(() => getStoredMode())
+  const [resolved, setResolved] = useState<ResolvedTheme>(() => applyMode(getStoredMode()))
+
+  useEffect(() => {
+    setResolved(applyMode(mode))
+    const mq = window.matchMedia?.('(prefers-color-scheme: dark)')
+    if (!mq) return
+    const onChange = () => {
+      if (mode === 'system') setResolved(applyMode('system'))
+    }
+    mq.addEventListener?.('change', onChange)
+    return () => mq.removeEventListener?.('change', onChange)
+  }, [mode])
+
+  const toggle = () => {
+    const next: ThemeMode = resolved === 'dark' ? 'light' : 'dark'
+    saveMode(next)
+    setMode(next)
+  }
+
+  const label = resolved === 'dark' ? '切换到浅色模式' : '切换到深色模式'
+  return (
+    <header className="topbar">
+      <Link to="/" className="topbar-brand">
+        <span className="topbar-logo">10</span>
+        <span>Speak10</span>
+      </Link>
+      <button className="theme-toggle" onClick={toggle} aria-label={label} title={label}>
+        {resolved === 'dark' ? <SunIcon /> : <MoonIcon />}
+      </button>
+    </header>
+  )
+}
+
 export default function App() {
   const [auth, setAuth] = useState<'loading' | 'in' | 'out'>('loading')
 
@@ -60,6 +113,7 @@ export default function App() {
 
   return (
     <div className="app-shell">
+      <Topbar />
       <Routes>
         <Route path="/" element={<Today />} />
         <Route path="/review" element={<Review />} />
