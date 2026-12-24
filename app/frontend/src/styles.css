@@ -27,6 +27,8 @@ html,
 body,
 #root {
   min-height: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -66,6 +68,16 @@ button {
   font: inherit;
   color: inherit;
   cursor: pointer;
+}
+
+/* Avoid iOS Safari double-tap zoom on controls */
+button,
+a,
+input,
+textarea,
+select,
+label {
+  touch-action: manipulation;
 }
 
 /* ---------- layout ---------- */
@@ -306,7 +318,8 @@ button {
   border-radius: var(--radius-sm);
   padding: 10px 12px;
   font: inherit;
-  font-size: 14px;
+  /* 16px prevents iOS Safari from auto-zooming when an input gets focus */
+  font-size: 16px;
   color: var(--ink);
   outline: none;
   transition: border-color 0.15s, box-shadow 0.15s;
