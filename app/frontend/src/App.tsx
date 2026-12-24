@@ -10,7 +10,9 @@ import More from './pages/More'
 import Progress from './pages/Progress'
 import Review from './pages/Review'
 import Today from './pages/Today'
+import Users from './pages/Users'
 import Weekly from './pages/Weekly'
+import type { User } from './types'
 
 const NAV = [
   { to: '/', label: '今日', icon: '🎧' },
@@ -57,7 +59,7 @@ function MoonIcon() {
   )
 }
 
-function Topbar() {
+function Topbar({ user }: { user: User | null }) {
   const [mode, setMode] = useState<ThemeMode>(() => getStoredMode())
   const [resolved, setResolved] = useState<ResolvedTheme>(() => applyMode(getStoredMode()))
 
@@ -85,21 +87,31 @@ function Topbar() {
         <span className="topbar-logo">10</span>
         <span>Speak10</span>
       </Link>
-      <button className="theme-toggle" onClick={toggle} aria-label={label} title={label}>
-        {resolved === 'dark' ? <SunIcon /> : <MoonIcon />}
-      </button>
+      <div className="topbar-right">
+        {user && <span className="topbar-user" title={user.is_admin ? '管理员' : '成员'}>{user.username}</span>}
+        <button className="theme-toggle" onClick={toggle} aria-label={label} title={label}>
+          {resolved === 'dark' ? <SunIcon /> : <MoonIcon />}
+        </button>
+      </div>
     </header>
   )
 }
 
 export default function App() {
   const [auth, setAuth] = useState<'loading' | 'in' | 'out'>('loading')
+  const [user, setUser] = useState<User | null>(null)
 
   useEffect(() => {
-    api('/auth/me')
-      .then(() => setAuth('in'))
+    api<{ ok: boolean; user: User }>('/auth/me')
+      .then((r) => {
+        setUser(r.user)
+        setAuth('in')
+      })
       .catch(() => setAuth('out'))
-    const onUnauthorized = () => setAuth('out')
+    const onUnauthorized = () => {
+      setUser(null)
+      setAuth('out')
+    }
     window.addEventListener('speak10:unauthorized', onUnauthorized)
     return () => window.removeEventListener('speak10:unauthorized', onUnauthorized)
   }, [])
@@ -113,7 +125,7 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <Topbar />
+      <Topbar user={user} />
       <Routes>
         <Route path="/" element={<Today />} />
         <Route path="/review" element={<Review />} />
@@ -123,6 +135,7 @@ export default function App() {
         <Route path="/modules" element={<Modules />} />
         <Route path="/modules/:id" element={<ModuleDetail />} />
         <Route path="/inbox" element={<Inbox />} />
+        <Route path="/users" element={<Users />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <BottomNav />

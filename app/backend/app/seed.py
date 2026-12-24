@@ -327,11 +327,10 @@ MODULES = [
 
 def _insert_chunks(conn, module_id: int, chunks, now: str) -> None:
     for pos, (en, zh, tip) in enumerate(chunks):
-        c = conn.execute(
+        conn.execute(
             "INSERT INTO chunks(module_id, position, en, zh, tip, created_at) VALUES(?,?,?,?,?,?)",
             (module_id, pos, en, zh, tip, now),
         )
-        conn.execute("INSERT INTO card_state(chunk_id, due) VALUES(?, ?)", (c.lastrowid, now))
 
 
 def seed_if_empty() -> None:

@@ -12,6 +12,7 @@ os.environ["DATA_DIR"] = _tmp
 os.environ["TTS_DIR"] = os.path.join(_tmp, "tts")
 os.environ["TTS_CDN_PREFIX"] = ""
 os.environ["APP_PASSWORD"] = "test-pass"
+os.environ["ADMIN_USERNAME"] = "alex"
 
 from fastapi.testclient import TestClient  # noqa: E402
 
@@ -24,9 +25,13 @@ def client():
         yield c
 
 
-def _login(client):
-    r = client.post("/api/auth/login", json={"password": "test-pass"})
+def _login(client, username="alex", password="test-pass", remember=True):
+    r = client.post(
+        "/api/auth/login",
+        json={"username": username, "password": password, "remember": remember},
+    )
     assert r.status_code == 200
+    return r
 
 
 def test_auth_required(client):
@@ -35,8 +40,8 @@ def test_auth_required(client):
 
 
 def test_login_wrong_password(client):
-    r = client.post("/api/auth/login", json={"password": "nope"})
-    assert r.status_code == 401
+    assert client.post("/api/auth/login", json={"username": "alex", "password": "nope"}).status_code == 401
+    assert client.post("/api/auth/login", json={"username": "nobody", "password": "test-pass"}).status_code == 401
 
 
 def test_full_learning_loop(client):
@@ -73,9 +78,12 @@ def test_full_learning_loop(client):
     assert r.json()["state"]["interval_days"] == 1.0
     assert r.json()["remaining"] == 10
 
-    # add + archive a chunk
+    # add + archive a chunk (admin only)
     mod_id = data["module"]["id"]
-    r = client.post(f"/api/modules/{mod_id}/chunks", json={"en": "Let me walk you through it.", "zh": "我来带你过一遍", "tip": "演示"})
+    r = client.post(
+        f"/api/modules/{mod_id}/chunks",
+        json={"en": "Let me walk you through it.", "zh": "我来带你过一遍", "tip": "演示"},
+    )
     assert r.status_code == 200
     new_id = r.json()["chunk"]["id"]
     assert client.delete(f"/api/chunks/{new_id}").status_code == 200
@@ -134,14 +142,14 @@ def test_full_learning_loop(client):
     )
     assert r.status_code == 400
 
-    # advance module
+    # advance module (per user)
     r = client.post("/api/modules/next")
     assert r.json()["module"]["code"] == "G2"
     active = client.get("/api/modules/active").json()
     assert active["module"]["code"] == "G2"
     assert len(active["chunks"]) == 10
 
-    # an old DB whose modules were seeded without chunks gets filled on startup
+    # an old DB whose modules were seeded without chunks gets filled
     from app.db import db
     from app.seed import seed_missing_chunks
 
@@ -196,42 +204,6 @@ def test_chunk_audio_redirects_to_cdn_when_not_local(client, monkeypatch):
     )
 
 
-def test_remember_login_cookie_and_renewal(client):
-    import time
-
-    from app import auth
-    from app.db import db
-
-    # remember=True → persistent cookie for 30 days
-    r = client.post("/api/auth/login", json={"password": "test-pass", "remember": True})
-    assert r.status_code == 200
-    sc = r.headers["set-cookie"]
-    assert "Max-Age=2592000" in sc
-    assert "HttpOnly" in sc
-
-    # remember=False → session cookie (no Max-Age)
-    r2 = client.post("/api/auth/login", json={"password": "test-pass", "remember": False})
-    assert r2.status_code == 200
-    assert "Max-Age" not in r2.headers["set-cookie"]
-
-    # token carries iat/exp/remember, exp is 30 days after iat
-    with db() as conn:
-        tok = auth.make_token(conn, remember=True)
-    payload = auth.verify_token(tok)
-    assert payload is not None
-    assert payload["remember"] is True
-    assert payload["exp"] - payload["iat"] == 30 * 86400
-
-    # an old "remember me" token gets renewed on the next authenticated request
-    with db() as conn:
-        old = auth.make_token(conn, remember=True, now=time.time() - 2 * 86400)
-    client.cookies.set(auth.COOKIE_NAME, old)
-    r3 = client.get("/api/today")
-    assert r3.status_code == 200
-    assert auth.COOKIE_NAME + "=" in r3.headers.get("set-cookie", "")
-    _login(client)  # restore the normal test cookie
-
-
 def test_material_audio_redirects_to_cdn(client, monkeypatch):
     _login(client)
     from app import tts
@@ -244,6 +216,100 @@ def test_material_audio_redirects_to_cdn(client, monkeypatch):
     assert r.headers["location"].startswith(
         "https://mojian-tos.mobgi.com/tos_beijing/magic_cut/client-mixed-shear/audio/20261224en/"
     )
+
+
+def test_remember_login_cookie_and_renewal(client):
+    import time
+
+    from app import auth
+    from app.db import db
+
+    # remember=True → persistent cookie for 30 days
+    r = _login(client, remember=True)
+    sc = r.headers["set-cookie"]
+    assert "Max-Age=2592000" in sc
+    assert "HttpOnly" in sc
+
+    # remember=False → session cookie (no Max-Age)
+    r2 = _login(client, remember=False)
+    assert "Max-Age" not in r2.headers["set-cookie"]
+
+    with db() as conn:
+        uid = conn.execute("SELECT id FROM users WHERE username = 'alex'").fetchone()["id"]
+        tok = auth.make_token(conn, uid, remember=True)
+    payload = auth.verify_token(tok)
+    assert payload is not None
+    assert payload["uid"] == uid
+    assert payload["remember"] is True
+    assert payload["exp"] - payload["iat"] == 30 * 86400
+
+    # an old "remember me" token gets renewed on the next authenticated request
+    with db() as conn:
+        old = auth.make_token(conn, uid, remember=True, now=time.time() - 2 * 86400)
+    client.cookies.clear()
+    client.cookies.set(auth.COOKIE_NAME, old)
+    r3 = client.get("/api/today")
+    assert r3.status_code == 200
+    assert auth.COOKIE_NAME + "=" in r3.headers.get("set-cookie", "")
+    client.cookies.clear()
+    _login(client)  # restore the normal test cookie
+
+
+def test_user_isolation_and_admin(client):
+    _login(client)  # admin alex
+
+    # create bob
+    r = client.post("/api/users", json={"username": "bob", "password": "bob123"})
+    assert r.status_code == 200
+    bob_id = r.json()["user"]["id"]
+    assert client.post("/api/users", json={"username": "bob", "password": "x123"}).status_code == 400
+
+    names = [u["username"] for u in client.get("/api/users").json()["users"]]
+    assert "alex" in names and "bob" in names
+
+    # bob logs in: own fresh progress
+    _login(client, "bob", "bob123")
+    me = client.get("/api/auth/me").json()["user"]
+    assert me["username"] == "bob" and me["is_admin"] == 0
+    # non-admin cannot manage users or edit content
+    assert client.get("/api/users").status_code == 403
+    assert client.post("/api/users", json={"username": "eve", "password": "eve123"}).status_code == 403
+
+    active = client.get("/api/modules/active").json()
+    assert active["module"]["code"] == "G1"
+    assert len(active["chunks"]) == 11
+    assert client.get("/api/today").json()["streak"] == 0
+    assert client.get("/api/progress").json()["stats"]["total_reviews"] == 0
+
+    # bob grades a card: only bob's progress changes
+    card = client.get("/api/review/queue").json()["cards"][0]
+    assert client.post(f"/api/review/{card['chunk_id']}", json={"grade": 2}).status_code == 200
+    assert client.get("/api/progress").json()["stats"]["total_reviews"] == 1
+    assert (
+        client.post(
+            f"/api/modules/{active['module']['id']}/chunks",
+            json={"en": "x", "zh": "x", "tip": ""},
+        ).status_code
+        == 403
+    )
+
+    # alex still has exactly 1 review (from the learning-loop test)
+    _login(client)
+    assert client.get("/api/progress").json()["stats"]["total_reviews"] == 1
+    alex_id = client.get("/api/auth/me").json()["user"]["id"]
+
+    # admin resets bob's password; old password stops working
+    assert client.patch(f"/api/users/{bob_id}", json={"password": "newpass"}).status_code == 200
+    assert client.post("/api/auth/login", json={"username": "bob", "password": "bob123"}).status_code == 401
+    _login(client, "bob", "newpass")
+    assert client.get("/api/auth/me").json()["user"]["username"] == "bob"
+
+    # admin cannot delete self; can delete bob
+    _login(client)
+    assert client.delete(f"/api/users/{alex_id}").status_code == 400
+    assert client.delete(f"/api/users/{bob_id}").status_code == 200
+    assert client.post("/api/auth/login", json={"username": "bob", "password": "newpass"}).status_code == 401
+    _login(client)
 
 
 def test_generate_audio_falls_back_to_kokoro(monkeypatch):

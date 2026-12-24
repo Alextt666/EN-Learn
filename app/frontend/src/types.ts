@@ -1,3 +1,12 @@
+export interface User {
+  id: number
+  username: string
+  is_admin: number
+  created_at?: string
+  modules_done?: number
+  reviews?: number
+}
+
 export interface Module {
   id: number
   code: string

@@ -4,7 +4,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import api
+from . import api, users
 from .config import APP_PASSWORD, FRONTEND_DIST
 from .content import sync_content_file
 from .db import init_db
@@ -19,6 +19,8 @@ async def lifespan(_app: FastAPI):
     if not sync_content_file():
         seed_if_empty()
         seed_missing_chunks()
+    users.ensure_admin_user()
+    users.ensure_all_users_progress()
     if APP_PASSWORD == "alex":
         print("NOTE: 正在使用默认密码 alex；公网部署建议用环境变量 APP_PASSWORD 覆盖")
     yield

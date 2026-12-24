@@ -10,6 +10,14 @@ CREATE TABLE IF NOT EXISTS settings (
   value TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS users (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  username TEXT NOT NULL UNIQUE,
+  password_hash TEXT NOT NULL,
+  is_admin INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS modules (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   code TEXT NOT NULL UNIQUE,
@@ -41,19 +49,29 @@ CREATE TABLE IF NOT EXISTS chunks (
   created_at TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS user_modules (
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  module_id INTEGER NOT NULL REFERENCES modules(id) ON DELETE CASCADE,
+  status TEXT NOT NULL DEFAULT 'planned',
+  PRIMARY KEY (user_id, module_id)
+);
+
 CREATE TABLE IF NOT EXISTS card_state (
-  chunk_id INTEGER PRIMARY KEY REFERENCES chunks(id) ON DELETE CASCADE,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  chunk_id INTEGER NOT NULL REFERENCES chunks(id) ON DELETE CASCADE,
   due TEXT NOT NULL,
   interval_days REAL NOT NULL DEFAULT 0,
   ease REAL NOT NULL DEFAULT 2.5,
   reps INTEGER NOT NULL DEFAULT 0,
   lapses INTEGER NOT NULL DEFAULT 0,
   last_review TEXT,
-  leech INTEGER NOT NULL DEFAULT 0
+  leech INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (user_id, chunk_id)
 );
 
 CREATE TABLE IF NOT EXISTS reviews (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL,
   chunk_id INTEGER NOT NULL REFERENCES chunks(id) ON DELETE CASCADE,
   grade INTEGER NOT NULL,
   reviewed_at TEXT NOT NULL,
@@ -62,17 +80,20 @@ CREATE TABLE IF NOT EXISTS reviews (
 );
 
 CREATE TABLE IF NOT EXISTS daily_logs (
-  date TEXT PRIMARY KEY,
+  user_id INTEGER NOT NULL,
+  date TEXT NOT NULL,
   listen INTEGER NOT NULL DEFAULT 0,
   chunks INTEGER NOT NULL DEFAULT 0,
   shadow INTEGER NOT NULL DEFAULT 0,
   speak INTEGER NOT NULL DEFAULT 0,
   completed INTEGER NOT NULL DEFAULT 0,
-  updated_at TEXT NOT NULL
+  updated_at TEXT NOT NULL,
+  PRIMARY KEY (user_id, date)
 );
 
 CREATE TABLE IF NOT EXISTS recordings (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL,
   kind TEXT NOT NULL,
   module_id INTEGER,
   week_no INTEGER,
@@ -85,6 +106,7 @@ CREATE TABLE IF NOT EXISTS recordings (
 
 CREATE TABLE IF NOT EXISTS inbox (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL,
   content TEXT NOT NULL,
   converted INTEGER NOT NULL DEFAULT 0,
   created_at TEXT NOT NULL
@@ -92,6 +114,7 @@ CREATE TABLE IF NOT EXISTS inbox (
 
 CREATE TABLE IF NOT EXISTS weekly_results (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL,
   week_no INTEGER NOT NULL,
   module_id INTEGER,
   date TEXT NOT NULL,
@@ -110,6 +133,11 @@ CREATE TABLE IF NOT EXISTS weekly_results (
   recording_id INTEGER,
   created_at TEXT NOT NULL
 );
+
+CREATE INDEX IF NOT EXISTS idx_reviews_user ON reviews(user_id);
+CREATE INDEX IF NOT EXISTS idx_recordings_user ON recordings(user_id);
+CREATE INDEX IF NOT EXISTS idx_inbox_user ON inbox(user_id);
+CREATE INDEX IF NOT EXISTS idx_weekly_user ON weekly_results(user_id);
 """
 
 
@@ -143,7 +171,23 @@ def db():
 
 def init_db() -> None:
     with db() as conn:
+        tables = {
+            r["name"]
+            for r in conn.execute("SELECT name FROM sqlite_master WHERE type = 'table'").fetchall()
+        }
+        if "card_state" in tables and "users" not in tables:
+            # v1 single-user schema → v2 multi-user: rebuild progress tables (clean start)
+            for t in (
+                "card_state",
+                "reviews",
+                "daily_logs",
+                "recordings",
+                "inbox",
+                "weekly_results",
+            ):
+                conn.execute(f"DROP TABLE IF EXISTS {t}")
         conn.executescript(SCHEMA)
+
         cols = {r["name"] for r in conn.execute("PRAGMA table_info(chunks)").fetchall()}
         if "audio_file" not in cols:
             conn.execute("ALTER TABLE chunks ADD COLUMN audio_file TEXT NOT NULL DEFAULT ''")

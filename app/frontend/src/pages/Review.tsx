@@ -51,7 +51,7 @@ export default function Review() {
         setReviewed((n) => n + 1)
         setDue(res.remaining)
         if (res.leech) {
-          setNotice('连续忘记 3 次，已归档这张卡')
+          setNotice('连续忘记 3 次，已从你的复习队列移出')
           window.setTimeout(() => setNotice(''), 2500)
         }
       } catch (e) {

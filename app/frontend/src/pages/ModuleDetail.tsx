@@ -2,12 +2,13 @@ import { useCallback, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api, del, post } from '../api'
 import { speakChunk } from '../hooks'
-import type { Chunk, Module } from '../types'
+import type { Chunk, Module, User } from '../types'
 
 export default function ModuleDetail() {
   const { id } = useParams()
   const [module, setModule] = useState<Module | null>(null)
   const [chunks, setChunks] = useState<Chunk[]>([])
+  const [isAdmin, setIsAdmin] = useState(false)
   const [error, setError] = useState('')
   const [en, setEn] = useState('')
   const [zh, setZh] = useState('')
@@ -16,9 +17,13 @@ export default function ModuleDetail() {
 
   const load = useCallback(async () => {
     try {
-      const r = await api<{ module: Module; chunks: Chunk[] }>(`/modules/${id}`)
+      const [r, me] = await Promise.all([
+        api<{ module: Module; chunks: Chunk[] }>(`/modules/${id}`),
+        api<{ user: User }>('/auth/me'),
+      ])
       setModule(r.module)
       setChunks(r.chunks)
+      setIsAdmin(me.user.is_admin === 1)
       setError('')
     } catch (e) {
       setError((e as Error).message)
@@ -131,24 +136,30 @@ export default function ModuleDetail() {
                 <button className="icon-btn" title="朗读" onClick={() => speakChunk(c.id, c.en)}>
                   🔊
                 </button>
-                <button className="icon-btn" title="归档" onClick={() => archive(c.id)}>
-                  🗑
-                </button>
+                {isAdmin && (
+                  <button className="icon-btn" title="归档" onClick={() => archive(c.id)}>
+                    🗑
+                  </button>
+                )}
               </div>
             </div>
           ))}
         </div>
       </div>
 
-      <form className="card stack" onSubmit={addChunk}>
-        <div className="goal-label">添加语块</div>
-        <input className="input" placeholder="英文整句，如 Let me walk you through it." value={en} onChange={(e) => setEn(e.target.value)} maxLength={300} />
-        <input className="input" placeholder="中文 / 场景" value={zh} onChange={(e) => setZh(e.target.value)} maxLength={300} />
-        <input className="input" placeholder="使用提示（可选）" value={tip} onChange={(e) => setTip(e.target.value)} maxLength={300} />
-        <button className="btn btn-primary" type="submit" disabled={!en.trim() || adding}>
-          {adding ? '添加中…' : '添加'}
-        </button>
-      </form>
+      {isAdmin ? (
+        <form className="card stack" onSubmit={addChunk}>
+          <div className="goal-label">添加语块</div>
+          <input className="input" placeholder="英文整句，如 Let me walk you through it." value={en} onChange={(e) => setEn(e.target.value)} maxLength={300} />
+          <input className="input" placeholder="中文 / 场景" value={zh} onChange={(e) => setZh(e.target.value)} maxLength={300} />
+          <input className="input" placeholder="使用提示（可选）" value={tip} onChange={(e) => setTip(e.target.value)} maxLength={300} />
+          <button className="btn btn-primary" type="submit" disabled={!en.trim() || adding}>
+            {adding ? '添加中…' : '添加'}
+          </button>
+        </form>
+      ) : (
+        <div className="muted small">语块和音频内容由管理员维护；你的复习进度独立记录。</div>
+      )}
     </div>
   )
 }

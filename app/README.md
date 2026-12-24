@@ -14,7 +14,8 @@
 | 复习 `/review` | 整句卡片看中文说英文，4 档自评（忘记/困难/良好/简单），简化 SM-2 调度，连续忘记 3 次自动归档 |
 | 周测 `/weekly` | 听 3 + 说 8（60 秒录音 + 四项自评）+ 记 5 + 用 4（自动检测语块使用）= 20 分；判定后一键进入下一模块 |
 | 进度 `/progress` | 周测总分柱状图（通过线 14）、历史记录表、周测口语录音跨周对比 |
-| 模块 `/modules` | 领域模块地图（软件/硬件/AI/商务谈判），13 个模块均已预置 9–10 个语块，可查看、添加、归档语块 |
+| 模块 `/modules` | 领域模块地图（软件/硬件/AI/商务谈判），13 个模块均已预置 9–10 个语块，可查看语块；管理员可添加/归档 |
+| 用户管理 `/users` | 管理员添加用户、重置密码、删除账号；每个账号的打卡、复习、周测、录音、收件箱相互独立 |
 | 收件箱 `/inbox` | 记录“想说但不会说”的表达，标记已转化或删除 |
 
 ## 目录结构
@@ -68,7 +69,7 @@ npm install
 npm run dev
 ```
 
-打开 http://localhost:5173 ，密码是 `APP_PASSWORD`。`localhost` 属于安全上下文，麦克风录音可直接用。
+打开 http://localhost:5173 ，用户名 `alex`、密码 `APP_PASSWORD`（默认 `alex`）。`localhost` 属于安全上下文，麦克风录音可直接用。
 
 运行测试：
 
@@ -156,7 +157,9 @@ speak.example.com {
 
 | 变量 | 默认 | 说明 |
 |---|---|---|
-| `APP_PASSWORD` | `alex` | 登录密码，公网部署建议覆盖 |
+| `APP_PASSWORD` | `alex` | 首次启动创建默认管理员 `alex` 时使用的密码 |
+| `ADMIN_USERNAME` | `alex` | 默认管理员用户名（仅首次建库生效） |
+| `ADMIN_PASSWORD` | 同 `APP_PASSWORD` | 默认管理员密码（仅首次建库生效） |
 | `COOKIE_SECURE` | `0` | HTTPS 访问时设为 `1` |
 | `TTS_DIR` | `backend/tts_assets` | 本地生成/本地优先查找的音频目录 |
 | `TTS_CDN_ORIGIN` | `https://mojian-tos.mobgi.com/` | 音频 CDN 域名 |
@@ -175,7 +178,8 @@ speak.example.com {
 
 ## 数据与备份
 
-- SQLite：`data/app.db`（模块、语块、卡片状态、每日打卡、周测记录、收件箱）
+- SQLite：`data/app.db`（用户、模块、语块；卡片状态、每日打卡、周测、录音、收件箱按 `user_id` 隔离）
+- 多用户说明：内容（模块/语块/音频）全局共享；每个用户有自己的模块推进状态（`user_modules`）和卡片进度（`card_state`）。旧的单用户库启动时会自动迁移：进度类表重建（清空旧进度），管理员 `alex` 重新生成
 - 录音：`data/recordings/*.webm|m4a`
 - 预生成音频：本地 `backend/tts_assets/*.mp3|wav`（gitignore）+ TOS `audio/20261224en/`（线上播放源）
 - 迁移/备份：直接复制 `data/` 目录；内容以 `content.json` 为准

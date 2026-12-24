@@ -7,7 +7,7 @@ import time
 
 from fastapi import HTTPException, Request, Response
 
-from .config import APP_PASSWORD, COOKIE_SECURE, SESSION_DAYS, SESSION_RENEW_AFTER_SECONDS
+from .config import COOKIE_SECURE, SESSION_DAYS, SESSION_RENEW_AFTER_SECONDS
 from .db import db, get_setting, set_setting
 
 COOKIE_NAME = "session"
@@ -31,10 +31,14 @@ def _sign(secret: str, raw: str) -> str:
 
 
 def make_token(
-    conn, remember: bool = True, days: int = SESSION_DAYS, now: float | None = None
+    conn,
+    user_id: int,
+    remember: bool = True,
+    days: int = SESSION_DAYS,
+    now: float | None = None,
 ) -> str:
     iat = int(now if now is not None else time.time())
-    payload = {"iat": iat, "exp": iat + days * 86400, "remember": bool(remember)}
+    payload = {"uid": int(user_id), "iat": iat, "exp": iat + days * 86400, "remember": bool(remember)}
     raw = base64.urlsafe_b64encode(json.dumps(payload).encode()).decode()
     return f"{raw}.{_sign(_secret(conn), raw)}"
 
@@ -58,25 +62,30 @@ def verify_token(token: str) -> dict | None:
     return payload
 
 
-def check_password(password: str) -> bool:
-    return hmac.compare_digest(password.encode(), APP_PASSWORD.encode())
-
-
-def require_auth(request: Request, response: Response) -> None:
+def require_auth(request: Request, response: Response) -> dict:
     token = request.cookies.get(COOKIE_NAME)
     payload = verify_token(token) if token else None
-    if not payload:
+    if not payload or not payload.get("uid"):
         raise HTTPException(status_code=401, detail="未登录或登录已过期")
+    with db() as conn:
+        row = conn.execute(
+            "SELECT id, username, is_admin FROM users WHERE id = ?", (payload["uid"],)
+        ).fetchone()
+    if not row:
+        raise HTTPException(status_code=401, detail="账号不存在或已被删除")
+    user = dict(row)
+    request.state.user = user
     # "记住我" 会话：登录满 1 天后再次访问时自动续期，保持 30 天滚动有效
     if payload.get("remember", True):
         iat = int(payload.get("iat", 0))
         if iat and time.time() - iat > SESSION_RENEW_AFTER_SECONDS:
             with db() as conn:
-                set_session_cookie(response, conn, remember=True)
+                set_session_cookie(response, conn, user["id"], remember=True)
+    return user
 
 
-def set_session_cookie(response: Response, conn, remember: bool = True) -> None:
-    token = make_token(conn, remember=remember)
+def set_session_cookie(response: Response, conn, user_id: int, remember: bool = True) -> None:
+    token = make_token(conn, user_id, remember=remember)
     kwargs = dict(httponly=True, samesite="lax", secure=COOKIE_SECURE, path="/")
     if remember:
         # 持久化 cookie：关闭浏览器后仍保留 30 天

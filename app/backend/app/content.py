@@ -99,12 +99,9 @@ def sync_content_file() -> bool:
                         (zh, tip, pos, audio_file, existing[en]),
                     )
                 else:
-                    c = conn.execute(
+                    conn.execute(
                         "INSERT INTO chunks(module_id, position, en, zh, tip, audio_file, created_at) VALUES(?,?,?,?,?,?,?)",
                         (module_id, pos, en, zh, tip, audio_file, now),
-                    )
-                    conn.execute(
-                        "INSERT INTO card_state(chunk_id, due) VALUES(?, ?)", (c.lastrowid, now)
                     )
                 keep.add(en)
             # content.json is the source of truth: chunks removed locally get archived
