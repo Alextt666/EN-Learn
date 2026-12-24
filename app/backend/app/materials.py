@@ -7,14 +7,16 @@ naturally recycles the same language. Audio is generated locally with
 
 MATERIAL_SCRIPTS: dict[str, str] = {
     "G1": (
-        "Hi everyone, let me introduce myself. I'm Alex, a software engineer on the platform team. "
-        "I mostly work on backend services and internal tools. Right now I'm focused on a monitoring "
-        "system that helps our team catch production issues faster. My role is to design the data "
-        "pipeline and make sure the alerts are accurate. The tricky part is that we get a huge amount "
-        "of logs every day, so we have to filter out the noise. We're still at an early stage, and "
-        "we're testing it with two internal teams. Happy to go into more detail if that's useful. "
-        "Before I finish, could you tell me a bit about your team and what you're working on? "
-        "I'd love to find out where we can help each other."
+        "Hi, I'm Alex, a frontend engineer with about six years of experience. I'm currently at "
+        "Lingyizhihe, also known as Chuangliang, where I work on Magic Cut, a desktop video editor for "
+        "short dramas and ad creatives. I mostly work on Electron desktop apps and AI-powered creation "
+        "tools. Magic Cut is an Electron app that helps creators edit, preview and export videos in "
+        "batches. My role is to build the core editing interactions, like the multi-track timeline, "
+        "and keep it smooth when there are hundreds of media assets. The tricky part is keeping "
+        "performance and memory under control at the same time. I also write supporting Go and PHP "
+        "services, so I can debug across the client and the backend. Lately I've been working on AI "
+        "features like video generation and speech-to-text workflows. Happy to go into more detail if "
+        "that's useful. Could you tell me a bit about your team and what you're working on?"
     ),
     "G2": (
         "Okay, let's get started. Quick update from my side. I've finished the login refactor, and "

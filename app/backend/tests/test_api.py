@@ -42,12 +42,12 @@ def test_login_wrong_password(client):
 def test_full_learning_loop(client):
     _login(client)
 
-    # seeded active module with 9 chunks
+    # seeded active module with 11 personalized chunks
     r = client.get("/api/modules/active")
     assert r.status_code == 200
     data = r.json()
     assert data["module"]["code"] == "G1"
-    assert len(data["chunks"]) == 9
+    assert len(data["chunks"]) == 11
 
     # every module in the roadmap has content seeded
     mods = client.get("/api/modules").json()["modules"]
@@ -56,7 +56,7 @@ def test_full_learning_loop(client):
 
     # today + steps
     r = client.get("/api/today")
-    assert r.json()["due_count"] == 9
+    assert r.json()["due_count"] == 11
     for step in ("listen", "chunks", "shadow", "speak"):
         r = client.post("/api/today/step", json={"step": step})
         assert r.status_code == 200
@@ -65,13 +65,13 @@ def test_full_learning_loop(client):
 
     # review queue + grade one card
     queue = client.get("/api/review/queue").json()
-    assert queue["due"] == 9
+    assert queue["due"] == 11
     card = queue["cards"][0]
     assert len(card["previews"]) == 4
     r = client.post(f"/api/review/{card['chunk_id']}", json={"grade": 2})
     assert r.status_code == 200
     assert r.json()["state"]["interval_days"] == 1.0
-    assert r.json()["remaining"] == 8
+    assert r.json()["remaining"] == 10
 
     # add + archive a chunk
     mod_id = data["module"]["id"]
@@ -79,7 +79,7 @@ def test_full_learning_loop(client):
     assert r.status_code == 200
     new_id = r.json()["chunk"]["id"]
     assert client.delete(f"/api/chunks/{new_id}").status_code == 200
-    assert len(client.get("/api/modules/active").json()["chunks"]) == 9
+    assert len(client.get("/api/modules/active").json()["chunks"]) == 11
 
     # inbox
     r = client.post("/api/inbox", json={"content": "这个方案成本太高"})
@@ -166,8 +166,8 @@ def test_chunk_audio_serves_pre_generated_file(client, monkeypatch):
 
     monkeypatch.setattr(tts, "synthesize_edge", fake_edge)
     chunks = client.get("/api/modules/active").json()["chunks"]
-    with_blank = next(c for c in chunks if "___" in c["en"])
-    plain = next(c for c in chunks if "___" not in c["en"])
+    with_blank = chunks[0]
+    plain = chunks[1]
 
     path, provider = asyncio.run(tts.generate_audio(with_blank["en"], "edge"))
     assert provider == "edge" and path.suffix == ".mp3"
@@ -188,7 +188,7 @@ def test_chunk_audio_redirects_to_cdn_when_not_local(client, monkeypatch):
 
     monkeypatch.setattr(tts, "CDN_PREFIX", "tos_beijing/magic_cut/client-mixed-shear/audio/20261224en/")
     chunks = client.get("/api/modules/active").json()["chunks"]
-    plain = next(c for c in chunks if "___" not in c["en"])
+    plain = chunks[2]  # not generated into the temp TTS_DIR by the previous test
     r = client.get(f"/api/chunks/{plain['id']}/audio", follow_redirects=False)
     assert r.status_code == 302
     assert r.headers["location"].startswith(

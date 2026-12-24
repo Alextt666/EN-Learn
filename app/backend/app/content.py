@@ -85,6 +85,7 @@ def sync_content_file() -> bool:
                     "SELECT id, en FROM chunks WHERE module_id = ?", (module_id,)
                 ).fetchall()
             }
+            keep: set[str] = set()
             for pos, ch in enumerate(mod.get("chunks") or []):
                 en = str(ch.get("en") or "").strip()
                 if not en:
@@ -94,7 +95,7 @@ def sync_content_file() -> bool:
                 audio_file = str(ch.get("audio_file") or "").strip()
                 if en in existing:
                     conn.execute(
-                        "UPDATE chunks SET zh=?, tip=?, position=?, audio_file=? WHERE id=?",
+                        "UPDATE chunks SET zh=?, tip=?, position=?, audio_file=?, archived=0 WHERE id=?",
                         (zh, tip, pos, audio_file, existing[en]),
                     )
                 else:
@@ -105,4 +106,13 @@ def sync_content_file() -> bool:
                     conn.execute(
                         "INSERT INTO card_state(chunk_id, due) VALUES(?, ?)", (c.lastrowid, now)
                     )
+                keep.add(en)
+            # content.json is the source of truth: chunks removed locally get archived
+            if keep:
+                placeholders = ",".join("?" for _ in keep)
+                conn.execute(
+                    f"UPDATE chunks SET archived = 1 WHERE module_id = ? AND archived = 0 "
+                    f"AND en NOT IN ({placeholders})",
+                    (module_id, *keep),
+                )
     return True

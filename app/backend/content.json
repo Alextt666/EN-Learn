@@ -4,58 +4,70 @@
       "code": "G1",
       "domain": "通用职场",
       "title": "自我介绍与介绍岗位/项目",
-      "goal": "能在 60 秒内说清“我是谁、我做什么、我的项目在做什么”，并在对方追问时补充细节",
+      "goal": "能用自己的真实经历在 60 秒内说清“我是谁、我做什么、我的项目在做什么”，并在对方追问时补充细节",
       "week_no": 1,
-      "material_title": "工程师自我介绍 / 项目介绍短视频（自选 1–2 分钟）",
+      "material_title": "你的 60 秒英文自我介绍（范本音频）",
       "material_url": "",
-      "material_note": "如技术会议开场、团队介绍 vlog；听懂 70–80% 即可，同一段反复听一周。",
-      "material_text": "Hi everyone, let me introduce myself. I'm Alex, a software engineer on the platform team. I mostly work on backend services and internal tools. Right now I'm focused on a monitoring system that helps our team catch production issues faster. My role is to design the data pipeline and make sure the alerts are accurate. The tricky part is that we get a huge amount of logs every day, so we have to filter out the noise. We're still at an early stage, and we're testing it with two internal teams. Happy to go into more detail if that's useful. Before I finish, could you tell me a bit about your team and what you're working on? I'd love to find out where we can help each other.",
-      "material_audio": "c3ee077e0b554ff43f3250008a45dcf82ce446e5.mp3",
-      "speaking_prompt": "用 60 秒介绍你和你的项目",
-      "writing_prompt": "给新合作的同事发一条 IM：自我介绍 + 一句当前项目 + 一句“有需要随时找我”。",
-      "roleplay_prompt": "新同事或客户第一次认识你，问你“你在做什么？”——用上 3 个本周语块，60 秒内说清楚。",
+      "material_note": "按你的简历写的范本：前端工程师 / 魔剪桌面编辑器 / AI 创作产品；先盲听，再跟读模仿，最后替换成你自己的数字。",
+      "material_text": "Hi, I'm Alex, a frontend engineer with about six years of experience. I'm currently at Lingyizhihe, also known as Chuangliang, where I work on Magic Cut, a desktop video editor for short dramas and ad creatives. I mostly work on Electron desktop apps and AI-powered creation tools. Magic Cut is an Electron app that helps creators edit, preview and export videos in batches. My role is to build the core editing interactions, like the multi-track timeline, and keep it smooth when there are hundreds of media assets. The tricky part is keeping performance and memory under control at the same time. I also write supporting Go and PHP services, so I can debug across the client and the backend. Lately I've been working on AI features like video generation and speech-to-text workflows. Happy to go into more detail if that's useful. Could you tell me a bit about your team and what you're working on?",
+      "material_audio": "001f352fba931db20d988d2755824c7dde0394b1.mp3",
+      "speaking_prompt": "用 60 秒介绍你自己和你的代表项目（魔剪桌面编辑器）",
+      "writing_prompt": "给新合作的同事发一条英文 IM：自我介绍 + 你负责的项目 + 一句“有需要随时找我”。",
+      "roleplay_prompt": "面试官或新同事问你“简单介绍一下你自己”——用上 3 个以上本周语块，60 秒内说清你是谁、做什么、代表项目。",
       "chunks": [
         {
-          "en": "I'm a software engineer on the ___ team.",
-          "zh": "我是 ___ 团队的软件工程师",
+          "en": "I'm a frontend engineer with about six years of experience.",
+          "zh": "我是有大约六年经验的前端工程师",
           "tip": "开场一句话定位",
-          "audio_file": "54c4ec6d0cc146f00ed39e24f955936e16649b1e.mp3"
+          "audio_file": "81991d5fc12d9cea49d28b237110d66de595c8fc.mp3"
         },
         {
-          "en": "I mostly work on ___ .",
-          "zh": "我主要做 ___",
-          "tip": "说核心职责，别背简历",
-          "audio_file": "23e465ead5e67774ba08498b2abff7016255a46f.mp3"
+          "en": "I'm currently at Lingyizhihe, also known as Chuangliang, working on Magic Cut.",
+          "zh": "我目前在零一智合（创量）做魔剪",
+          "tip": "公司名后补一句解释，听的人更好记",
+          "audio_file": "e06fca6b1950ef7fb5672978692bbebd5643ec31.mp3"
         },
         {
-          "en": "Right now I'm focused on ___ .",
-          "zh": "目前我专注在 ___",
-          "tip": "引到当前项目",
-          "audio_file": "bda998fc97cffb149650006294a9546b85134d3d.mp3"
+          "en": "I mostly work on Electron desktop apps and AI-powered creation tools.",
+          "zh": "我主要做 Electron 桌面应用和 AI 创作工具",
+          "tip": "说核心方向",
+          "audio_file": "17585f7baced7dd5512dba161e625e6947b5234a.mp3"
         },
         {
-          "en": "It's a ___ that helps ___ (do) ___ .",
-          "zh": "这是一个帮 ___ 做 ___ 的 ___",
+          "en": "Magic Cut is a desktop video editor for short dramas and ad creatives.",
+          "zh": "魔剪是一款面向短剧和广告素材的桌面视频编辑器",
+          "tip": "引到代表项目",
+          "audio_file": "9ecd45966fec3f164767bc07ad2953b4957ea260.mp3"
+        },
+        {
+          "en": "It's an Electron app that helps creators edit, preview and export videos in batches.",
+          "zh": "这是一个帮创作者批量编辑、预览和导出视频的 Electron 应用",
           "tip": "一句话讲清项目价值",
-          "audio_file": "6e57ad753eb319613efd9a43e297724594d7d72f.mp3"
+          "audio_file": "0414f57ed98d4cdc7076c7f1188a0d6b4cb2ae9c.mp3"
         },
         {
-          "en": "My role is to ___ .",
-          "zh": "我的角色是 ___",
-          "tip": "说清自己负责哪块",
-          "audio_file": "c4e0fcd46088153c19748c5beb77c5b48e5c151a.mp3"
+          "en": "My role is to build the core editing interactions and keep the timeline smooth.",
+          "zh": "我负责核心编辑交互，并保证时间轴流畅",
+          "tip": "职责 + 亮点",
+          "audio_file": "4d71ec1fda7129dda1b3b644d6f5dac44bec2f9d.mp3"
         },
         {
-          "en": "The tricky part is ___ .",
-          "zh": "难点在于 ___",
+          "en": "The tricky part is keeping performance and memory under control with hundreds of assets.",
+          "zh": "难点在于素材有几百个时，要把性能和内存控制住",
           "tip": "展示专业度，也是好话题",
-          "audio_file": "1185877b540ce13f00bbe815b7e12a7416f335a9.mp3"
+          "audio_file": "f076aaf7e1fa286ffc02e66b769a48d7f048f572.mp3"
         },
         {
-          "en": "We're still at an early stage.",
-          "zh": "我们还在早期阶段",
-          "tip": "管理对方预期",
-          "audio_file": "64e2ed6a5bd6044fd4b358eb5ec2a5eb8101421c.mp3"
+          "en": "I also write supporting Go and PHP services, so I can debug across the client and the backend.",
+          "zh": "我也写配套的 Go/PHP 接口，能跨客户端和服务端排查问题",
+          "tip": "差异化优势",
+          "audio_file": "f23f593fc7b207b9722f18c02ff4aaca67b1a7dc.mp3"
+        },
+        {
+          "en": "I'm also working on AI features like video generation and speech-to-text workflows.",
+          "zh": "我也在做视频生成、语音识别这类 AI 功能",
+          "tip": "引到 AI 方向",
+          "audio_file": "0d5dea47e7122e45bcf45a85172df5eba6bf69ac.mp3"
         },
         {
           "en": "Happy to go into more detail if that's useful.",
@@ -64,10 +76,10 @@
           "audio_file": "27faf53a73806659d768d56eabbc7de307d25ee1.mp3"
         },
         {
-          "en": "Could you tell me a bit about your team?",
-          "zh": "能介绍一下你们团队吗",
+          "en": "Could you tell me a bit about your team and what you're working on?",
+          "zh": "能介绍一下你们团队在做什么吗",
           "tip": "反问，延续对话",
-          "audio_file": "6fcb4df32ab20b5be0d891f544fd7dc6f46c3349.mp3"
+          "audio_file": "97d33baf6cfe24ec3154ab796475abd07556f6ba.mp3"
         }
       ]
     },
