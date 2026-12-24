@@ -8,6 +8,7 @@ from . import api, users
 from .config import APP_PASSWORD, FRONTEND_DIST
 from .content import sync_content_file
 from .db import init_db
+from .retention import cleanup_old_recordings
 from .seed import seed_if_empty, seed_missing_chunks
 
 
@@ -21,6 +22,7 @@ async def lifespan(_app: FastAPI):
         seed_missing_chunks()
     users.ensure_admin_user()
     users.ensure_all_users_progress()
+    cleanup_old_recordings()
     if APP_PASSWORD == "alex":
         print("NOTE: 正在使用默认密码 alex；公网部署建议用环境变量 APP_PASSWORD 覆盖")
     yield

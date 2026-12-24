@@ -313,6 +313,33 @@ def test_user_isolation_and_admin(client):
     _login(client)
 
 
+def test_recordings_older_than_three_days_are_cleaned(client):
+    _login(client)
+    from datetime import datetime, timedelta
+
+    from app.db import db
+    from app.retention import cleanup_old_recordings
+
+    r = client.post(
+        "/api/recordings",
+        data={"kind": "selftalk"},
+        files={"file": ("old.webm", b"old-audio-bytes", "audio/webm")},
+    )
+    assert r.status_code == 200
+    rid = r.json()["recording"]["id"]
+
+    # age it past the 3-day retention window
+    old = (datetime.now() - timedelta(days=4)).isoformat(timespec="seconds")
+    with db() as conn:
+        conn.execute("UPDATE recordings SET created_at = ? WHERE id = ?", (old, rid))
+
+    removed = cleanup_old_recordings()
+    assert removed >= 1
+    assert client.get(f"/api/recordings/{rid}/audio").status_code == 404
+    ids = [x["id"] for x in client.get("/api/recordings").json()["recordings"]]
+    assert rid not in ids
+
+
 def test_generate_audio_falls_back_to_kokoro(monkeypatch):
     from app import tts
 

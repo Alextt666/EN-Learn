@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { api, post } from '../api'
 import Countdown from '../components/Countdown'
 import { speakChunk, useRecorder } from '../hooks'
-import type { Chunk, DailyLog, Module, ReviewCard, TodayData } from '../types'
+import type { Chunk, DailyLog, Module, TodayData } from '../types'
 
 type StepKey = 'listen' | 'chunks' | 'shadow' | 'speak'
 
@@ -61,67 +61,13 @@ function ListenBody({ module, done, onDone }: { module: Module; done: boolean; o
 }
 
 function ChunksBody({ due, done, onDone }: { due: number; done: boolean; onDone: () => void }) {
-  const [open, setOpen] = useState(false)
-  const [cards, setCards] = useState<ReviewCard[]>([])
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState('')
-
-  const toggle = async () => {
-    if (open) {
-      setOpen(false)
-      return
-    }
-    setOpen(true)
-    if (cards.length > 0) return
-    setLoading(true)
-    setError('')
-    try {
-      const res = await api<{ cards: ReviewCard[] }>('/review/queue')
-      setCards(res.cards)
-    } catch (e) {
-      setError((e as Error).message)
-    } finally {
-      setLoading(false)
-    }
-  }
-
   return (
     <div className="stack">
       <p className="muted small">看中文说英文，再点开答案自评。收新语块时只挑 2–3 句，做成整句卡。</p>
       {due > 0 ? (
-        <>
-          <Link className="btn btn-primary btn-block" to="/review">
-            去复习 {due} 张到期卡片 →
-          </Link>
-          <button className="btn btn-ghost btn-sm btn-block" onClick={toggle}>
-            {open ? '收起待复习列表' : `展开查看待复习内容（${due}）`}
-          </button>
-          {open && (
-            <div className="due-list">
-              {loading && <div className="muted small">加载中…</div>}
-              {error && <div className="error">{error}</div>}
-              {!loading && !error && cards.length === 0 && (
-                <div className="muted small">暂无到期卡片</div>
-              )}
-              {cards.map((c) => (
-                <div key={c.chunk_id} className="due-row">
-                  <span className="chip">{c.module_code}</span>
-                  <div className="due-text">
-                    <div className="chunk-en">{c.en}</div>
-                    <div className="chunk-zh muted">{c.zh}</div>
-                  </div>
-                  <button
-                    className="icon-btn"
-                    title="朗读"
-                    onClick={() => speakChunk(c.chunk_id, c.en)}
-                  >
-                    🔊
-                  </button>
-                </div>
-              ))}
-            </div>
-          )}
-        </>
+        <Link className="btn btn-primary btn-block" to="/review">
+          去复习 {due} 张到期卡片 →
+        </Link>
       ) : (
         <div className="chip chip-green">今天没有到期卡片，可以只收新语块</div>
       )}

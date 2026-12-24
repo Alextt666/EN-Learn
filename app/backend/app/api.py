@@ -13,6 +13,7 @@ from . import srs, tts, users
 from .auth import clear_session_cookie, require_auth, set_session_cookie
 from .config import RECORDINGS_DIR
 from .db import db, now_iso, today_str
+from .retention import cleanup_old_recordings
 
 public = APIRouter()
 protected = APIRouter(dependencies=[Depends(require_auth)])
@@ -620,6 +621,7 @@ async def upload_recording(
 ):
     if kind not in RECORDING_KINDS:
         raise HTTPException(status_code=400, detail="kind 不合法")
+    cleanup_old_recordings()
     data = await file.read()
     if not data:
         raise HTTPException(status_code=400, detail="空文件")
@@ -650,6 +652,7 @@ def list_recordings(
     user_id: int = Depends(current_uid),
 ):
     limit = max(1, min(limit, 100))
+    cleanup_old_recordings()
     sql = """SELECT r.*, m.code AS module_code, m.title AS module_title
              FROM recordings r LEFT JOIN modules m ON m.id = r.module_id
              WHERE r.user_id = ?"""
@@ -749,6 +752,7 @@ def delete_inbox(item_id: int, user_id: int = Depends(current_uid)):
 
 @protected.get("/progress")
 def get_progress(user_id: int = Depends(current_uid)):
+    cleanup_old_recordings()
     with db() as conn:
         results = conn.execute(
             """SELECT wr.*, m.code AS module_code, m.title AS module_title

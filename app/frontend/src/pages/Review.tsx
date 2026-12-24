@@ -14,6 +14,8 @@ const GRADES = [
 export default function Review() {
   const [cards, setCards] = useState<ReviewCard[]>([])
   const [due, setDue] = useState(0)
+  const [currentIdx, setCurrentIdx] = useState(0)
+  const [pickerOpen, setPickerOpen] = useState(false)
   const [revealed, setRevealed] = useState(false)
   const [reviewed, setReviewed] = useState(0)
   const [loading, setLoading] = useState(true)
@@ -26,6 +28,8 @@ export default function Review() {
       const res = await api<{ cards: ReviewCard[]; due: number }>('/review/queue')
       setCards(res.cards)
       setDue(res.due)
+      setCurrentIdx(0)
+      setPickerOpen(false)
       setRevealed(false)
       setError('')
     } catch (e) {
@@ -39,16 +43,19 @@ export default function Review() {
     load()
   }, [load])
 
-  const current = cards[0]
+  const current = cards[currentIdx]
 
   const grade = useCallback(
     async (g: number) => {
       if (!current) return
       try {
         const res = await post<{ leech: boolean; remaining: number }>(`/review/${current.chunk_id}`, { grade: g })
-        setCards((cs) => cs.slice(1))
+        const n = cards.length
+        const nextIdx = Math.max(0, Math.min(currentIdx, n - 2))
+        setCards((cs) => cs.filter((_, i) => i !== currentIdx))
+        setCurrentIdx(nextIdx)
         setRevealed(false)
-        setReviewed((n) => n + 1)
+        setReviewed((count) => count + 1)
         setDue(res.remaining)
         if (res.leech) {
           setNotice('连续忘记 3 次，已从你的复习队列移出')
@@ -58,7 +65,7 @@ export default function Review() {
         setError((e as Error).message)
       }
     },
-    [current],
+    [current, cards.length, currentIdx],
   )
 
   useEffect(() => {
@@ -90,8 +97,48 @@ export default function Review() {
           <div className="eyebrow">整句卡片 · 看中文说英文</div>
           <h1>复习</h1>
         </div>
-        {current && <div className="streak-chip">待复习 {due}</div>}
+        {!loading && cards.length > 0 && (
+          <button
+            className={`streak-chip picker-trigger ${pickerOpen ? 'open' : ''}`}
+            onClick={() => setPickerOpen((o) => !o)}
+            aria-expanded={pickerOpen}
+            title="查看并选择待复习卡片"
+          >
+            待复习 {due}
+            <span className="picker-caret">▾</span>
+          </button>
+        )}
       </div>
+
+      {pickerOpen && current && (
+        <div className="card picker-panel">
+          <div className="picker-head">
+            <span className="muted small">
+              选择要复习的卡片（{cards.length} 张到期，可不按推荐顺序）
+            </span>
+            <button className="btn btn-ghost btn-sm" onClick={() => setPickerOpen(false)}>
+              收起
+            </button>
+          </div>
+          <div className="picker-list">
+            {cards.map((c, i) => (
+              <button
+                key={c.chunk_id}
+                className={`picker-item ${i === currentIdx ? 'on' : ''}`}
+                onClick={() => {
+                  setCurrentIdx(i)
+                  setRevealed(false)
+                  setPickerOpen(false)
+                }}
+              >
+                <span className="chip">{c.module_code}</span>
+                <span className="picker-text">{c.zh}</span>
+                {i === currentIdx && <span className="picker-now">当前</span>}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
       {error && <div className="error">{error}</div>}
       {notice && <div className="banner banner-amber">{notice}</div>}

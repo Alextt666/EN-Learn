@@ -661,38 +661,6 @@ label {
   line-height: 1.75;
 }
 
-.due-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  max-height: 300px;
-  overflow-y: auto;
-  padding: 8px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  background: var(--surface-2);
-  animation: slide-down 0.22s ease both;
-}
-
-.due-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  padding: 8px 10px;
-  border-radius: 10px;
-  background: var(--card);
-  border: 1px solid var(--line);
-}
-
-.due-text {
-  flex: 1;
-  min-width: 0;
-}
-
-.due-row .chunk-en {
-  font-size: 13.5px;
-}
-
 .chunk-list {
   display: flex;
   flex-direction: column;
@@ -812,6 +780,96 @@ label {
 
 .big-emoji {
   font-size: 40px;
+}
+
+/* ---------- review picker ---------- */
+
+.picker-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.picker-trigger:hover {
+  border-color: var(--primary-border);
+}
+
+.picker-caret {
+  font-size: 10px;
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.picker-trigger.open .picker-caret {
+  transform: rotate(180deg);
+}
+
+.picker-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: slide-down 0.22s ease both;
+}
+
+.picker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.picker-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.picker-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.picker-item:hover {
+  border-color: var(--primary-border);
+  background: var(--card);
+}
+
+.picker-item:active {
+  transform: scale(0.99);
+}
+
+.picker-item.on {
+  border-color: var(--primary-border);
+  background: var(--primary-soft);
+}
+
+.picker-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.picker-now {
+  font-size: 11px;
+  color: var(--primary-dark);
+  font-weight: 600;
+  flex-shrink: 0;
 }
 
 /* ---------- review ---------- */

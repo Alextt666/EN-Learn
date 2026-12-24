@@ -11,7 +11,7 @@
 | 页面 | 内容 |
 |---|---|
 | 今日 `/` | 4 步 10 分钟流程：听 3′ → 收语块 3′ → 跟读 2′ → 自言自语 2′；计时器、播放本地预生成的语块音频（缺失自动回退浏览器 TTS）、录音、打卡、连续天数、底部语块收件箱 |
-| 复习 `/review` | 整句卡片看中文说英文，4 档自评（忘记/困难/良好/简单），简化 SM-2 调度，连续忘记 3 次自动归档 |
+| 复习 `/review` | 整句卡片看中文说英文，4 档自评（忘记/困难/良好/简单），简化 SM-2 调度；右上角「待复习」可展开列表并任选一张跳序复习；连续忘记 3 次移出该用户队列 |
 | 周测 `/weekly` | 听 3 + 说 8（60 秒录音 + 四项自评）+ 记 5 + 用 4（自动检测语块使用）= 20 分；判定后一键进入下一模块 |
 | 进度 `/progress` | 周测总分柱状图（通过线 14）、历史记录表、周测口语录音跨周对比 |
 | 模块 `/modules` | 领域模块地图（软件/硬件/AI/商务谈判），13 个模块均已预置 9–10 个语块，可查看语块；管理员可添加/归档 |
@@ -161,6 +161,7 @@ speak.example.com {
 | `ADMIN_USERNAME` | `alex` | 默认管理员用户名（仅首次建库生效） |
 | `ADMIN_PASSWORD` | 同 `APP_PASSWORD` | 默认管理员密码（仅首次建库生效） |
 | `COOKIE_SECURE` | `0` | HTTPS 访问时设为 `1` |
+| `RECORDING_RETENTION_DAYS` | `3` | 录音保留天数，超期自动清理数据库记录与文件 |
 | `TTS_DIR` | `backend/tts_assets` | 本地生成/本地优先查找的音频目录 |
 | `TTS_CDN_ORIGIN` | `https://mojian-tos.mobgi.com/` | 音频 CDN 域名 |
 | `TTS_CDN_PREFIX` | `tos_beijing/magic_cut/client-mixed-shear/audio/20261224en/` | 音频在 TOS 上的前缀；设为空字符串则关闭 CDN 跳转 |
@@ -180,7 +181,7 @@ speak.example.com {
 
 - SQLite：`data/app.db`（用户、模块、语块；卡片状态、每日打卡、周测、录音、收件箱按 `user_id` 隔离）
 - 多用户说明：内容（模块/语块/音频）全局共享；每个用户有自己的模块推进状态（`user_modules`）和卡片进度（`card_state`）。旧的单用户库启动时会自动迁移：进度类表重建（清空旧进度），管理员 `alex` 重新生成
-- 录音：`data/recordings/*.webm|m4a`
+- 录音：`data/recordings/*.webm|m4a`（上传到服务器，按用户隔离，默认保留 3 天自动清理）
 - 预生成音频：本地 `backend/tts_assets/*.mp3|wav`（gitignore）+ TOS `audio/20261224en/`（线上播放源）
 - 迁移/备份：直接复制 `data/` 目录；内容以 `content.json` 为准
 
