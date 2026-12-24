@@ -15,7 +15,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     FRONTEND_DIST=/app/frontend/dist
 
 COPY backend/requirements.txt ./
-RUN pip install --no-cache-dir -r requirements.txt
+ARG PIP_INDEX_URL=https://pypi.org/simple
+RUN pip install --no-cache-dir -i ${PIP_INDEX_URL} -r requirements.txt
 
 COPY backend/app ./app
 # content.json is exported locally; audio is served from TOS CDN (302), not baked into the image

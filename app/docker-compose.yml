@@ -1,6 +1,9 @@
 services:
   speak10:
-    build: .
+    build:
+      context: .
+      args:
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-https://pypi.org/simple}
     container_name: speak10
     restart: unless-stopped
     ports:
