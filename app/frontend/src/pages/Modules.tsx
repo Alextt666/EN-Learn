@@ -15,6 +15,7 @@ export default function Modules() {
   const [loading, setLoading] = useState(true)
   const [switchingId, setSwitchingId] = useState<number | null>(null)
   const [dragId, setDragId] = useState<number | null>(null)
+  const [dragPoint, setDragPoint] = useState({ x: 0, y: 0 })
   const [savingOrder, setSavingOrder] = useState(false)
   const [notice, setNotice] = useState('')
   const orderBeforeDrag = useRef<Module[] | null>(null)
@@ -35,6 +36,11 @@ export default function Modules() {
     load()
   }, [])
 
+  useEffect(() => {
+    document.body.classList.toggle('dragging-active', dragId !== null)
+    return () => document.body.classList.remove('dragging-active')
+  }, [dragId])
+
   const flash = (text: string) => {
     setNotice(text)
     window.setTimeout(() => setNotice(''), 2400)
@@ -54,7 +60,9 @@ export default function Modules() {
     }
   }
 
-  // ---- drag & drop reorder (pointer events: works with mouse and touch) ----
+  // ---- drag & drop reorder (pointer events: mouse + touch) ----
+  // While dragging, the dragged card becomes a dashed placeholder slot and
+  // the other cards shift to make room; the order is saved on drop.
 
   const startDrag = (e: React.PointerEvent<HTMLButtonElement>, m: Module) => {
     if (e.pointerType === 'mouse' && e.button !== 0) return
@@ -63,22 +71,36 @@ export default function Modules() {
     e.currentTarget.setPointerCapture(e.pointerId)
     orderBeforeDrag.current = modules
     setDragId(m.id)
+    setDragPoint({ x: e.clientX, y: e.clientY })
   }
 
   const moveDrag = (e: React.PointerEvent<HTMLButtonElement>) => {
     if (dragId == null) return
-    const el = document.elementFromPoint(e.clientX, e.clientY)
-    const card = el?.closest('[data-module-id]') as HTMLElement | null
-    if (!card) return
-    const overId = Number(card.dataset.moduleId)
-    if (!overId || overId === dragId) return
+    setDragPoint({ x: e.clientX, y: e.clientY })
+
+    // auto-scroll when the pointer gets close to the viewport edges
+    if (e.clientY < 90) window.scrollBy(0, -14)
+    else if (e.clientY > window.innerHeight - 90) window.scrollBy(0, 14)
+
+    // insertion index among the other cards, by comparing pointer Y with midpoints
+    const others = Array.from(
+      document.querySelectorAll<HTMLElement>('[data-module-id]'),
+    ).filter((el) => Number(el.dataset.moduleId) !== dragId)
+    let insertAt = 0
+    for (const el of others) {
+      const rect = el.getBoundingClientRect()
+      if (e.clientY > rect.top + rect.height / 2) insertAt += 1
+      else break
+    }
+
     setModules((prev) => {
-      const from = prev.findIndex((x) => x.id === dragId)
-      const to = prev.findIndex((x) => x.id === overId)
-      if (from < 0 || to < 0 || from === to) return prev
-      const next = [...prev]
-      const [moved] = next.splice(from, 1)
-      next.splice(to, 0, moved)
+      const from = prev.findIndex((m) => m.id === dragId)
+      if (from < 0) return prev
+      const rest = prev.filter((m) => m.id !== dragId)
+      const target = Math.max(0, Math.min(insertAt, rest.length))
+      if (from === target) return prev
+      const next = [...rest]
+      next.splice(target, 0, prev[from])
       return next
     })
   }
@@ -104,6 +126,30 @@ export default function Modules() {
     }
   }
 
+  // ---- restore default (week_no) order ----
+
+  const defaultOrder = [...modules].sort((a, b) => a.week_no - b.week_no || a.id - b.id)
+  const isDefaultOrder = modules.every((m, i) => m.id === defaultOrder[i]?.id)
+
+  const restoreDefault = async () => {
+    if (isDefaultOrder || savingOrder || dragId !== null) return
+    const before = modules
+    setSavingOrder(true)
+    setError('')
+    setModules(defaultOrder)
+    try {
+      await post('/modules/reorder', { module_ids: defaultOrder.map((m) => m.id) })
+      flash('已恢复默认顺序')
+    } catch (e) {
+      setError((e as Error).message)
+      setModules(before)
+    } finally {
+      setSavingOrder(false)
+    }
+  }
+
+  const dragModule = dragId != null ? modules.find((m) => m.id === dragId) : null
+
   return (
     <div className="page">
       <div className="page-head">
@@ -113,6 +159,21 @@ export default function Modules() {
         </div>
         {savingOrder && <div className="streak-chip">保存中…</div>}
       </div>
+
+      {!loading && modules.length > 0 && (
+        <div className="modules-toolbar">
+          <span className="muted small">按住卡片左侧 ⠿ 拖动排序，松手自动保存</span>
+          <button
+            className="btn btn-ghost btn-sm"
+            onClick={restoreDefault}
+            disabled={isDefaultOrder || savingOrder || dragId !== null}
+            title={isDefaultOrder ? '当前已是默认顺序' : '按周次恢复默认顺序'}
+          >
+            恢复默认顺序
+          </button>
+        </div>
+      )}
+
       {error && <div className="error">{error}</div>}
       {notice && <div className="banner banner-green">{notice}</div>}
       {loading && <div className="muted">加载中…</div>}
@@ -166,6 +227,17 @@ export default function Modules() {
           </div>
         ))}
       </div>
+
+      {dragModule && (
+        <div
+          className="drag-ghost"
+          style={{ left: dragPoint.x, top: dragPoint.y }}
+          aria-hidden="true"
+        >
+          <span className="chip">{dragModule.code}</span>
+          <span className="drag-ghost-title">{dragModule.title}</span>
+        </div>
+      )}
     </div>
   )
 }
