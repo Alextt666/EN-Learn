@@ -140,48 +140,119 @@ MATERIAL_SCRIPTS: dict[str, str] = {
         "discussion. Thanks for your flexibility."
     ),
     "D1": (
-        "Hey, what do you like to do outside work? For me, I usually hit the gym three times a week. "
-        "I'm focusing on strength training and a bit of cardio, and I try to get enough protein and "
-        "sleep after a workout. What's your split like? I'm a bit sore from yesterday's leg day, so "
-        "today is just stretching. When I'm at home, I'm playing a lot on PS5 at the moment. I'm "
-        "really into story-driven games. Have you tried the new controller? The haptics feel great. "
-        "Do you want to team up online this weekend? I usually play for an hour or two after work to "
-        "unwind. It's a good way to relax."
+        "Hey, are you done with your warm-up? Let's warm up with some light cardio first. Today is "
+        "push day for me — bench press first. How many sets and reps are you doing? I usually do four "
+        "sets of eight to ten reps. Could you spot me on this set? Thanks. My friend is doing "
+        "deadlifts today. Make sure you keep your back straight during deadlifts. I'm still working "
+        "on my first pull-up, so I do assisted ones. I'm going for a new personal best on squats "
+        "today. What's your training split this week? Don't forget to stretch after your workout."
+    ),
+    "D2": (
+        "Hey, how's your diet going? I'm trying to eat more protein to build muscle. How much protein "
+        "do you get per day? I usually have a protein shake after training. Which protein powder do "
+        "you recommend — whey or plant-based? I try to eat chicken, eggs and tofu for protein. Do you "
+        "take creatine? I'm cutting right now, so I'm watching my calories. And I'm bulking in "
+        "winter, so I need a calorie surplus. What do you eat before a workout? I usually have a "
+        "banana and some oats. Remember to drink enough water."
+    ),
+    "D3": (
+        "Hey, I just got a PS5, and I'm loving it. What games are you playing on PS5 right now? I'm "
+        "really into action-adventure and RPGs. The DualSense controller's haptics and adaptive "
+        "triggers feel amazing. The load times are so much faster with the SSD. Do you have PS Plus? "
+        "We could play online together. I'm stuck on this boss fight. Any tips? I usually play with a "
+        "headset so I can hear footsteps. Is this game on sale in the PS Store? I'm waiting for a "
+        "discount. Want to team up online this weekend?"
     ),
     "T1": (
-        "Hi, I'm planning a trip abroad and I have a few questions. First, I'm applying for a tourist "
-        "visa. What documents do I need? And how long does the visa process usually take? At the "
-        "airport, I'd like a window seat, please. Is this bag okay as carry-on? When I arrive, I'll "
-        "tell the officer: I'm here for sightseeing and I'll stay for ten days. Then I'll take a "
-        "taxi. Could you take me to this address? How much is the fare to the airport? Before the "
-        "trip, I also need to book tickets. I'd like to book a round-trip ticket to Tokyo. Is there a "
-        "direct train, or do I need to transfer? One more thing: can I change the date on this "
-        "ticket?"
+        "Hi, I'm planning a trip to Japan. I'm applying for a tourist visa to Japan. What documents "
+        "do I need for the application? Do I need to book the hotel before I apply? How long does the "
+        "visa process usually take? At the border, the officer asks: Is this for business or "
+        "pleasure? I'm here for sightseeing, and I'll stay for ten days. I'm staying at this hotel. "
+        "Here's my booking confirmation. I have a return ticket back to Shanghai. Could you fill in "
+        "the arrival card for me? Where do I collect my luggage?"
     ),
     "T2": (
-        "Good evening. Could I see the menu, please? What do you recommend? I'll have this one, no "
-        "onions, please. Everything was great. Could we get the bill, please? Then we walk to the "
-        "hotel. I have a reservation under the name Alex. Is breakfast included? Could I get a late "
-        "checkout tomorrow? The next day, we go to a local market. How much is this? That's a bit "
-        "expensive. Can you do a better price? I'll take it if you can make it twenty dollars. "
-        "Thanks, that works for me."
+        "Good morning. I'd like to check in for my flight to Tokyo. I'd like a window seat, please. "
+        "Could I have an aisle seat if it's available? I have one bag to check and one carry-on. Is "
+        "this bag okay as carry-on? How much is the extra baggage fee? Which gate does the flight "
+        "board from? What time does boarding start? Is the flight on time? At security, I ask: Do I "
+        "need to take out my laptop at security? Then I walk to the gate and wait for boarding."
+    ),
+    "T3": (
+        "Excuse me, taxi! Could you take me to this address? How long does it take to get to the "
+        "airport? How much is the fare to the airport? Could you use the meter, please? Please drop "
+        "me off at the main entrance. Can I pay by card? Later, I take the subway. Which line goes to "
+        "the city center? Do I need to transfer? Where can I buy a subway ticket? How many stops is "
+        "it to the museum? Thank you."
+    ),
+    "T4": (
+        "Hi, I'd like to book a round-trip ticket to Tokyo. How much is a one-way ticket? Is there a "
+        "direct train, or do I need to transfer? I'd like two tickets for the afternoon train. Can I "
+        "choose my seat when booking online? Can I change the date on this ticket? Is there a refund "
+        "if I cancel? Are tickets available for Saturday? I'd also like to book a ticket for the "
+        "museum. Do I need to print the ticket, or can I show it on my phone? Thanks."
+    ),
+    "T5": (
+        "Good afternoon. I have a reservation under the name Alex. I'd like to check in, please. Is "
+        "breakfast included? What time is breakfast served? Could I have a room with a city view? "
+        "What's the Wi-Fi password? Later, the air conditioning isn't working in my room. Could you "
+        "send someone up to fix it? Thanks. Could I get a late checkout tomorrow? On the last day, "
+        "I'd like to check out. Here's my key card."
+    ),
+    "T6": (
+        "Good evening. Could I see the menu, please? What do you recommend? What's in this dish? I'll "
+        "have this one, no onions, please. Could I get this without spicy sauce? Could we get some "
+        "more water, please? Could we get the bill, please? Can we pay separately? Could I get this "
+        "to go? Everything was delicious, thank you."
+    ),
+    "T7": (
+        "Hi, how much is this? Is there a discount if I buy two? That's a bit expensive. Can you do a "
+        "better price? What's your best price? I saw the same thing cheaper at another shop. I'll "
+        "take it if you can make it twenty dollars. Okay, deal. I'll pay in cash. Could I get a "
+        "receipt? Also, can I try it on? Do you have this in a different size? Thanks a lot."
     ),
     "O1": (
         "Hi, thanks for taking the time to talk with us today. We're trying to understand how people "
         "use Magic Cut. How have you been using the product lately? Could you walk me through the "
-        "last time you used it? Take your time. What's the most frustrating part for you? What did "
-        "you do when that happened? I see. And what would make this easier for you? Okay. On a scale "
-        "of one to ten, how likely are you to recommend it? What's the main reason for that score? "
-        "That's really helpful feedback. Anything else you'd like to add? Thank you. We'll share this "
-        "with the team and keep you posted."
+        "last time you used it? What were you trying to get done? What's the most frustrating part "
+        "for you? What did you do when that happened? How often does this happen? What would make "
+        "this easier for you? That's really helpful feedback. Anything else you'd like to add? We'll "
+        "share this with the team and keep you posted."
+    ),
+    "O2": (
+        "Hi, thanks for reporting this. Could you tell me what happened? Which version of the app are "
+        "you on? Could you send us a screenshot or a screen recording? I've reproduced the issue on "
+        "my side. It's a known issue, and we're working on a fix. We plan to fix it in the next "
+        "release. As a workaround, you can try exporting the video again with a shorter file name. I "
+        "totally understand how frustrating that is. I'll keep you updated on the progress. Thanks "
+        "for your patience and feedback."
+    ),
+    "O3": (
+        "Hi, this is Alex from Magic Cut. I'm calling to follow up on your recent experience. How "
+        "satisfied are you with the product so far? On a scale of one to ten, how likely are you to "
+        "recommend it? What's the main reason for that score? Is there anything we could do better? "
+        "Have you tried our new feature? Would you be open to renewing your plan? We have a discount "
+        "for renewing this month. Would you be willing to recommend us to a friend? Thanks again for "
+        "your support. Have a great day."
     ),
     "L1": (
-        "Excuse me, where can I find the vegetables? Are these apples sold by weight or by piece? "
-        "Could I get half a kilo of tomatoes, please? And is this milk low-fat or full-fat? I'm "
-        "trying to eat a bit healthier. Do you have any sugar-free drinks? Good. Later, I stop by a "
-        "bubble tea shop. I'd like a bubble tea with less sugar and no ice. What toppings do you "
-        "have? I'll take the pearls. Could I get a bag, please? Do you take mobile payment? Great. "
-        "Where's the checkout counter? Thanks a lot."
+        "Excuse me, where can I find the vegetables? I'm looking for broccoli. Are these apples sold "
+        "by weight or by piece? Could I get half a kilo of tomatoes? Are these tomatoes fresh? Which "
+        "vegetables are in season right now? Do you have any organic vegetables? Could you put it in "
+        "a separate bag, please? Where are the shopping baskets? And where's the checkout counter? "
+        "Thanks for your help."
+    ),
+    "L2": (
+        "Hi, I'd like a bubble tea, please. What size is this? Could I get it with less sugar? No "
+        "ice, please. What toppings do you have? I'll take pearls and pudding. Do you have any "
+        "sugar-free drinks? Could I get an iced americano, please? Is this drink hot or cold? Can I "
+        "pay by mobile? Great, thank you."
+    ),
+    "L3": (
+        "Hi, where can I find rice and noodles? Do you have whole-wheat bread? Is this milk low-fat "
+        "or full-fat? I'm trying to eat a bit healthier. How much is this chicken breast per kilo? Is "
+        "this meat fresh today? What's the expiration date on this? Could I get a dozen eggs, please? "
+        "Do you have any frozen vegetables? Could I get a bag, please? Thanks."
     ),
 }
 
@@ -253,29 +324,85 @@ QUIZZES: dict[str, list[dict[str, str]]] = {
         {"q": "When will the summary be sent?", "a": "By end of day."},
     ],
 
+
     "D1": [
-        {"q": "How often does the speaker go to the gym?", "a": "Three times a week."},
-        {"q": "What kind of games does the speaker like?", "a": "Story-driven games."},
-        {"q": "How long does the speaker usually play after work?", "a": "An hour or two, to unwind."},
+        {"q": "What is the speaker training today?", "a": "Push day — bench press first."},
+        {"q": "How many sets and reps does the speaker usually do?", "a": "Four sets of eight to ten reps."},
+        {"q": "What is the speaker still working on?", "a": "His first pull-up (doing assisted ones)."},
+    ],
+    "D2": [
+        {"q": "What does the speaker have after training?", "a": "A protein shake."},
+        {"q": "What foods does the speaker eat for protein?", "a": "Chicken, eggs and tofu."},
+        {"q": "What does the speaker need when bulking?", "a": "A calorie surplus."},
+    ],
+    "D3": [
+        {"q": "What controller features does the speaker praise?", "a": "The DualSense's haptics and adaptive triggers."},
+        {"q": "What does the speaker need to play online together?", "a": "PS Plus."},
+        {"q": "What does the speaker ask about the game?", "a": "Whether it is on sale in the PS Store."},
     ],
     "T1": [
-        {"q": "What does the speaker want to know about the tourist visa?", "a": "What documents are needed and how long the process takes."},
-        {"q": "What seat does the speaker ask for at the airport?", "a": "A window seat."},
-        {"q": "What does the speaker ask about the train?", "a": "Whether there is a direct train or a transfer is needed."},
+        {"q": "Where is the speaker going?", "a": "Japan."},
+        {"q": "What does the speaker ask about the hotel?", "a": "Whether he needs to book it before applying."},
+        {"q": "How long will the speaker stay?", "a": "Ten days."},
     ],
     "T2": [
-        {"q": "What does the speaker ask about the dish?", "a": "No onions, please."},
-        {"q": "What two things does the speaker ask at the hotel?", "a": "Whether breakfast is included and whether a late checkout is possible."},
-        {"q": "What is the speaker's condition for buying the item?", "a": "If the seller can make it twenty dollars."},
+        {"q": "What seat does the speaker ask for first?", "a": "A window seat, and an aisle seat if available."},
+        {"q": "How many bags does the speaker have?", "a": "One checked bag and one carry-on."},
+        {"q": "What does the speaker ask at security?", "a": "Whether to take out the laptop."},
+    ],
+    "T3": [
+        {"q": "What does the speaker ask the driver to use?", "a": "The meter."},
+        {"q": "How does the speaker want to pay?", "a": "By card."},
+        {"q": "What does the speaker ask about the museum?", "a": "How many stops it is to the museum."},
+    ],
+    "T4": [
+        {"q": "What ticket does the speaker want to book first?", "a": "A round-trip ticket to Tokyo."},
+        {"q": "How many tickets for the afternoon train?", "a": "Two."},
+        {"q": "What does the speaker ask about the museum ticket?", "a": "Whether to print it or show it on the phone."},
+    ],
+    "T5": [
+        {"q": "What name is the reservation under?", "a": "Alex."},
+        {"q": "What is the problem with the room?", "a": "The air conditioning isn't working."},
+        {"q": "What does the speaker ask for on the last day?", "a": "A late checkout (and then checks out)."},
+    ],
+    "T6": [
+        {"q": "What does the speaker ask about the dish?", "a": "What's in it, and whether it can be without onions or spicy sauce."},
+        {"q": "How do they want to pay?", "a": "Separately."},
+        {"q": "What does the speaker want to do with the food?", "a": "Get it to go."},
+    ],
+    "T7": [
+        {"q": "Why does the speaker ask for a lower price?", "a": "It's a bit expensive and the same thing is cheaper at another shop."},
+        {"q": "At what price will the speaker take it?", "a": "Twenty dollars."},
+        {"q": "How will the speaker pay?", "a": "In cash."},
     ],
     "O1": [
-        {"q": "What is the interview trying to understand?", "a": "How people use Magic Cut."},
-        {"q": "What question follows the frustration question?", "a": "What the user did when that happened."},
-        {"q": "What does the interviewer promise at the end?", "a": "To share the feedback with the team and keep the user posted."},
+        {"q": "What does the interviewer ask the user to walk through?", "a": "The last time they used the product."},
+        {"q": "What does the interviewer ask after the user describes a problem?", "a": "What they did when it happened and how often it happens."},
+        {"q": "What does the interviewer promise?", "a": "To share the feedback with the team and keep the user posted."},
+    ],
+    "O2": [
+        {"q": "What does the support person ask the user to send?", "a": "A screenshot or a screen recording."},
+        {"q": "When will the issue be fixed?", "a": "In the next release."},
+        {"q": "What workaround is suggested?", "a": "Exporting again with a shorter file name."},
+    ],
+    "O3": [
+        {"q": "Why is Alex calling?", "a": "To follow up on the user's recent experience."},
+        {"q": "What does Alex offer for renewing this month?", "a": "A discount."},
+        {"q": "What does Alex ask at the end?", "a": "Whether the user would recommend Magic Cut to a friend."},
     ],
     "L1": [
-        {"q": "How much tomatoes does the speaker want?", "a": "Half a kilo."},
-        {"q": "How does the speaker order the bubble tea?", "a": "With less sugar and no ice."},
-        {"q": "How does the speaker want to pay?", "a": "By mobile payment."},
+        {"q": "What vegetable is the speaker looking for?", "a": "Broccoli."},
+        {"q": "How many tomatoes does the speaker want?", "a": "Half a kilo."},
+        {"q": "What does the speaker ask about the tomatoes?", "a": "Whether they are fresh."},
+    ],
+    "L2": [
+        {"q": "How does the speaker want the bubble tea?", "a": "With less sugar and no ice."},
+        {"q": "What toppings does the speaker choose?", "a": "Pearls and pudding."},
+        {"q": "How does the speaker want to pay?", "a": "By mobile."},
+    ],
+    "L3": [
+        {"q": "Why does the speaker ask about low-fat or full-fat milk?", "a": "Because they are trying to eat a bit healthier."},
+        {"q": "What does the speaker ask about the meat?", "a": "Whether it is fresh today, and the expiration date."},
+        {"q": "How many eggs does the speaker want?", "a": "A dozen."},
     ],
 }
