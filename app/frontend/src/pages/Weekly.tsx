@@ -173,7 +173,7 @@ export default function Weekly() {
   const [error, setError] = useState('')
 
   const [step, setStep] = useState(0)
-  const [dir, setDir] = useState<'next' | 'prev'>('next')
+  const [dir, setDir] = useState<'none' | 'next' | 'prev'>('none')
   const [retake, setRetake] = useState(false)
   const [result, setResult] = useState<WeeklyResult | null>(null)
   const [nextModule, setNextModule] = useState<NextModule | null>(null)
@@ -252,7 +252,7 @@ export default function Weekly() {
 
   const resetWizard = () => {
     setStep(0)
-    setDir('next')
+    setDir('none')
     setListen(0)
     setFluency(null)
     setChunksScore(null)
@@ -318,7 +318,28 @@ export default function Weekly() {
   if (loading) {
     return (
       <div className="page">
-        <div className="muted">加载中…</div>
+        <div className="page-head">
+          <div>
+            <div className="eyebrow">周测 · 满分 20，约 10 分钟</div>
+            <h1>周测</h1>
+          </div>
+        </div>
+        <div className="stepper">
+          {STEP_LABELS.map((label, i) => (
+            <div key={label} className={`stepper-item ${i === 0 ? 'active' : ''}`}>
+              <span className="stepper-num">{i + 1}</span>
+              <span>{label}</span>
+            </div>
+          ))}
+        </div>
+        <div className="card stack skeleton-card" aria-hidden="true">
+          <div className="skeleton w40" />
+          <div className="skeleton w100" />
+          <div className="skeleton w80" />
+          <div className="skeleton w60" />
+          <div className="skeleton w100" />
+          <div className="skeleton w40" />
+        </div>
       </div>
     )
   }

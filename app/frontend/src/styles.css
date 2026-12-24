@@ -806,11 +806,35 @@ label {
   transform: rotate(180deg);
 }
 
+.picker-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  /* cancels the .page flex gap while collapsed, then eases back to normal */
+  margin-top: -14px;
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    margin-top 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, transform 0.26s ease;
+}
+
+.picker-collapse.open {
+  grid-template-rows: 1fr;
+  margin-top: 0;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.picker-collapse-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
 .picker-panel {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  animation: slide-down 0.22s ease both;
 }
 
 .picker-head {
@@ -1881,6 +1905,58 @@ body,
 
 .wizard-step.slide-prev {
   animation-name: step-in-prev;
+}
+
+.wizard-step.slide-none {
+  animation: none;
+}
+
+/* ---------- skeleton (weekly loading) ---------- */
+
+.skeleton-card {
+  min-height: 320px;
+  gap: 14px;
+  padding-top: 22px;
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  height: 14px;
+  border-radius: 8px;
+  background: var(--surface-3);
+}
+
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  animation: shimmer 1.2s infinite;
+}
+
+.dark .skeleton::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton.w40 {
+  width: 40%;
+}
+.skeleton.w60 {
+  width: 60%;
+}
+.skeleton.w80 {
+  width: 80%;
+}
+.skeleton.w100 {
+  width: 100%;
 }
 
 .stepper-item {

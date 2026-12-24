@@ -110,32 +110,41 @@ export default function Review() {
         )}
       </div>
 
-      {pickerOpen && current && (
-        <div className="card picker-panel">
-          <div className="picker-head">
-            <span className="muted small">
-              选择要复习的卡片（{cards.length} 张到期，可不按推荐顺序）
-            </span>
-            <button className="btn btn-ghost btn-sm" onClick={() => setPickerOpen(false)}>
-              收起
-            </button>
-          </div>
-          <div className="picker-list">
-            {cards.map((c, i) => (
-              <button
-                key={c.chunk_id}
-                className={`picker-item ${i === currentIdx ? 'on' : ''}`}
-                onClick={() => {
-                  setCurrentIdx(i)
-                  setRevealed(false)
-                  setPickerOpen(false)
-                }}
-              >
-                <span className="chip">{c.module_code}</span>
-                <span className="picker-text">{c.zh}</span>
-                {i === currentIdx && <span className="picker-now">当前</span>}
-              </button>
-            ))}
+      {cards.length > 0 && current && (
+        <div className={`picker-collapse ${pickerOpen ? 'open' : ''}`} aria-hidden={!pickerOpen}>
+          <div className="picker-collapse-inner">
+            <div className="card picker-panel">
+              <div className="picker-head">
+                <span className="muted small">
+                  选择要复习的卡片（{cards.length} 张到期，可不按推荐顺序）
+                </span>
+                <button
+                  className="btn btn-ghost btn-sm"
+                  tabIndex={pickerOpen ? 0 : -1}
+                  onClick={() => setPickerOpen(false)}
+                >
+                  收起
+                </button>
+              </div>
+              <div className="picker-list">
+                {cards.map((c, i) => (
+                  <button
+                    key={c.chunk_id}
+                    className={`picker-item ${i === currentIdx ? 'on' : ''}`}
+                    tabIndex={pickerOpen ? 0 : -1}
+                    onClick={() => {
+                      setCurrentIdx(i)
+                      setRevealed(false)
+                      setPickerOpen(false)
+                    }}
+                  >
+                    <span className="chip">{c.module_code}</span>
+                    <span className="picker-text">{c.zh}</span>
+                    {i === currentIdx && <span className="picker-now">当前</span>}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       )}
