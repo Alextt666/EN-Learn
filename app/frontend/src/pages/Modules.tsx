@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, post } from '../api'
 import type { Module } from '../types'
@@ -15,10 +15,22 @@ export default function Modules() {
   const [loading, setLoading] = useState(true)
   const [switchingId, setSwitchingId] = useState<number | null>(null)
   const [dragId, setDragId] = useState<number | null>(null)
-  const [dragPoint, setDragPoint] = useState({ x: 0, y: 0 })
+  const [dragHeight, setDragHeight] = useState(0)
   const [savingOrder, setSavingOrder] = useState(false)
   const [notice, setNotice] = useState('')
+
+  const modulesRef = useRef<Module[]>([])
+  modulesRef.current = modules
+  const dragIdRef = useRef<number | null>(null)
+  dragIdRef.current = dragId
   const orderBeforeDrag = useRef<Module[] | null>(null)
+  const pointerRef = useRef({ x: 0, y: 0 })
+  const rafRef = useRef<number | null>(null)
+  const ghostRef = useRef<HTMLDivElement | null>(null)
+  const cardRefs = useRef(new Map<number, HTMLDivElement>())
+  const flipFromRef = useRef<Map<number, number> | null>(null)
+  const moveFrameRef = useRef<() => void>(() => {})
+  const persistRef = useRef<() => Promise<void>>(async () => {})
 
   const load = async () => {
     try {
@@ -35,11 +47,6 @@ export default function Modules() {
   useEffect(() => {
     load()
   }, [])
-
-  useEffect(() => {
-    document.body.classList.toggle('dragging-active', dragId !== null)
-    return () => document.body.classList.remove('dragging-active')
-  }, [dragId])
 
   const flash = (text: string) => {
     setNotice(text)
@@ -60,58 +67,92 @@ export default function Modules() {
     }
   }
 
-  // ---- drag & drop reorder (pointer events: mouse + touch) ----
-  // While dragging, the dragged card becomes a dashed placeholder slot and
-  // the other cards shift to make room; the order is saved on drop.
+  // ---- drag & drop reorder ----
+  // The dragged card is lifted out of the flow (floating ghost follows the
+  // pointer) and a dashed placeholder slot opens between cards; neighbours
+  // glide to make room (FLIP animation). Order is saved on drop.
 
-  const startDrag = (e: React.PointerEvent<HTMLButtonElement>, m: Module) => {
-    if (e.pointerType === 'mouse' && e.button !== 0) return
-    e.preventDefault()
-    e.stopPropagation()
-    e.currentTarget.setPointerCapture(e.pointerId)
-    orderBeforeDrag.current = modules
-    setDragId(m.id)
-    setDragPoint({ x: e.clientX, y: e.clientY })
-  }
+  const moveFrame = () => {
+    rafRef.current = null
+    const id = dragIdRef.current
+    if (id == null) return
+    const { x, y } = pointerRef.current
 
-  const moveDrag = (e: React.PointerEvent<HTMLButtonElement>) => {
-    if (dragId == null) return
-    setDragPoint({ x: e.clientX, y: e.clientY })
+    // floating ghost follows the pointer (direct DOM write, no React render)
+    const ghost = ghostRef.current
+    if (ghost) {
+      ghost.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -130%)`
+    }
 
-    // auto-scroll when the pointer gets close to the viewport edges
-    if (e.clientY < 90) window.scrollBy(0, -14)
-    else if (e.clientY > window.innerHeight - 90) window.scrollBy(0, 14)
+    // auto-scroll near viewport edges
+    if (y < 90) window.scrollBy(0, -14)
+    else if (y > window.innerHeight - 90) window.scrollBy(0, 14)
 
-    // insertion index among the other cards, by comparing pointer Y with midpoints
-    const others = Array.from(
-      document.querySelectorAll<HTMLElement>('[data-module-id]'),
-    ).filter((el) => Number(el.dataset.moduleId) !== dragId)
+    // insertion index: compare pointer Y with the midpoints of the real cards
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-module-id]'))
+    const tops = new Map<number, number>()
     let insertAt = 0
-    for (const el of others) {
+    for (const el of cards) {
+      const cardId = Number(el.dataset.moduleId)
       const rect = el.getBoundingClientRect()
-      if (e.clientY > rect.top + rect.height / 2) insertAt += 1
+      tops.set(cardId, rect.top)
+      if (y > rect.top + rect.height / 2) insertAt += 1
       else break
     }
 
-    setModules((prev) => {
-      const from = prev.findIndex((m) => m.id === dragId)
-      if (from < 0) return prev
-      const rest = prev.filter((m) => m.id !== dragId)
-      const target = Math.max(0, Math.min(insertAt, rest.length))
-      if (from === target) return prev
-      const next = [...rest]
-      next.splice(target, 0, prev[from])
-      return next
-    })
-  }
+    const prev = modulesRef.current
+    const from = prev.findIndex((m) => m.id === id)
+    if (from < 0) return
+    const rest = prev.filter((m) => m.id !== id)
+    const target = Math.max(0, Math.min(insertAt, rest.length))
+    if (from === target) return
 
-  const endDrag = async () => {
-    if (dragId == null) return
-    const current = modules
+    flipFromRef.current = tops
+    const next = [...rest]
+    next.splice(target, 0, prev[from])
+    setModules(next)
+  }
+  moveFrameRef.current = moveFrame
+
+  // FLIP: after a reorder, animate every shifted card from its old top to its new top
+  useLayoutEffect(() => {
+    const from = flipFromRef.current
+    if (!from) return
+    flipFromRef.current = null
+    const moved: { el: HTMLDivElement; dy: number }[] = []
+    cardRefs.current.forEach((el, id) => {
+      const oldTop = from.get(id)
+      const newTop = el.getBoundingClientRect().top
+      if (oldTop !== undefined && Math.abs(oldTop - newTop) > 0.5) {
+        moved.push({ el, dy: oldTop - newTop })
+      }
+    })
+    if (!moved.length) return
+    moved.forEach(({ el, dy }) => {
+      el.style.transition = 'none'
+      el.style.transform = `translateY(${dy}px)`
+    })
+    void document.body.offsetHeight
+    requestAnimationFrame(() => {
+      moved.forEach(({ el }) => {
+        el.style.transition = 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)'
+        el.style.transform = ''
+      })
+    })
+  }, [modules])
+
+  const persistOrder = async () => {
+    const current = modulesRef.current
     const before = orderBeforeDrag.current
     orderBeforeDrag.current = null
-    setDragId(null)
     const changed = !!before && current.some((m, i) => m.id !== before[i]?.id)
+    // clear FLIP inline styles once animations are done
+    window.setTimeout(() => {
+      cardRefs.current.forEach((el) => {
+        el.style.transition = ''
+        el.style.transform = ''
+      })
+    }, 260)
     if (!changed) return
     setSavingOrder(true)
     setError('')
@@ -125,6 +166,52 @@ export default function Modules() {
       setSavingOrder(false)
     }
   }
+  persistRef.current = persistOrder
+
+  const startDrag = (e: React.PointerEvent<HTMLButtonElement>, m: Module) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return
+    e.preventDefault()
+    e.stopPropagation()
+    const cardEl = e.currentTarget.closest('[data-module-id]') as HTMLElement | null
+    const h = cardEl ? cardEl.getBoundingClientRect().height : 120
+    pointerRef.current = { x: e.clientX, y: e.clientY }
+    orderBeforeDrag.current = modulesRef.current
+    dragIdRef.current = m.id
+    setDragHeight(h)
+    setDragId(m.id)
+    document.body.classList.add('dragging-active')
+
+    const onMove = (ev: PointerEvent) => {
+      pointerRef.current = { x: ev.clientX, y: ev.clientY }
+      if (rafRef.current == null) {
+        rafRef.current = requestAnimationFrame(() => moveFrameRef.current())
+      }
+    }
+    const onUp = () => {
+      window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('pointerup', onUp)
+      window.removeEventListener('pointercancel', onUp)
+      if (rafRef.current != null) {
+        cancelAnimationFrame(rafRef.current)
+        rafRef.current = null
+      }
+      document.body.classList.remove('dragging-active')
+      dragIdRef.current = null
+      setDragId(null)
+      void persistRef.current()
+    }
+    window.addEventListener('pointermove', onMove)
+    window.addEventListener('pointerup', onUp)
+    window.addEventListener('pointercancel', onUp)
+  }
+
+  // place the ghost at the pointer as soon as it mounts
+  useLayoutEffect(() => {
+    if (dragId != null && ghostRef.current) {
+      const { x, y } = pointerRef.current
+      ghostRef.current.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -130%)`
+    }
+  }, [dragId])
 
   // ---- restore default (week_no) order ----
 
@@ -178,60 +265,75 @@ export default function Modules() {
       {notice && <div className="banner banner-green">{notice}</div>}
       {loading && <div className="muted">加载中…</div>}
       <div className="module-list">
-        {modules.map((m) => (
-          <div
-            key={m.id}
-            data-module-id={m.id}
-            className={`card module-card status-${m.status} ${dragId === m.id ? 'dragging' : ''}`}
-          >
-            <div className="module-head">
-              <button
-                className="drag-handle"
-                title="拖拽调整顺序"
-                aria-label="拖拽调整顺序"
-                onPointerDown={(e) => startDrag(e, m)}
-                onPointerMove={moveDrag}
-                onPointerUp={endDrag}
-                onPointerCancel={endDrag}
-              >
-                ⠿
-              </button>
-              <Link to={`/modules/${m.id}`} className="module-link">
-                <div className="module-top">
-                  <span className="chip">{m.code}</span>
-                  <span className="muted small">第 {m.week_no} 周 · {m.domain}</span>
-                  <span className={`chip chip-${m.status === 'active' ? 'green' : m.status === 'done' ? 'blue' : 'plain'}`}>
-                    {STATUS_LABEL[m.status] ?? m.status}
-                  </span>
-                </div>
-                <div className="module-title">{m.title}</div>
-                <div className="muted small">{m.goal}</div>
-                <div className="module-meta muted small">
-                  语块 {m.chunk_count ?? 0} · 已学 {(m.learned_count ?? 0)}
-                </div>
-              </Link>
+        {modules.map((m) =>
+          dragId === m.id ? (
+            <div
+              key={m.id}
+              className="module-placeholder"
+              style={{ height: dragHeight }}
+              aria-hidden="true"
+            >
+              <span>松开放置到这里</span>
             </div>
-            <div className="module-actions">
-              {m.status === 'active' ? (
-                <span className="chip chip-green">当前学习模块</span>
-              ) : (
+          ) : (
+            <div
+              key={m.id}
+              ref={(el) => {
+                if (el) cardRefs.current.set(m.id, el)
+                else cardRefs.current.delete(m.id)
+              }}
+              data-module-id={m.id}
+              className={`card module-card status-${m.status}`}
+            >
+              <div className="module-head">
                 <button
-                  className="btn btn-soft btn-sm"
-                  onClick={() => activate(m)}
-                  disabled={switchingId === m.id || dragId !== null}
+                  className="drag-handle"
+                  title="拖拽调整顺序"
+                  aria-label="拖拽调整顺序"
+                  onPointerDown={(e) => startDrag(e, m)}
                 >
-                  {switchingId === m.id ? '切换中…' : '设为当前模块'}
+                  ⠿
                 </button>
-              )}
+                <Link to={`/modules/${m.id}`} className="module-link">
+                  <div className="module-top">
+                    <span className="chip">{m.code}</span>
+                    <span className="muted small">第 {m.week_no} 周 · {m.domain}</span>
+                    <span className={`chip chip-${m.status === 'active' ? 'green' : m.status === 'done' ? 'blue' : 'plain'}`}>
+                      {STATUS_LABEL[m.status] ?? m.status}
+                    </span>
+                  </div>
+                  <div className="module-title">{m.title}</div>
+                  <div className="muted small">{m.goal}</div>
+                  <div className="module-meta muted small">
+                    语块 {m.chunk_count ?? 0} · 已学 {(m.learned_count ?? 0)}
+                  </div>
+                </Link>
+              </div>
+              <div className="module-actions">
+                {m.status === 'active' ? (
+                  <span className="chip chip-green">当前学习模块</span>
+                ) : (
+                  <button
+                    className="btn btn-soft btn-sm"
+                    onClick={() => activate(m)}
+                    disabled={switchingId === m.id || dragId !== null}
+                  >
+                    {switchingId === m.id ? '切换中…' : '设为当前模块'}
+                  </button>
+                )}
+              </div>
             </div>
-          </div>
-        ))}
+          ),
+        )}
       </div>
 
       {dragModule && (
         <div
+          ref={ghostRef}
           className="drag-ghost"
-          style={{ left: dragPoint.x, top: dragPoint.y }}
+          style={{
+            transform: `translate3d(${pointerRef.current.x}px, ${pointerRef.current.y}px, 0) translate(-50%, -130%)`,
+          }}
           aria-hidden="true"
         >
           <span className="chip">{dragModule.code}</span>

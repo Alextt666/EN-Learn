@@ -1445,31 +1445,27 @@ label {
   cursor: grabbing;
 }
 
-.module-card.dragging {
-  position: relative;
-  border: 1.5px dashed var(--primary);
-  background: var(--primary-soft);
-  box-shadow: none;
-  transform: none;
-  opacity: 1;
-}
-
-.module-card.dragging .module-head,
-.module-card.dragging .module-actions {
-  opacity: 0.22;
-}
-
-.module-card.dragging::after {
-  content: '松开放置到这里';
-  position: absolute;
-  inset: 0;
+.module-placeholder {
   display: flex;
   align-items: center;
   justify-content: center;
+  border: 1.5px dashed var(--primary);
+  border-radius: var(--radius);
+  background: var(--primary-soft);
+  color: var(--primary-dark);
   font-size: 13px;
   font-weight: 600;
-  color: var(--primary-dark);
-  pointer-events: none;
+  transition: height 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: fade-in 0.15s ease both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .modules-toolbar {
@@ -1483,9 +1479,11 @@ label {
 
 .drag-ghost {
   position: fixed;
+  left: 0;
+  top: 0;
   z-index: 100;
   pointer-events: none;
-  transform: translate(-50%, -130%);
+  will-change: transform;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -1499,7 +1497,6 @@ label {
   max-width: 82vw;
   white-space: nowrap;
   overflow: hidden;
-  animation: scale-in 0.14s ease both;
 }
 
 .drag-ghost-title {
