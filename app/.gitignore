@@ -1,0 +1,9 @@
+backend/.venv
+backend/data
+backend/.smoke-data
+backend/.pytest_cache
+**/__pycache__
+frontend/node_modules
+frontend/dist
+.env
+data

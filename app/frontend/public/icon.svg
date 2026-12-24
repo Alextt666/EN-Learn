@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#2f6f4f"/>
+  <path d="M128 168c0-22 18-40 40-40h176c22 0 40 18 40 40v128c0 22-18 40-40 40h-88l-72 64v-64h-16c-22 0-40-18-40-40V168z" fill="#ffffff" opacity="0.96"/>
+  <text x="256" y="268" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="112" font-weight="700" fill="#2f6f4f">10</text>
+</svg>
