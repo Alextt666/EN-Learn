@@ -57,8 +57,8 @@ def test_full_learning_loop(client):
 
     # every module in the roadmap has content seeded
     mods = client.get("/api/modules").json()["modules"]
-    assert len(mods) == 29
-    assert {"D1", "D2", "D3", "T1", "T2", "T3", "T4", "T5", "T6", "T7", "O1", "O2", "O3", "L1", "L2", "L3"} <= {m["code"] for m in mods}
+    assert len(mods) == 44
+    assert {"G3", "G4", "G5", "S4", "S5", "S6", "S7", "A3", "A4", "A5", "A6", "H3", "H4", "H5", "H6"} <= {m["code"] for m in mods}
     assert all(m["chunk_count"] >= 9 for m in mods), [(m["code"], m["chunk_count"]) for m in mods]
 
     # today + steps

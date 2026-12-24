@@ -254,6 +254,126 @@ MATERIAL_SCRIPTS: dict[str, str] = {
         "this meat fresh today? What's the expiration date on this? Could I get a dozen eggs, please? "
         "Do you have any frozen vegetables? Could I get a bag, please? Thanks."
     ),
+    "G3": (
+        "Hi team, quick heads-up about tomorrow's release. I'm writing to follow up on our last "
+        "conversation about the export issue. Please find the updated document attached. Could you "
+        "confirm receipt of this email? Just a gentle reminder about the deadline on Friday. Let me "
+        "know if you have any questions. Looping in Alex from the design team. Sorry for the late "
+        "reply — I was out of office. I'll get back to you by end of day. Thanks for the quick "
+        "turnaround."
+    ),
+    "G4": (
+        "Hi everyone, can everyone hear me okay? Great. Let's wait a couple of minutes for the others "
+        "to join. Sorry, I was on mute. You're breaking up a bit. Could you repeat that? I'll share "
+        "my screen now. Does that time work across time zones? My time zone is GMT plus eight. Could "
+        "you put that in the chat? Let's take the rest offline. I'll send out the meeting notes right "
+        "after."
+    ),
+    "G5": (
+        "Hey, how was your weekend? Not bad — I finally got some rest. How's the new project going? "
+        "Same as usual, busy but good. Do you want to grab a coffee sometime? Have you tried the new "
+        "place downstairs? I'm more of a tea person, actually. Nice to meet you — I've heard a lot "
+        "about you. Let me introduce you to the team. Anyway, I should get back to work. Catch you "
+        "later."
+    ),
+    "S4": (
+        "Hey, could you take a look at my PR when you have a moment? Thanks. This looks good to me "
+        "overall. Nit: we could rename this variable for clarity. Could we add a test case for this "
+        "edge case? Any reason you chose this approach over the simpler one? I'd suggest extracting "
+        "this into a helper function. This could cause a memory leak if the listener isn't removed. "
+        "Looks good — approving. Requesting changes for the error handling part. Let's not block the "
+        "release on this — we can follow up."
+    ),
+    "S5": (
+        "Thanks for joining. Let me walk you through the high-level design. The system has three main "
+        "components: the client, the API gateway and the processing service. How does it scale if the "
+        "traffic doubles? How do we keep the data consistent across services? What happens if this "
+        "service goes down? We can add a cache layer in front of the database. That's a valid "
+        "concern. Let me address it. We chose this trade-off to ship faster. Let's write down the "
+        "open questions and follow up. I'll update the design doc with your feedback."
+    ),
+    "S6": (
+        "Okay, let's plan the next sprint. This task should take about two days. Let's break it down "
+        "into smaller tasks. There's some uncertainty around the third-party API. We have a buffer of "
+        "one day for testing. What's the critical path here? Can we parallelize these two tasks? Now, "
+        "for the retrospective: let's review what went well and what didn't. The main bottleneck was "
+        "the review process. What can we improve next sprint? Let's assign owners and deadlines for "
+        "each action item."
+    ),
+    "S7": (
+        "Hi everyone, thanks for coming. Today I'll talk about how we optimized batch export in Magic "
+        "Cut. Here's the agenda for the next twenty minutes. First, some background on the problem. "
+        "As you can see on this slide, export used to block the UI. Let me show you a quick demo. "
+        "This is how it works under the hood. Any questions so far? That's a great question. Let me "
+        "clarify. I don't have the number off the top of my head, but I can follow up. Thanks for "
+        "your time — slides will be shared afterwards."
+    ),
+    "A3": (
+        "Let's work on the prompt for the highlight agent. Let's refine the prompt to make the output "
+        "more consistent. We should give the model a clear role and constraints. Let's add a few "
+        "examples to the prompt. The context window is getting too long. Can we summarize the history "
+        "before sending it to the model? The agent needs to call the search tool first. What happens "
+        "if the tool call fails? We should add a retry and a fallback response. Let's log the prompt "
+        "version with each request. The output format isn't stable — let's use JSON mode."
+    ),
+    "A4": (
+        "We're building a knowledge base for our support team. We split the documents into small "
+        "chunks before indexing. Each chunk is converted into an embedding vector. The retriever "
+        "returns the top five relevant chunks. The answer should cite the source documents. What if "
+        "the retrieval misses the right document? We can add a keyword search as a fallback. The "
+        "model sometimes makes things up when the context is missing. We should check whether the "
+        "answer is grounded in the retrieved text. How do we keep the knowledge base up to date? "
+        "Let's evaluate retrieval quality separately from generation."
+    ),
+    "A5": (
+        "Let's talk about serving the model. We're serving the model behind an API gateway. The p95 "
+        "latency is around 800 milliseconds. Can we batch requests to improve throughput? Let's cache "
+        "common requests to save cost. We can use a smaller quantized model for simple tasks. The GPU "
+        "is only at 30 percent utilization. We need a fallback when the model service times out. "
+        "Let's roll it out to five percent of traffic first. We should monitor error rate and latency "
+        "after release. Can we autoscale the inference workers?"
+    ),
+    "A6": (
+        "Before we launch the AI feature, let's review safety and compliance. We should set clear "
+        "expectations about what the AI can do. Users should always know when they're talking to an "
+        "AI. Let's add a human review step before publishing. We need to filter out unsafe or "
+        "sensitive content. Personal data shouldn't be sent to third-party models. We should "
+        "anonymize user data before using it for training. What's our policy on user feedback and "
+        "corrections? We need to log AI decisions for auditing. Let's add a disclaimer to "
+        "AI-generated content. If the model is unsure, it should ask the user to confirm."
+    ),
+    "H3": (
+        "Okay, let's start the hardware design review. Let's go through the schematic page by page. "
+        "This pin should be pulled up to 3.3 volts. Do we need an ESD protection diode here? The PCB "
+        "needs more spacing around the antenna. Can we move the connector closer to the edge? Let's "
+        "check the thermal design for the power chip. The enclosure doesn't leave enough room for the "
+        "speaker. Please run a DFM check before we release the board. Did we update the BOM with the "
+        "new part? Let's add test points for the main signals."
+    ),
+    "H4": (
+        "Let's talk about testing and certification. Let's write a test plan for the new board. We "
+        "need to run a burn-in test for 48 hours. How many samples do we need for the drop test? The "
+        "device failed the EMC test. We need to pass CE and FCC certification before launch. What's "
+        "the status of the safety certification? Let's check the test report from the lab. The "
+        "temperature test showed some issues at 60 degrees. We should fix the issue and re-test. Can "
+        "we get the certificate before the end of the quarter?"
+    ),
+    "H5": (
+        "Let's review the cost of the new board. Can you send us the updated BOM with unit prices? "
+        "The main chip accounts for 40 percent of the cost. Do we have a second source for this "
+        "component? Can we replace this part with a cheaper alternative? We need to check if the "
+        "alternative is pin-compatible. What's the MOQ for this component? The lead time is twelve "
+        "weeks for this part. Can you give us a volume discount for 10k units? Let's target a five "
+        "percent cost reduction this quarter. Please update the cost sheet after the change."
+    ),
+    "H6": (
+        "Let's talk about the pilot run. When can we start the pilot production run? The first-pass "
+        "yield was only 85 percent. What are the top three defect types? We need a fixture for the "
+        "functional test. Please check the process instructions for this step. The soldering "
+        "temperature is too high. Can we improve the yield by changing the stencil design? We need to "
+        "do a small batch of 100 units first. Let's review the pilot run report together. Once the "
+        "yield is stable, we'll move to mass production."
+    ),
 }
 
 # Three short-answer comprehension questions per module's listening script.
@@ -404,5 +524,81 @@ QUIZZES: dict[str, list[dict[str, str]]] = {
         {"q": "Why does the speaker ask about low-fat or full-fat milk?", "a": "Because they are trying to eat a bit healthier."},
         {"q": "What does the speaker ask about the meat?", "a": "Whether it is fresh today, and the expiration date."},
         {"q": "How many eggs does the speaker want?", "a": "A dozen."},
+    ],
+
+    "G3": [
+        {"q": "What is the email following up on?", "a": "The last conversation about the export issue."},
+        {"q": "What is attached to the email?", "a": "The updated document."},
+        {"q": "Why does the writer apologize?", "a": "For the late reply — they were out of office."},
+    ],
+    "G4": [
+        {"q": "What does the speaker ask when someone is breaking up?", "a": "To repeat what they said."},
+        {"q": "What is the speaker's time zone?", "a": "GMT plus eight."},
+        {"q": "What will the speaker do right after the meeting?", "a": "Send out the meeting notes."},
+    ],
+    "G5": [
+        {"q": "How was the speaker's weekend?", "a": "Not bad — they finally got some rest."},
+        {"q": "What drink does the speaker prefer?", "a": "Tea."},
+        {"q": "Why does the speaker end the chat?", "a": "They should get back to work."},
+    ],
+    "S4": [
+        {"q": "What small suggestion does the reviewer make?", "a": "Renaming a variable for clarity (a nit)."},
+        {"q": "What potential problem does the reviewer point out?", "a": "A memory leak if the listener isn't removed."},
+        {"q": "What do they decide about the release?", "a": "Not to block the release; follow up later."},
+    ],
+    "S5": [
+        {"q": "How many main components does the system have?", "a": "Three: the client, the API gateway and the processing service."},
+        {"q": "What does the speaker suggest adding in front of the database?", "a": "A cache layer."},
+        {"q": "What will the speaker do with the feedback?", "a": "Update the design doc."},
+    ],
+    "S6": [
+        {"q": "How long should the task take?", "a": "About two days."},
+        {"q": "What is the uncertainty about?", "a": "The third-party API."},
+        {"q": "What was the main bottleneck in the retrospective?", "a": "The review process."},
+    ],
+    "S7": [
+        {"q": "What is the talk about?", "a": "How they optimized batch export in Magic Cut."},
+        {"q": "What used to happen before the optimization?", "a": "Export used to block the UI."},
+        {"q": "What will happen to the slides?", "a": "They will be shared afterwards."},
+    ],
+    "A3": [
+        {"q": "What should be added to the prompt to make output more consistent?", "a": "A clear role, constraints and a few examples."},
+        {"q": "What is the issue with the context window?", "a": "It is getting too long; they should summarize history first."},
+        {"q": "What is suggested for unstable output format?", "a": "Use JSON mode."},
+    ],
+    "A4": [
+        {"q": "What happens to each chunk before indexing?", "a": "It is converted into an embedding vector."},
+        {"q": "What is the fallback if retrieval misses the right document?", "a": "Keyword search."},
+        {"q": "What should the answer cite?", "a": "The source documents."},
+    ],
+    "A5": [
+        {"q": "What is the p95 latency?", "a": "Around 800 milliseconds."},
+        {"q": "What is suggested for simple tasks?", "a": "A smaller quantized model."},
+        {"q": "How will they roll out the change?", "a": "To five percent of traffic first."},
+    ],
+    "A6": [
+        {"q": "What should users always know?", "a": "When they are talking to an AI."},
+        {"q": "What should happen to personal data before training?", "a": "It should be anonymized and not sent to third-party models."},
+        {"q": "What should the model do if it is unsure?", "a": "Ask the user to confirm."},
+    ],
+    "H3": [
+        {"q": "What should the pin be pulled up to?", "a": "3.3 volts."},
+        {"q": "What issue does the enclosure have?", "a": "It doesn't leave enough room for the speaker."},
+        {"q": "What check should be run before releasing the board?", "a": "A DFM check."},
+    ],
+    "H4": [
+        {"q": "How long is the burn-in test?", "a": "48 hours."},
+        {"q": "Which certification is needed before launch?", "a": "CE and FCC."},
+        {"q": "What issue did the temperature test show?", "a": "Issues at 60 degrees."},
+    ],
+    "H5": [
+        {"q": "What share of the cost does the main chip take?", "a": "40 percent."},
+        {"q": "What must be checked before using the alternative part?", "a": "Whether it is pin-compatible."},
+        {"q": "What is the cost reduction target?", "a": "Five percent this quarter."},
+    ],
+    "H6": [
+        {"q": "What was the first-pass yield?", "a": "Only 85 percent."},
+        {"q": "What is needed for the functional test?", "a": "A fixture."},
+        {"q": "When will they move to mass production?", "a": "Once the yield is stable."},
     ],
 }

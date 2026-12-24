@@ -2644,6 +2644,1371 @@
           "audio_file": "0237a0945a9417e3c274053dc2c172b6c50e50e3.mp3"
         }
       ]
+    },
+    {
+      "code": "G3",
+      "domain": "通用职场",
+      "title": "邮件与即时消息：开头、跟进与催办",
+      "goal": "能写英文邮件/IM：说明来意、发附件、确认收到、催进度、抄送与收尾",
+      "week_no": 31,
+      "material_title": "邮件与 IM：跟进、附件、催办与收尾（范本音频）",
+      "material_url": "",
+      "material_note": "同步事项、跟进上次沟通、附件、确认收到、友情提醒、抄送、道歉、给回复时间、感谢。",
+      "material_text": "Hi team, quick heads-up about tomorrow's release. I'm writing to follow up on our last conversation about the export issue. Please find the updated document attached. Could you confirm receipt of this email? Just a gentle reminder about the deadline on Friday. Let me know if you have any questions. Looping in Alex from the design team. Sorry for the late reply — I was out of office. I'll get back to you by end of day. Thanks for the quick turnaround.",
+      "material_audio": "41bf4e5427c626c841f2b6a6e165fdef1a4d285e.mp3",
+      "quiz": [
+        {
+          "q": "What is the email following up on?",
+          "a": "The last conversation about the export issue."
+        },
+        {
+          "q": "What is attached to the email?",
+          "a": "The updated document."
+        },
+        {
+          "q": "Why does the writer apologize?",
+          "a": "For the late reply — they were out of office."
+        }
+      ],
+      "speaking_prompt": "用 60 秒口述一封跟进邮件的内容：背景、附件、截止时间和需要的回复",
+      "writing_prompt": "写一封 4 句英文邮件：跟进上次沟通、附文档、提醒周五截止、请对方确认收到。",
+      "roleplay_prompt": "给团队发一条发布前同步消息：说明事项、附上文档、提醒截止时间并抄送设计同事。",
+      "chunks": [
+        {
+          "en": "Hi team, quick heads-up about tomorrow's release.",
+          "zh": "大家好，快速同步一下明天发布的事",
+          "tip": "邮件/IM 开头",
+          "audio_file": "848dcb5d1e5841914d38d947c895894b2da7c775.mp3"
+        },
+        {
+          "en": "I'm writing to follow up on our last conversation.",
+          "zh": "我写信是想跟进一下上次的沟通",
+          "tip": "说明来意",
+          "audio_file": "0d74923361189b8023a5ad7cdbffe46e2d585b55.mp3"
+        },
+        {
+          "en": "Please find the updated document attached.",
+          "zh": "更新后的文档见附件",
+          "tip": "附件",
+          "audio_file": "713db6184c3bac0c230a003ac0d30b0a3750c564.mp3"
+        },
+        {
+          "en": "Could you confirm receipt of this email?",
+          "zh": "能确认一下你收到这封邮件了吗？",
+          "tip": "确认收到",
+          "audio_file": "18ab109e69a74e0a14d262669055da774c04a963.mp3"
+        },
+        {
+          "en": "Just a gentle reminder about the deadline on Friday.",
+          "zh": "友情提醒一下周五的截止时间",
+          "tip": "催进度",
+          "audio_file": "c43a4f559222224782332ab8675ef9594d743961.mp3"
+        },
+        {
+          "en": "Let me know if you have any questions.",
+          "zh": "有问题随时告诉我",
+          "tip": "收尾",
+          "audio_file": "d7fb00a9c4526c948e553b46f0220aab891034a7.mp3"
+        },
+        {
+          "en": "Looping in Alex from the design team.",
+          "zh": "抄送一下设计团队的 Alex",
+          "tip": "抄送",
+          "audio_file": "bf9b56358f0bfacca8f44eccbe120c58606b33fc.mp3"
+        },
+        {
+          "en": "Sorry for the late reply — I was out of office.",
+          "zh": "抱歉回晚了，我休假了",
+          "tip": "道歉",
+          "audio_file": "a05388bde088bb54c5f38f50fce1f3ac87619ee3.mp3"
+        },
+        {
+          "en": "I'll get back to you by end of day.",
+          "zh": "我今天下班前回复你",
+          "tip": "给时间",
+          "audio_file": "4d6360528f684ab800742f6dd66b59287ff45c30.mp3"
+        },
+        {
+          "en": "Thanks for the quick turnaround.",
+          "zh": "感谢这么快处理",
+          "tip": "感谢",
+          "audio_file": "53f245527121d38a59f59d206df63ba3a0273d80.mp3"
+        }
+      ]
+    },
+    {
+      "code": "G4",
+      "domain": "通用职场",
+      "title": "电话、视频会议与跨时区协作",
+      "goal": "能开电话/视频会议：确认信号、处理静音和卡顿、共享屏幕、约跨时区时间、发纪要",
+      "week_no": 32,
+      "material_title": "视频会议：试音、静音、共享屏幕与跨时区（范本音频）",
+      "material_url": "",
+      "material_note": "能否听见、等人、静音、卡顿重说、共享屏幕、跨时区、GMT+8、聊天框、线下聊、会议纪要。",
+      "material_text": "Hi everyone, can everyone hear me okay? Great. Let's wait a couple of minutes for the others to join. Sorry, I was on mute. You're breaking up a bit. Could you repeat that? I'll share my screen now. Does that time work across time zones? My time zone is GMT plus eight. Could you put that in the chat? Let's take the rest offline. I'll send out the meeting notes right after.",
+      "material_audio": "04d30fce3cd1ddf5dc6b2654915fd2b7c37c3107.mp3",
+      "quiz": [
+        {
+          "q": "What does the speaker ask when someone is breaking up?",
+          "a": "To repeat what they said."
+        },
+        {
+          "q": "What is the speaker's time zone?",
+          "a": "GMT plus eight."
+        },
+        {
+          "q": "What will the speaker do right after the meeting?",
+          "a": "Send out the meeting notes."
+        }
+      ],
+      "speaking_prompt": "用 60 秒模拟主持一次视频会议的开场和收尾",
+      "writing_prompt": "写 3 句会议纪要：结论、待办、下次会议时间（含时区）。",
+      "roleplay_prompt": "主持一次跨时区视频会议：开场确认声音、共享屏幕、处理卡顿，并约定下次时间。",
+      "chunks": [
+        {
+          "en": "Can everyone hear me okay?",
+          "zh": "大家能听清我说话吗？",
+          "tip": "开电话",
+          "audio_file": "9e3bacab0019d88984d4c15563c49b3d26112f77.mp3"
+        },
+        {
+          "en": "You're breaking up a bit. Could you repeat that?",
+          "zh": "你那边有点卡，能重复一下吗？",
+          "tip": "信号不好",
+          "audio_file": "9460a2a7178641db9974ccc28d0bd5bc853eaa9e.mp3"
+        },
+        {
+          "en": "Sorry, I was on mute.",
+          "zh": "抱歉，我刚才静音了",
+          "tip": "常见状况",
+          "audio_file": "63685a117e3757a99e82bad61e8dc7aa2c0825ca.mp3"
+        },
+        {
+          "en": "Let's wait a couple of minutes for the others to join.",
+          "zh": "我们等几分钟其他人进来",
+          "tip": "等人",
+          "audio_file": "b629dcb73c7a31e7b926b38a3fe5c4b427d22e99.mp3"
+        },
+        {
+          "en": "I'll share my screen now.",
+          "zh": "我现在共享屏幕",
+          "tip": "共享屏幕",
+          "audio_file": "dfdea8f0941bd6bf2d35dd8c8964effde8192040.mp3"
+        },
+        {
+          "en": "Does that time work across time zones?",
+          "zh": "那个时间跨时区合适吗？",
+          "tip": "跨时区",
+          "audio_file": "7f12bdc3ebbf9bf74827fe1173ea87983bfb2708.mp3"
+        },
+        {
+          "en": "My time zone is GMT plus eight.",
+          "zh": "我的时区是 GMT+8",
+          "tip": "时区",
+          "audio_file": "aedbd9eb9e66766ac0ec479e6cef0b9c3cd4e310.mp3"
+        },
+        {
+          "en": "Could you put that in the chat?",
+          "zh": "能发在聊天框里吗？",
+          "tip": "记下来",
+          "audio_file": "daa455f6c07554c22d7d9ffa85c9caeeaa6ee563.mp3"
+        },
+        {
+          "en": "Let's take the rest offline.",
+          "zh": "剩下的我们线下聊",
+          "tip": "控制时间",
+          "audio_file": "970eacfe44ea634d9ca68fd823f178df7191de6b.mp3"
+        },
+        {
+          "en": "I'll send out the meeting notes right after.",
+          "zh": "会后我马上发会议纪要",
+          "tip": "纪要",
+          "audio_file": "e56bd472a6326d9772d3b16dbdf0c0ba16baff0e.mp3"
+        }
+      ]
+    },
+    {
+      "code": "G5",
+      "domain": "通用职场",
+      "title": "职场社交与闲聊：寒暄、约咖啡与介绍",
+      "goal": "能和同事自然寒暄：聊周末、问项目、约咖啡、介绍彼此并礼貌结束对话",
+      "week_no": 33,
+      "material_title": "职场闲聊：周末、约咖啡、介绍与结束对话（范本音频）",
+      "material_url": "",
+      "material_note": "问周末、回应、问项目、万能回答、约咖啡、找话题、饮食偏好、初次见面、介绍团队、结束闲聊。",
+      "material_text": "Hey, how was your weekend? Not bad — I finally got some rest. How's the new project going? Same as usual, busy but good. Do you want to grab a coffee sometime? Have you tried the new place downstairs? I'm more of a tea person, actually. Nice to meet you — I've heard a lot about you. Let me introduce you to the team. Anyway, I should get back to work. Catch you later.",
+      "material_audio": "5f146aec8b7b8dbdd40b5364dbfc69e668beca16.mp3",
+      "quiz": [
+        {
+          "q": "How was the speaker's weekend?",
+          "a": "Not bad — they finally got some rest."
+        },
+        {
+          "q": "What drink does the speaker prefer?",
+          "a": "Tea."
+        },
+        {
+          "q": "Why does the speaker end the chat?",
+          "a": "They should get back to work."
+        }
+      ],
+      "speaking_prompt": "用 60 秒模拟一次茶水间闲聊：寒暄、找话题、约咖啡、结束",
+      "writing_prompt": "给同事发英文 IM：感谢今天的咖啡聊天，约下次一起吃饭。",
+      "roleplay_prompt": "茶水间遇到新同事：寒暄周末、问项目、约咖啡，并介绍给团队其他成员。",
+      "chunks": [
+        {
+          "en": "How was your weekend?",
+          "zh": "周末过得怎么样？",
+          "tip": "寒暄",
+          "audio_file": "2616d742e39cc691a626096bd615e19d330a8700.mp3"
+        },
+        {
+          "en": "Not bad — I finally got some rest.",
+          "zh": "还不错，终于休息了一下",
+          "tip": "回应",
+          "audio_file": "ec274605168369d43d4d52308520a41e800b6c63.mp3"
+        },
+        {
+          "en": "How's the new project going?",
+          "zh": "新项目进展怎么样？",
+          "tip": "问工作",
+          "audio_file": "30d2f773b9b75914707954703d92ca68da6a2566.mp3"
+        },
+        {
+          "en": "Same as usual, busy but good.",
+          "zh": "老样子，忙但挺好",
+          "tip": "万能回答",
+          "audio_file": "5ac1b3081652fa42d883d5c77cb4b86038ad6698.mp3"
+        },
+        {
+          "en": "Do you want to grab a coffee sometime?",
+          "zh": "改天一起喝杯咖啡？",
+          "tip": "约咖啡",
+          "audio_file": "6c08378035279f63166e442087f174459918edaf.mp3"
+        },
+        {
+          "en": "Have you tried the new place downstairs?",
+          "zh": "楼下新店你试过吗？",
+          "tip": "找话题",
+          "audio_file": "5ab2bd74acc4caec929dffd4baf95ecb6e3130a9.mp3"
+        },
+        {
+          "en": "I'm more of a tea person, actually.",
+          "zh": "其实我更喜欢喝茶",
+          "tip": "聊喜好",
+          "audio_file": "ccbffcad0f927f09f9abb1208a5a0280527bf8e4.mp3"
+        },
+        {
+          "en": "Nice to meet you — I've heard a lot about you.",
+          "zh": "很高兴认识你，久仰",
+          "tip": "初次见面",
+          "audio_file": "b616501ef0fc978249043d5161836bd233c4343d.mp3"
+        },
+        {
+          "en": "Let me introduce you to the team.",
+          "zh": "我带你认识一下团队",
+          "tip": "介绍",
+          "audio_file": "016d3b248ad7a46101d89bf5f8b615fe452ae587.mp3"
+        },
+        {
+          "en": "Anyway, I should get back to work.",
+          "zh": "好了，我得回去干活了",
+          "tip": "结束闲聊",
+          "audio_file": "fa35a070919cb7424ec1e156496cf3b9b50d5870.mp3"
+        }
+      ]
+    },
+    {
+      "code": "S4",
+      "domain": "软件工程",
+      "title": "代码评审：PR、评论与批准",
+      "goal": "能请人评审、写评审意见、提改进建议、请求修改和批准合并",
+      "week_no": 34,
+      "material_title": "代码评审：nit、测试、风险与 approve（范本音频）",
+      "material_url": "",
+      "material_note": "请评审、总体评价、nit 改命名、补测试、提问方案、抽函数、指出内存泄漏、批准、request changes、别卡发布。",
+      "material_text": "Hey, could you take a look at my PR when you have a moment? Thanks. This looks good to me overall. Nit: we could rename this variable for clarity. Could we add a test case for this edge case? Any reason you chose this approach over the simpler one? I'd suggest extracting this into a helper function. This could cause a memory leak if the listener isn't removed. Looks good — approving. Requesting changes for the error handling part. Let's not block the release on this — we can follow up.",
+      "material_audio": "af4a73d77512fe70367f95e6091e8245338e7013.mp3",
+      "quiz": [
+        {
+          "q": "What small suggestion does the reviewer make?",
+          "a": "Renaming a variable for clarity (a nit)."
+        },
+        {
+          "q": "What potential problem does the reviewer point out?",
+          "a": "A memory leak if the listener isn't removed."
+        },
+        {
+          "q": "What do they decide about the release?",
+          "a": "Not to block the release; follow up later."
+        }
+      ],
+      "speaking_prompt": "用 60 秒描述一次代码评审：发现的问题、建议和最终结论",
+      "writing_prompt": "写 3 条 PR 评审评论：命名建议、补测试、错误处理需要修改。",
+      "roleplay_prompt": "你提交了一个 PR：请同事评审，并对一条关于内存泄漏的意见作出回应。",
+      "chunks": [
+        {
+          "en": "Could you take a look at my PR when you have a moment?",
+          "zh": "有空帮我看一下我的 PR 吗？",
+          "tip": "请评审",
+          "audio_file": "737536a8dda8316190b13bfe8fbea66dc38c3fac.mp3"
+        },
+        {
+          "en": "This looks good to me overall.",
+          "zh": "整体我看没问题",
+          "tip": "总体评价",
+          "audio_file": "257bad05fb91baec1d0ff4309edf5bfe9046426b.mp3"
+        },
+        {
+          "en": "Nit: we could rename this variable for clarity.",
+          "zh": "小建议：这个变量可以改个更清楚的名字",
+          "tip": "nit",
+          "audio_file": "971521e322e7cc0f7c3c3d764bae182886e4fee1.mp3"
+        },
+        {
+          "en": "Could we add a test case for this edge case?",
+          "zh": "这个边界情况能补个测试吗？",
+          "tip": "要测试",
+          "audio_file": "a3a0be1d8a74f0d8b9a6d8baf11a3c6bed12e0cd.mp3"
+        },
+        {
+          "en": "Any reason you chose this approach over ___ ?",
+          "zh": "为什么选这个方案而不是 ___？",
+          "tip": "提问",
+          "audio_file": "6ae590678411692937cec6bf5671e3e8529a9d3b.mp3"
+        },
+        {
+          "en": "I'd suggest extracting this into a helper function.",
+          "zh": "建议抽成一个辅助函数",
+          "tip": "给建议",
+          "audio_file": "bf03e6288e7aa2c949851e25c6a24a81beaf6d07.mp3"
+        },
+        {
+          "en": "This could cause a memory leak if the listener isn't removed.",
+          "zh": "监听器不移除可能导致内存泄漏",
+          "tip": "指出风险",
+          "audio_file": "99c7fa13e010e2cdc36ac50dbe6e872bfefc9eb6.mp3"
+        },
+        {
+          "en": "Looks good — approving.",
+          "zh": "看着不错，批准了",
+          "tip": "批准",
+          "audio_file": "9540cc3723299a089ed018e8ac69470d769cca11.mp3"
+        },
+        {
+          "en": "Requesting changes for the error handling part.",
+          "zh": "错误处理部分需要改一下",
+          "tip": "请求修改",
+          "audio_file": "f9b24b666be7e48b8f0cacd1c2208797cbdf850c.mp3"
+        },
+        {
+          "en": "Let's not block the release on this — we can follow up.",
+          "zh": "别因为这个卡发布，可以后续跟进",
+          "tip": "权衡",
+          "audio_file": "c57628bc4913e425e4b951a97194f31b9d12f144.mp3"
+        }
+      ]
+    },
+    {
+      "code": "S5",
+      "domain": "软件工程",
+      "title": "架构设计与技术评审",
+      "goal": "能讲架构设计、讨论扩展性/一致性/容错，并回应评审质疑",
+      "week_no": 35,
+      "material_title": "架构评审：组件、扩展性、一致性与取舍（范本音频）",
+      "material_url": "",
+      "material_note": "整体设计、三组件、流量翻倍、一致性、服务挂了、缓存层、回应质疑、取舍、待定问题、更新设计文档。",
+      "material_text": "Thanks for joining. Let me walk you through the high-level design. The system has three main components: the client, the API gateway and the processing service. How does it scale if the traffic doubles? How do we keep the data consistent across services? What happens if this service goes down? We can add a cache layer in front of the database. That's a valid concern. Let me address it. We chose this trade-off to ship faster. Let's write down the open questions and follow up. I'll update the design doc with your feedback.",
+      "material_audio": "2fee79cbf526af0e25527093150cfda199d89514.mp3",
+      "quiz": [
+        {
+          "q": "How many main components does the system have?",
+          "a": "Three: the client, the API gateway and the processing service."
+        },
+        {
+          "q": "What does the speaker suggest adding in front of the database?",
+          "a": "A cache layer."
+        },
+        {
+          "q": "What will the speaker do with the feedback?",
+          "a": "Update the design doc."
+        }
+      ],
+      "speaking_prompt": "用 60 秒讲清一个系统的高层设计、扩展性和容错",
+      "writing_prompt": "写 3 句设计文档更新说明：改动点、取舍原因、待定问题。",
+      "roleplay_prompt": "做一次架构评审开场：介绍三个组件，回应“流量翻倍怎么扩展”和“服务挂了怎么办”。",
+      "chunks": [
+        {
+          "en": "Let me walk you through the high-level design.",
+          "zh": "我带大家过一下整体设计",
+          "tip": "开场",
+          "audio_file": "874112d45dc361ea87fbe5d160fc57a90f74ef98.mp3"
+        },
+        {
+          "en": "The system has three main components: ___ .",
+          "zh": "系统主要有三个部分：___",
+          "tip": "讲结构",
+          "audio_file": "af86739ddee10ba1af24083bdb5250085972882a.mp3"
+        },
+        {
+          "en": "How does it scale if the traffic doubles?",
+          "zh": "流量翻倍时怎么扩展？",
+          "tip": "问扩展性",
+          "audio_file": "9d640df1f59f57eee802419fac1e2b0396f61fed.mp3"
+        },
+        {
+          "en": "How do we keep the data consistent across services?",
+          "zh": "跨服务的数据一致性怎么保证？",
+          "tip": "一致性",
+          "audio_file": "72737ab8e610bdefb92102dc30c2a9185fab7e0e.mp3"
+        },
+        {
+          "en": "What happens if this service goes down?",
+          "zh": "这个服务挂了会怎样？",
+          "tip": "容错",
+          "audio_file": "75dde328f3df2c2f0735cbb49552f07c83dfea80.mp3"
+        },
+        {
+          "en": "We can add a cache layer in front of the database.",
+          "zh": "可以在数据库前加一层缓存",
+          "tip": "方案",
+          "audio_file": "03cfe20b0108e71fd3fb0d0a2c4fe69e0d86d703.mp3"
+        },
+        {
+          "en": "That's a valid concern. Let me address it.",
+          "zh": "这个顾虑有道理，我来回应",
+          "tip": "回应质疑",
+          "audio_file": "60b8d75d1674c3e33e45fc6a600ad2d11a8130d6.mp3"
+        },
+        {
+          "en": "We chose this trade-off to ship faster.",
+          "zh": "我们做了这个取舍是为了更快上线",
+          "tip": "解释取舍",
+          "audio_file": "4709408a8f89aaf9122ade1bb686df8a8e3f1e10.mp3"
+        },
+        {
+          "en": "Let's write down the open questions and follow up.",
+          "zh": "把待定问题记下来后续跟进",
+          "tip": "收尾",
+          "audio_file": "bc33b9d6fc32100ffc1557c5a56a44a46c6b04c8.mp3"
+        },
+        {
+          "en": "I'll update the design doc with your feedback.",
+          "zh": "我会按你的反馈更新设计文档",
+          "tip": "跟进",
+          "audio_file": "f145306cb42619852c337488d16a9be4cdc2f7ee.mp3"
+        }
+      ]
+    },
+    {
+      "code": "S6",
+      "domain": "软件工程",
+      "title": "估时、排期与项目复盘",
+      "goal": "能拆分任务估时、识别排期风险、并行安排并做项目复盘",
+      "week_no": 36,
+      "material_title": "迭代规划与复盘：估时、关键路径、瓶颈（范本音频）",
+      "material_url": "",
+      "material_note": "估两天、拆小任务、第三方 API 不确定性、测试缓冲、关键路径、并行、复盘、瓶颈、改进项、负责人和截止时间。",
+      "material_text": "Okay, let's plan the next sprint. This task should take about two days. Let's break it down into smaller tasks. There's some uncertainty around the third-party API. We have a buffer of one day for testing. What's the critical path here? Can we parallelize these two tasks? Now, for the retrospective: let's review what went well and what didn't. The main bottleneck was the review process. What can we improve next sprint? Let's assign owners and deadlines for each action item.",
+      "material_audio": "4ba0f019b4d852e22e2b85966ce6d8a48cb9c7f5.mp3",
+      "quiz": [
+        {
+          "q": "How long should the task take?",
+          "a": "About two days."
+        },
+        {
+          "q": "What is the uncertainty about?",
+          "a": "The third-party API."
+        },
+        {
+          "q": "What was the main bottleneck in the retrospective?",
+          "a": "The review process."
+        }
+      ],
+      "speaking_prompt": "用 60 秒说明一个迭代的排期：任务、风险、缓冲和关键路径",
+      "writing_prompt": "写 3 句复盘结论：做得好的、瓶颈、下个迭代的改进行动项。",
+      "roleplay_prompt": "迭代规划会：拆分任务、估时、指出风险和缓冲，并约定复盘行动项负责人。",
+      "chunks": [
+        {
+          "en": "This task should take about two days.",
+          "zh": "这个任务大概要两天",
+          "tip": "估时",
+          "audio_file": "d0fa028b277ba34035e48e9250a3c9f87ed6f591.mp3"
+        },
+        {
+          "en": "Let's break it down into smaller tasks.",
+          "zh": "我们把它拆成小任务吧",
+          "tip": "拆任务",
+          "audio_file": "f3573131ce043b1ec7567a9f4bcb7aa6b3df41ba.mp3"
+        },
+        {
+          "en": "There's some uncertainty around the third-party API.",
+          "zh": "第三方 API 那块有些不确定性",
+          "tip": "风险",
+          "audio_file": "fb21da1326de85e8c4a822d82c0e2dae60d64615.mp3"
+        },
+        {
+          "en": "We have a buffer of one day for testing.",
+          "zh": "我们留了一天缓冲做测试",
+          "tip": "缓冲",
+          "audio_file": "11a949e9401e87bf0928959275b7e683a852af69.mp3"
+        },
+        {
+          "en": "What's the critical path here?",
+          "zh": "这里的关键路径是什么？",
+          "tip": "排期",
+          "audio_file": "3685060b198bfaa7abd938c16633fe760fbcf44d.mp3"
+        },
+        {
+          "en": "Can we parallelize these two tasks?",
+          "zh": "这两个任务能并行吗？",
+          "tip": "并行",
+          "audio_file": "03b7d1155bfec9e9ceab5f9b8bfb86b5dc20d0e6.mp3"
+        },
+        {
+          "en": "Let's review what went well and what didn't.",
+          "zh": "复盘一下哪些做得好、哪些不好",
+          "tip": "复盘",
+          "audio_file": "07abf309f96b9a5b27320cbb80ee16d5180ddb15.mp3"
+        },
+        {
+          "en": "The main bottleneck was the review process.",
+          "zh": "主要瓶颈在评审流程",
+          "tip": "找原因",
+          "audio_file": "f243c2bcd3c6586b5bb9e23455d5b635083b2f82.mp3"
+        },
+        {
+          "en": "What can we improve next sprint?",
+          "zh": "下个迭代我们能改进什么？",
+          "tip": "行动项",
+          "audio_file": "99685df10a8a1af1682a37b923e05feedf29e263.mp3"
+        },
+        {
+          "en": "Let's assign owners and deadlines for each action item.",
+          "zh": "给每个行动项定负责人和截止时间",
+          "tip": "跟进",
+          "audio_file": "99cec685ce7672bfcf675afe9db043dceab3b41f.mp3"
+        }
+      ]
+    },
+    {
+      "code": "S7",
+      "domain": "软件工程",
+      "title": "技术分享与演示",
+      "goal": "能做技术分享/演示：开场、议程、背景、演示、回答提问和收尾",
+      "week_no": 37,
+      "material_title": "技术分享：议程、Demo、提问与收尾（范本音频）",
+      "material_url": "",
+      "material_note": "开场主题、议程、背景、幻灯片、快速演示、底层原理、提问、澄清、不知道时、PPT 会后发。",
+      "material_text": "Hi everyone, thanks for coming. Today I'll talk about how we optimized batch export in Magic Cut. Here's the agenda for the next twenty minutes. First, some background on the problem. As you can see on this slide, export used to block the UI. Let me show you a quick demo. This is how it works under the hood. Any questions so far? That's a great question. Let me clarify. I don't have the number off the top of my head, but I can follow up. Thanks for your time — slides will be shared afterwards.",
+      "material_audio": "06ca43c7f11119c2493e6538a97f73285803fe0b.mp3",
+      "quiz": [
+        {
+          "q": "What is the talk about?",
+          "a": "How they optimized batch export in Magic Cut."
+        },
+        {
+          "q": "What used to happen before the optimization?",
+          "a": "Export used to block the UI."
+        },
+        {
+          "q": "What will happen to the slides?",
+          "a": "They will be shared afterwards."
+        }
+      ],
+      "speaking_prompt": "用 60 秒介绍一个你做过的小优化：背景、做法和效果",
+      "writing_prompt": "写 3 句技术分享通知：主题、时间、会后发 PPT。",
+      "roleplay_prompt": "做一次 3 分钟技术分享开场：介绍主题、议程、演示并回答一个提问。",
+      "chunks": [
+        {
+          "en": "Thanks for coming. Today I'll talk about ___ .",
+          "zh": "感谢大家来，今天我会讲 ___",
+          "tip": "开场",
+          "audio_file": "923227836c11a39c789f7877d63f6668507afcc1.mp3"
+        },
+        {
+          "en": "Here's the agenda for the next twenty minutes.",
+          "zh": "这是接下来 20 分钟的议程",
+          "tip": "议程",
+          "audio_file": "2049579c151c6960a73deb42f123cb5db48ef121.mp3"
+        },
+        {
+          "en": "First, some background on the problem.",
+          "zh": "首先讲一下问题背景",
+          "tip": "背景",
+          "audio_file": "68b7bcbfb633742ce6bd5d3781322619d53552e5.mp3"
+        },
+        {
+          "en": "As you can see on this slide, ___ .",
+          "zh": "如幻灯片所示，___",
+          "tip": "讲 PPT",
+          "audio_file": "896e248c64c72d913d22b405c2da2d6266d44b40.mp3"
+        },
+        {
+          "en": "Let me show you a quick demo.",
+          "zh": "我给大家快速演示一下",
+          "tip": "演示",
+          "audio_file": "61fdd7dc55c9b8e742a3bd564c9f9be12ebed232.mp3"
+        },
+        {
+          "en": "This is how it works under the hood.",
+          "zh": "这是它的底层原理",
+          "tip": "讲原理",
+          "audio_file": "21b96aaf81f0bface0fe292095b23542cc048237.mp3"
+        },
+        {
+          "en": "Any questions so far?",
+          "zh": "目前有什么问题吗？",
+          "tip": "互动",
+          "audio_file": "54e768833d0477bb9f6dfc055198bd3affbefede.mp3"
+        },
+        {
+          "en": "That's a great question. Let me clarify.",
+          "zh": "好问题，我来解释一下",
+          "tip": "回应提问",
+          "audio_file": "549b1499df5fd8495a54b60eeaadb6bec07e5193.mp3"
+        },
+        {
+          "en": "I don't have the number off the top of my head, but I can follow up.",
+          "zh": "这个数字我一时想不起来，回头补给你",
+          "tip": "不知道时",
+          "audio_file": "b78d7255ff0541330f7c6780edbe5f4cc221a7c4.mp3"
+        },
+        {
+          "en": "Thanks for your time — slides will be shared afterwards.",
+          "zh": "感谢时间，PPT 会后会发",
+          "tip": "收尾",
+          "audio_file": "dd3078ea5738e1d57f9d93b437b619abd7f2c194.mp3"
+        }
+      ]
+    },
+    {
+      "code": "A3",
+      "domain": "AI",
+      "title": "Prompt 与 Agent 协作：约束、上下文与工具调用",
+      "goal": "能写/评审 prompt、管理上下文、处理工具调用失败和输出格式",
+      "week_no": 38,
+      "material_title": "Prompt 与 Agent：角色约束、示例、上下文与重试（范本音频）",
+      "material_url": "",
+      "material_note": "优化 prompt、角色与约束、示例、上下文太长、压缩历史、工具调用、失败处理、重试兜底、版本记录、JSON 模式。",
+      "material_text": "Let's work on the prompt for the highlight agent. Let's refine the prompt to make the output more consistent. We should give the model a clear role and constraints. Let's add a few examples to the prompt. The context window is getting too long. Can we summarize the history before sending it to the model? The agent needs to call the search tool first. What happens if the tool call fails? We should add a retry and a fallback response. Let's log the prompt version with each request. The output format isn't stable — let's use JSON mode.",
+      "material_audio": "b5391edfc7a0158f47f977495318614daf4a339c.mp3",
+      "quiz": [
+        {
+          "q": "What should be added to the prompt to make output more consistent?",
+          "a": "A clear role, constraints and a few examples."
+        },
+        {
+          "q": "What is the issue with the context window?",
+          "a": "It is getting too long; they should summarize history first."
+        },
+        {
+          "q": "What is suggested for unstable output format?",
+          "a": "Use JSON mode."
+        }
+      ],
+      "speaking_prompt": "用 60 秒说明你会怎么改进一个 prompt：角色、示例、上下文和失败兜底",
+      "writing_prompt": "写 3 条 prompt 改进建议：角色约束、加示例、输出用 JSON。",
+      "roleplay_prompt": "和同事评审一个高光识别 Agent 的 prompt：讨论角色约束、上下文长度、工具调用失败和输出格式。",
+      "chunks": [
+        {
+          "en": "Let's refine the prompt to make the output more consistent.",
+          "zh": "我们优化一下 prompt，让输出更稳定",
+          "tip": "优化 prompt",
+          "audio_file": "7ba52e84234f6b4f7478a59407ad4ba1a22c34c4.mp3"
+        },
+        {
+          "en": "We should give the model a clear role and constraints.",
+          "zh": "我们应该给模型明确的角色和约束",
+          "tip": "角色约束",
+          "audio_file": "1ab0fa0429d64f11806c7de01949d1db3c1c3eba.mp3"
+        },
+        {
+          "en": "Let's add a few examples to the prompt.",
+          "zh": "我们在 prompt 里加几个示例",
+          "tip": "few-shot",
+          "audio_file": "8bda079ce34c7e4cb94ff7cfd8cba58b7256b2e0.mp3"
+        },
+        {
+          "en": "The context window is getting too long.",
+          "zh": "上下文窗口太长了",
+          "tip": "上下文",
+          "audio_file": "731bc507e1b92e0b6506a16ff4137ad20b679ed2.mp3"
+        },
+        {
+          "en": "Can we summarize the history before sending it to the model?",
+          "zh": "发给模型前能先把历史压缩一下吗？",
+          "tip": "压缩上下文",
+          "audio_file": "afde9da97b53a1a3bb04705ed180d1afb99e7618.mp3"
+        },
+        {
+          "en": "The agent needs to call the search tool first.",
+          "zh": "Agent 需要先调用搜索工具",
+          "tip": "工具调用",
+          "audio_file": "ae0c78a61f4971383e0daa82890e22ec7f025986.mp3"
+        },
+        {
+          "en": "What happens if the tool call fails?",
+          "zh": "工具调用失败会怎样？",
+          "tip": "失败处理",
+          "audio_file": "bfb98f18fc3e15a6265b63a6b8302aec47a8ff7d.mp3"
+        },
+        {
+          "en": "We should add a retry and a fallback response.",
+          "zh": "应该加重试和兜底回复",
+          "tip": "兜底",
+          "audio_file": "64c08d25dacca964a8cd11b5c4cd3d09bf11e04c.mp3"
+        },
+        {
+          "en": "Let's log the prompt version with each request.",
+          "zh": "每次请求都记录 prompt 版本",
+          "tip": "版本管理",
+          "audio_file": "b9fb63dcd33ea06f266bb8092cef00a80ca308a4.mp3"
+        },
+        {
+          "en": "The output format isn't stable — let's use JSON mode.",
+          "zh": "输出格式不稳定，用 JSON 模式吧",
+          "tip": "结构化输出",
+          "audio_file": "dd7c09006abb27e9bab9f41ea30bfa596887e4a9.mp3"
+        }
+      ]
+    },
+    {
+      "code": "A4",
+      "domain": "AI",
+      "title": "RAG 与知识库：切分、检索与引用",
+      "goal": "能讨论检索增强：切分、embedding、召回、引用、幻觉校验和知识库更新",
+      "week_no": 39,
+      "material_title": "RAG 知识库：切分、召回、引用与幻觉校验（范本音频）",
+      "material_url": "",
+      "material_note": "切块、embedding、top 5 召回、引用来源、漏召回兜底关键词、幻觉、grounded 校验、知识库更新、分开评测。",
+      "material_text": "We're building a knowledge base for our support team. We split the documents into small chunks before indexing. Each chunk is converted into an embedding vector. The retriever returns the top five relevant chunks. The answer should cite the source documents. What if the retrieval misses the right document? We can add a keyword search as a fallback. The model sometimes makes things up when the context is missing. We should check whether the answer is grounded in the retrieved text. How do we keep the knowledge base up to date? Let's evaluate retrieval quality separately from generation.",
+      "material_audio": "feaaff8c6ccb2b505035f06097d7e9318b4e0882.mp3",
+      "quiz": [
+        {
+          "q": "What happens to each chunk before indexing?",
+          "a": "It is converted into an embedding vector."
+        },
+        {
+          "q": "What is the fallback if retrieval misses the right document?",
+          "a": "Keyword search."
+        },
+        {
+          "q": "What should the answer cite?",
+          "a": "The source documents."
+        }
+      ],
+      "speaking_prompt": "用 60 秒讲清一个 RAG 流程：切分、检索、生成、引用和校验",
+      "writing_prompt": "写 3 句 RAG 方案要点：切分与 embedding、引用来源、检索和生成分开评测。",
+      "roleplay_prompt": "讨论客服知识库 RAG 方案：切分和召回怎么做、漏召回怎么办、怎么防幻觉。",
+      "chunks": [
+        {
+          "en": "We split the documents into small chunks before indexing.",
+          "zh": "建索引前我们把文档切成小块",
+          "tip": "切分",
+          "audio_file": "5af86ca0b1940d8fea1a9cdd9b490771dbe38654.mp3"
+        },
+        {
+          "en": "Each chunk is converted into an embedding vector.",
+          "zh": "每个块会转成 embedding 向量",
+          "tip": "embedding",
+          "audio_file": "2c83bfdf5d995eddfc9fb660ad58b60cb717bf4d.mp3"
+        },
+        {
+          "en": "The retriever returns the top five relevant chunks.",
+          "zh": "检索器返回最相关的 5 个片段",
+          "tip": "召回",
+          "audio_file": "661feab11317019199fbd1c768f6d207f3cdd428.mp3"
+        },
+        {
+          "en": "The answer should cite the source documents.",
+          "zh": "回答应该引用来源文档",
+          "tip": "引用",
+          "audio_file": "9b351c8e7be0e0b93cc86f2822f80dc6aafd9d63.mp3"
+        },
+        {
+          "en": "What if the retrieval misses the right document?",
+          "zh": "如果没检索到正确的文档怎么办？",
+          "tip": "召回失败",
+          "audio_file": "67e3d17059d90aec83a1cd079fe75e9445d2b088.mp3"
+        },
+        {
+          "en": "We can add a keyword search as a fallback.",
+          "zh": "可以加关键词搜索作为兜底",
+          "tip": "混合检索",
+          "audio_file": "67c90ff091b223a7af467c1cc91af9d038bcfde6.mp3"
+        },
+        {
+          "en": "The model sometimes makes things up when the context is missing.",
+          "zh": "上下文缺失时模型有时会编",
+          "tip": "幻觉",
+          "audio_file": "8d5ed679a41bbaf9ff36313ef9ccc64e6b363d25.mp3"
+        },
+        {
+          "en": "We should check whether the answer is grounded in the retrieved text.",
+          "zh": "要检查回答是否有检索文本依据",
+          "tip": "校验",
+          "audio_file": "aecd225cdcd25e98447fdbc020963f6f0138c960.mp3"
+        },
+        {
+          "en": "How do we keep the knowledge base up to date?",
+          "zh": "知识库怎么保持更新？",
+          "tip": "更新",
+          "audio_file": "7c55cda742ccf6051fdaa5256aa8d93060b90061.mp3"
+        },
+        {
+          "en": "Let's evaluate retrieval quality separately from generation.",
+          "zh": "把检索质量和生成质量分开评测",
+          "tip": "评测",
+          "audio_file": "7bf10f1f9da5dbdd5e443b74eb61fc8a2f8ebadc.mp3"
+        }
+      ]
+    },
+    {
+      "code": "A5",
+      "domain": "AI",
+      "title": "模型部署与推理：延迟、批处理与灰度",
+      "goal": "能讨论推理部署：延迟、吞吐、批处理、缓存、量化、超时兜底、灰度和监控",
+      "week_no": 40,
+      "material_title": "模型部署：p95 延迟、批处理、量化与灰度（范本音频）",
+      "material_url": "",
+      "material_note": "API 网关、p95 延迟、批量提升吞吐、缓存、量化小模型、GPU 利用率、超时兜底、5% 灰度、监控、自动扩缩容。",
+      "material_text": "Let's talk about serving the model. We're serving the model behind an API gateway. The p95 latency is around 800 milliseconds. Can we batch requests to improve throughput? Let's cache common requests to save cost. We can use a smaller quantized model for simple tasks. The GPU is only at 30 percent utilization. We need a fallback when the model service times out. Let's roll it out to five percent of traffic first. We should monitor error rate and latency after release. Can we autoscale the inference workers?",
+      "material_audio": "d898134b9b1179114eca6488273366c9c51f1bb2.mp3",
+      "quiz": [
+        {
+          "q": "What is the p95 latency?",
+          "a": "Around 800 milliseconds."
+        },
+        {
+          "q": "What is suggested for simple tasks?",
+          "a": "A smaller quantized model."
+        },
+        {
+          "q": "How will they roll out the change?",
+          "a": "To five percent of traffic first."
+        }
+      ],
+      "speaking_prompt": "用 60 秒说明一个模型服务的部署和灰度计划",
+      "writing_prompt": "写 3 句上线评审结论：延迟指标、灰度比例、监控项。",
+      "roleplay_prompt": "讨论模型上线方案：延迟和成本怎么优化、超时怎么办、怎么灰度发布。",
+      "chunks": [
+        {
+          "en": "We're serving the model behind an API gateway.",
+          "zh": "我们把模型放在 API 网关后面提供服务",
+          "tip": "部署",
+          "audio_file": "2c881d6537b7efe3305d34103ed96457f6da2fca.mp3"
+        },
+        {
+          "en": "The p95 latency is around 800 milliseconds.",
+          "zh": "p95 延迟大约 800 毫秒",
+          "tip": "延迟",
+          "audio_file": "50f2aeacc1b7bea3b6141a345b1afbe039bf28ab.mp3"
+        },
+        {
+          "en": "Can we batch requests to improve throughput?",
+          "zh": "能批量处理请求来提升吞吐吗？",
+          "tip": "批处理",
+          "audio_file": "d112cc35dac89ed560aea1893be2cda748e285ea.mp3"
+        },
+        {
+          "en": "Let's cache common requests to save cost.",
+          "zh": "常见请求做缓存省成本",
+          "tip": "缓存",
+          "audio_file": "fda04fe4b6b26927117faa94abcd1f9299b49850.mp3"
+        },
+        {
+          "en": "We can use a smaller quantized model for simple tasks.",
+          "zh": "简单任务可以用更小的量化模型",
+          "tip": "量化",
+          "audio_file": "03f61390bd9acca257ac6dc9466af50656076f00.mp3"
+        },
+        {
+          "en": "The GPU is only at 30 percent utilization.",
+          "zh": "GPU 利用率只有 30%",
+          "tip": "资源",
+          "audio_file": "ffb506c762b4915c3d1f759d4205eee5c111abcd.mp3"
+        },
+        {
+          "en": "We need a fallback when the model service times out.",
+          "zh": "模型服务超时需要兜底",
+          "tip": "超时",
+          "audio_file": "79ca6648a9ecfae0f6f817c6d1ab96831c49eb39.mp3"
+        },
+        {
+          "en": "Let's roll it out to five percent of traffic first.",
+          "zh": "先灰度 5% 流量",
+          "tip": "灰度",
+          "audio_file": "94c36f3fdda37ed7eb224f71a4cc800705591957.mp3"
+        },
+        {
+          "en": "We should monitor error rate and latency after release.",
+          "zh": "上线后要监控错误率和延迟",
+          "tip": "监控",
+          "audio_file": "48f11d278c48d225cebf54ae1c8e3e534c1109d0.mp3"
+        },
+        {
+          "en": "Can we autoscale the inference workers?",
+          "zh": "推理 worker 能自动扩缩容吗？",
+          "tip": "扩缩容",
+          "audio_file": "ee95a58cbfa5da0547b12ee6f8ef8d4132f6f0a4.mp3"
+        }
+      ]
+    },
+    {
+      "code": "A6",
+      "domain": "AI",
+      "title": "AI 产品体验、安全与合规",
+      "goal": "能讨论 AI 产品的用户预期、人工兜底、内容安全、隐私合规和审计",
+      "week_no": 41,
+      "material_title": "AI 安全合规：预期管理、人工审核、隐私与审计（范本音频）",
+      "material_url": "",
+      "material_note": "明确能力边界、告知是 AI、人工审核、过滤敏感内容、个人数据、匿名化、纠错机制、审计日志、免责声明、不确定时确认。",
+      "material_text": "Before we launch the AI feature, let's review safety and compliance. We should set clear expectations about what the AI can do. Users should always know when they're talking to an AI. Let's add a human review step before publishing. We need to filter out unsafe or sensitive content. Personal data shouldn't be sent to third-party models. We should anonymize user data before using it for training. What's our policy on user feedback and corrections? We need to log AI decisions for auditing. Let's add a disclaimer to AI-generated content. If the model is unsure, it should ask the user to confirm.",
+      "material_audio": "7462d9a84843a4de66b60b33dd32545e64cf44fc.mp3",
+      "quiz": [
+        {
+          "q": "What should users always know?",
+          "a": "When they are talking to an AI."
+        },
+        {
+          "q": "What should happen to personal data before training?",
+          "a": "It should be anonymized and not sent to third-party models."
+        },
+        {
+          "q": "What should the model do if it is unsure?",
+          "a": "Ask the user to confirm."
+        }
+      ],
+      "speaking_prompt": "用 60 秒说明 AI 功能上线前要做的安全和合规措施",
+      "writing_prompt": "写 3 条 AI 功能上线检查项：人工审核、数据匿名化、免责声明。",
+      "roleplay_prompt": "上线前安全评审：讨论预期管理、人工审核、隐私数据、审计和免责声明。",
+      "chunks": [
+        {
+          "en": "We should set clear expectations about what the AI can do.",
+          "zh": "要明确告诉用户 AI 能做什么",
+          "tip": "管理预期",
+          "audio_file": "b851e59fd2a0630c0754a3b98b448f1c93b05872.mp3"
+        },
+        {
+          "en": "Users should always know when they're talking to an AI.",
+          "zh": "用户应该始终知道自己在和 AI 对话",
+          "tip": "透明",
+          "audio_file": "7c74b102be6c5af6deeea807f8ae9298b6e77785.mp3"
+        },
+        {
+          "en": "Let's add a human review step before publishing.",
+          "zh": "发布前加一道人工审核",
+          "tip": "人工兜底",
+          "audio_file": "7dd8008a49918a660afe72f4adf018a58b4986b9.mp3"
+        },
+        {
+          "en": "We need to filter out unsafe or sensitive content.",
+          "zh": "需要过滤不安全或敏感内容",
+          "tip": "内容安全",
+          "audio_file": "2b8a004b6733b566c651eb6462a7d9607994ea3a.mp3"
+        },
+        {
+          "en": "Personal data shouldn't be sent to third-party models.",
+          "zh": "个人数据不应发给第三方模型",
+          "tip": "隐私",
+          "audio_file": "af6260c19e49133451b5fc328e4964937ab51136.mp3"
+        },
+        {
+          "en": "We should anonymize user data before using it for training.",
+          "zh": "用于训练前要先匿名化用户数据",
+          "tip": "数据合规",
+          "audio_file": "f06ad49328c56309cf40aa5e5d77741a882bdabc.mp3"
+        },
+        {
+          "en": "What's our policy on user feedback and corrections?",
+          "zh": "用户纠错的处理机制是什么？",
+          "tip": "纠错",
+          "audio_file": "012d0875abe4fc8a8fa25f6186ed6b65aaae3918.mp3"
+        },
+        {
+          "en": "We need to log AI decisions for auditing.",
+          "zh": "AI 决策要留日志供审计",
+          "tip": "审计",
+          "audio_file": "974f2fbe770dec2f6887783309a1260e6bdf70db.mp3"
+        },
+        {
+          "en": "Let's add a disclaimer to AI-generated content.",
+          "zh": "给 AI 生成内容加免责声明",
+          "tip": "免责",
+          "audio_file": "4b45c9eb8275c547e1af7e8888af39a82babf736.mp3"
+        },
+        {
+          "en": "If the model is unsure, it should ask the user to confirm.",
+          "zh": "模型不确定时应让用户确认",
+          "tip": "兜底",
+          "audio_file": "f5ec740080a89d94483081296f0d189ad79dda8f.mp3"
+        }
+      ]
+    },
+    {
+      "code": "H3",
+      "domain": "硬件",
+      "title": "原理图、PCB 与结构评审",
+      "goal": "能参与硬件设计评审：电路、接口、布局、散热、结构配合、DFM 和可测性",
+      "week_no": 42,
+      "material_title": "硬件评审：上拉、ESD、天线间距、散热与 DFM（范本音频）",
+      "material_url": "",
+      "material_note": "逐页原理图、上拉 3.3V、ESD、天线间距、连接器位置、散热、外壳空间、DFM、BOM、测试点。",
+      "material_text": "Okay, let's start the hardware design review. Let's go through the schematic page by page. This pin should be pulled up to 3.3 volts. Do we need an ESD protection diode here? The PCB needs more spacing around the antenna. Can we move the connector closer to the edge? Let's check the thermal design for the power chip. The enclosure doesn't leave enough room for the speaker. Please run a DFM check before we release the board. Did we update the BOM with the new part? Let's add test points for the main signals.",
+      "material_audio": "501ae944434d5d8cfa54b030001abcd3750250ee.mp3",
+      "quiz": [
+        {
+          "q": "What should the pin be pulled up to?",
+          "a": "3.3 volts."
+        },
+        {
+          "q": "What issue does the enclosure have?",
+          "a": "It doesn't leave enough room for the speaker."
+        },
+        {
+          "q": "What check should be run before releasing the board?",
+          "a": "A DFM check."
+        }
+      ],
+      "speaking_prompt": "用 60 秒说明一次硬件设计评审的主要问题和结论",
+      "writing_prompt": "写 3 条评审意见：ESD 保护、天线间距、加测试点。",
+      "roleplay_prompt": "主持一次硬件设计评审：逐页过原理图，指出布局和结构问题，并安排 DFM 检查和测试点。",
+      "chunks": [
+        {
+          "en": "Let's go through the schematic page by page.",
+          "zh": "我们一页页过原理图",
+          "tip": "评审",
+          "audio_file": "0fe93b7cbeaccee3ece8206974d22467db301f86.mp3"
+        },
+        {
+          "en": "This pin should be pulled up to 3.3 volts.",
+          "zh": "这个引脚应该上拉到 3.3V",
+          "tip": "电路",
+          "audio_file": "e4f3a4bce0ecccbf817a64c5dc1c7530c6115e0a.mp3"
+        },
+        {
+          "en": "Do we need an ESD protection diode here?",
+          "zh": "这里需要加 ESD 保护二极管吗？",
+          "tip": "保护",
+          "audio_file": "900862c137f4557cb2c5d9c4d97fff78c0c81fdd.mp3"
+        },
+        {
+          "en": "The PCB needs more spacing around the antenna.",
+          "zh": "天线周围 PCB 需要留更多间距",
+          "tip": "布局",
+          "audio_file": "ca45ea2e4347fc32ab14dfe6ce3ffc8d2de7d21a.mp3"
+        },
+        {
+          "en": "Can we move the connector closer to the edge?",
+          "zh": "连接器能靠近板边一点吗？",
+          "tip": "结构",
+          "audio_file": "bc6b90b34cecf570412bfcfb8ec4fe89106d4b68.mp3"
+        },
+        {
+          "en": "Let's check the thermal design for the power chip.",
+          "zh": "检查一下电源芯片的散热设计",
+          "tip": "散热",
+          "audio_file": "c14c4cc08a83b7fdaa427ba211181245a7a1d9c3.mp3"
+        },
+        {
+          "en": "The enclosure doesn't leave enough room for the speaker.",
+          "zh": "外壳没给扬声器留够空间",
+          "tip": "结构配合",
+          "audio_file": "a7e925857ae6f1f016aa0fe5a15ca10b04c546cd.mp3"
+        },
+        {
+          "en": "Please run a DFM check before we release the board.",
+          "zh": "发板前请跑一次 DFM 检查",
+          "tip": "DFM",
+          "audio_file": "59b524dead8dca7e5209cfe678bb15ee60f4ef2f.mp3"
+        },
+        {
+          "en": "Did we update the BOM with the new part?",
+          "zh": "新料号更新到 BOM 了吗？",
+          "tip": "BOM",
+          "audio_file": "4683087af0ee26917f3c55d7fc4d46d7ffae9cef.mp3"
+        },
+        {
+          "en": "Let's add test points for the main signals.",
+          "zh": "给主要信号加测试点",
+          "tip": "可测性",
+          "audio_file": "22df5eee2a692e580e30590929983710f02f05de.mp3"
+        }
+      ]
+    },
+    {
+      "code": "H4",
+      "domain": "硬件",
+      "title": "测试验证与认证合规",
+      "goal": "能讨论测试计划、可靠性测试、EMC、CE/FCC 认证和问题复测",
+      "week_no": 43,
+      "material_title": "测试与认证：老化、跌落、EMC、CE/FCC（范本音频）",
+      "material_url": "",
+      "material_note": "测试计划、48 小时老化、跌落样品数、EMC 失败、CE/FCC、安全认证、实验室报告、60 度高温、复测、拿证时间。",
+      "material_text": "Let's talk about testing and certification. Let's write a test plan for the new board. We need to run a burn-in test for 48 hours. How many samples do we need for the drop test? The device failed the EMC test. We need to pass CE and FCC certification before launch. What's the status of the safety certification? Let's check the test report from the lab. The temperature test showed some issues at 60 degrees. We should fix the issue and re-test. Can we get the certificate before the end of the quarter?",
+      "material_audio": "22294ae84418d89341b08d1bf22aef6a277c6d5f.mp3",
+      "quiz": [
+        {
+          "q": "How long is the burn-in test?",
+          "a": "48 hours."
+        },
+        {
+          "q": "Which certification is needed before launch?",
+          "a": "CE and FCC."
+        },
+        {
+          "q": "What issue did the temperature test show?",
+          "a": "Issues at 60 degrees."
+        }
+      ],
+      "speaking_prompt": "用 60 秒说明新产品的测试计划和认证进度",
+      "writing_prompt": "写 3 句测试周报：已完成测试、发现的问题、下一步复测计划。",
+      "roleplay_prompt": "讨论新板测试与认证：安排老化、跌落、EMC 测试，确认 CE/FCC 认证时间。",
+      "chunks": [
+        {
+          "en": "Let's write a test plan for the new board.",
+          "zh": "给新板子写一份测试计划",
+          "tip": "测试计划",
+          "audio_file": "e36593de8be14a4e66fa8eb0c03e0b485f15b28b.mp3"
+        },
+        {
+          "en": "We need to run a burn-in test for 48 hours.",
+          "zh": "需要做 48 小时老化测试",
+          "tip": "可靠性",
+          "audio_file": "9bb8f3ec3f6543296f0742ba50cf34c17729489f.mp3"
+        },
+        {
+          "en": "How many samples do we need for the drop test?",
+          "zh": "跌落测试需要多少个样品？",
+          "tip": "测试数量",
+          "audio_file": "db17e31363de575b6df1970f0bd9dab394ed2562.mp3"
+        },
+        {
+          "en": "The device failed the EMC test.",
+          "zh": "设备没过 EMC 测试",
+          "tip": "EMC",
+          "audio_file": "37740a362297338efff002f7c2c009b075909297.mp3"
+        },
+        {
+          "en": "We need to pass CE and FCC certification before launch.",
+          "zh": "上市前要过 CE 和 FCC 认证",
+          "tip": "认证",
+          "audio_file": "2f379d60af8f585f1b664fa55dc7910f9223d6b0.mp3"
+        },
+        {
+          "en": "What's the status of the safety certification?",
+          "zh": "安全认证进展如何？",
+          "tip": "进度",
+          "audio_file": "66b31c6f0d09696148c56aeb3d022d8efcab777d.mp3"
+        },
+        {
+          "en": "Let's check the test report from the lab.",
+          "zh": "看一下实验室的测试报告",
+          "tip": "报告",
+          "audio_file": "80c3c802824eda49501a2413a7b4461d3df4b8c8.mp3"
+        },
+        {
+          "en": "The temperature test showed some issues at 60 degrees.",
+          "zh": "高温测试在 60 度时有些问题",
+          "tip": "问题",
+          "audio_file": "78716f3b18bf7f94c8f77fd5d9705bcd35b824ee.mp3"
+        },
+        {
+          "en": "We should fix the issue and re-test.",
+          "zh": "修完再测一遍",
+          "tip": "复测",
+          "audio_file": "4761532fc0a88842949850a53731e13ab459584e.mp3"
+        },
+        {
+          "en": "Can we get the certificate before the end of the quarter?",
+          "zh": "季度末前能拿到证书吗？",
+          "tip": "时间",
+          "audio_file": "30afeec9f586219b0479ff7a708fd32f354cb399.mp3"
+        }
+      ]
+    },
+    {
+      "code": "H5",
+      "domain": "硬件",
+      "title": "成本、BOM 与替代料",
+      "goal": "能讨论 BOM 成本结构、第二供应商、替代料兼容性、MOQ、交期和量价议价",
+      "week_no": 44,
+      "material_title": "BOM 与降本：单价、第二供应商、MOQ 与量价（范本音频）",
+      "material_url": "",
+      "material_note": "带单价 BOM、主芯片占 40%、第二供应商、便宜替代、引脚兼容、MOQ、12 周交期、万套折扣、降本 5%、成本表。",
+      "material_text": "Let's review the cost of the new board. Can you send us the updated BOM with unit prices? The main chip accounts for 40 percent of the cost. Do we have a second source for this component? Can we replace this part with a cheaper alternative? We need to check if the alternative is pin-compatible. What's the MOQ for this component? The lead time is twelve weeks for this part. Can you give us a volume discount for 10k units? Let's target a five percent cost reduction this quarter. Please update the cost sheet after the change.",
+      "material_audio": "94e283d890fa4f66a25c4e903081a0ab8f14a9bc.mp3",
+      "quiz": [
+        {
+          "q": "What share of the cost does the main chip take?",
+          "a": "40 percent."
+        },
+        {
+          "q": "What must be checked before using the alternative part?",
+          "a": "Whether it is pin-compatible."
+        },
+        {
+          "q": "What is the cost reduction target?",
+          "a": "Five percent this quarter."
+        }
+      ],
+      "speaking_prompt": "用 60 秒说明一个降本方案：成本结构、替代料、风险和节省",
+      "writing_prompt": "写 3 句给供应商的英文邮件：要更新 BOM 单价、问第二供应商和万套折扣。",
+      "roleplay_prompt": "成本评审会：过 BOM 单价、讨论替代料和 MOQ、向供应商要量价折扣并定降本目标。",
+      "chunks": [
+        {
+          "en": "Can you send us the updated BOM with unit prices?",
+          "zh": "能发一下带单价的更新 BOM 吗？",
+          "tip": "要 BOM",
+          "audio_file": "0e78abaed916b917baf5d058e183124b6df65372.mp3"
+        },
+        {
+          "en": "The main chip accounts for 40 percent of the cost.",
+          "zh": "主芯片占成本的 40%",
+          "tip": "成本结构",
+          "audio_file": "176d9564374cd99fc2796fc63db7207926ca2fe2.mp3"
+        },
+        {
+          "en": "Do we have a second source for this component?",
+          "zh": "这个料有第二供应商吗？",
+          "tip": "替代料",
+          "audio_file": "5dd8fccc65145830b1f074feee3038ce31bc8ed3.mp3"
+        },
+        {
+          "en": "Can we replace this part with a cheaper alternative?",
+          "zh": "这个料能换成更便宜的替代吗？",
+          "tip": "降本",
+          "audio_file": "44c2c186dc0328112b3f467ca4b61fe9bf361463.mp3"
+        },
+        {
+          "en": "We need to check if the alternative is pin-compatible.",
+          "zh": "要确认替代料是否引脚兼容",
+          "tip": "兼容性",
+          "audio_file": "11b90482b9dfdf38c4ed5c2b8e838fe143d1302f.mp3"
+        },
+        {
+          "en": "What's the MOQ for this component?",
+          "zh": "这个料的最小起订量是多少？",
+          "tip": "采购",
+          "audio_file": "d158ac03df52e29048f2cf978f902abdf68ee137.mp3"
+        },
+        {
+          "en": "The lead time is twelve weeks for this part.",
+          "zh": "这个料交期 12 周",
+          "tip": "交期",
+          "audio_file": "54c6eefa14425898fd575a6d5b4b5a5473f964c9.mp3"
+        },
+        {
+          "en": "Can you give us a volume discount for 10k units?",
+          "zh": "一万套能给个量价折扣吗？",
+          "tip": "议价",
+          "audio_file": "8f1df35b90ab353a22ba7f71d2840971f32b4e85.mp3"
+        },
+        {
+          "en": "Let's target a five percent cost reduction this quarter.",
+          "zh": "这季度目标降本 5%",
+          "tip": "目标",
+          "audio_file": "eab3509226682a6c1be6af1f136dd4faff40ad0d.mp3"
+        },
+        {
+          "en": "Please update the cost sheet after the change.",
+          "zh": "变更后请更新成本表",
+          "tip": "跟进",
+          "audio_file": "e248d0b57a8cf4f196f3968c3e095be13810ee18.mp3"
+        }
+      ]
+    },
+    {
+      "code": "H6",
+      "domain": "硬件",
+      "title": "试产、良率与量产导入",
+      "goal": "能讨论试产、直通率、缺陷分析、测试治具、工艺问题和转量产条件",
+      "week_no": 45,
+      "material_title": "试产与良率：85% 直通率、治具、钢网与转量产（范本音频）",
+      "material_url": "",
+      "material_note": "试产时间、85% 直通率、前三大不良、功能测试治具、工艺指导书、焊接温度、钢网改善、100 台小批量、试产报告、良率稳定转量产。",
+      "material_text": "Let's talk about the pilot run. When can we start the pilot production run? The first-pass yield was only 85 percent. What are the top three defect types? We need a fixture for the functional test. Please check the process instructions for this step. The soldering temperature is too high. Can we improve the yield by changing the stencil design? We need to do a small batch of 100 units first. Let's review the pilot run report together. Once the yield is stable, we'll move to mass production.",
+      "material_audio": "fdef3b313d529bb521eb730d5be0b325ae334967.mp3",
+      "quiz": [
+        {
+          "q": "What was the first-pass yield?",
+          "a": "Only 85 percent."
+        },
+        {
+          "q": "What is needed for the functional test?",
+          "a": "A fixture."
+        },
+        {
+          "q": "When will they move to mass production?",
+          "a": "Once the yield is stable."
+        }
+      ],
+      "speaking_prompt": "用 60 秒说明试产结果：良率、主要问题、改进措施和转量产条件",
+      "writing_prompt": "写 3 句试产报告摘要：直通率、主要不良、下一步改善。",
+      "roleplay_prompt": "试产复盘会：过直通率和不良类型，讨论治具和工艺改进，约定转量产条件。",
+      "chunks": [
+        {
+          "en": "When can we start the pilot production run?",
+          "zh": "什么时候能开始试产？",
+          "tip": "试产",
+          "audio_file": "7c1c466ba3ff2a15f84d5aa283a7d144a9f16646.mp3"
+        },
+        {
+          "en": "The first-pass yield was only 85 percent.",
+          "zh": "直通率只有 85%",
+          "tip": "良率",
+          "audio_file": "0a161f4ba3e9dbd61f3c0afac2e6776ddfd06ce8.mp3"
+        },
+        {
+          "en": "What are the top three defect types?",
+          "zh": "前三大不良类型是什么？",
+          "tip": "缺陷分析",
+          "audio_file": "f67e7f29890d8d769a1178eaf4411073c2b0af4b.mp3"
+        },
+        {
+          "en": "We need a fixture for the functional test.",
+          "zh": "功能测试需要一个治具",
+          "tip": "治具",
+          "audio_file": "be531ea40cef03940b80143f7cb860de6c37df8a.mp3"
+        },
+        {
+          "en": "Please check the process instructions for this step.",
+          "zh": "检查一下这一步的工艺指导书",
+          "tip": "工艺",
+          "audio_file": "9de8785cbe9363ed1c759fa67762d21e740d5782.mp3"
+        },
+        {
+          "en": "The soldering temperature is too high.",
+          "zh": "焊接温度太高了",
+          "tip": "工艺问题",
+          "audio_file": "cc69922a3fe9f1f5c7488d8a36741546af5be9bd.mp3"
+        },
+        {
+          "en": "Can we improve the yield by changing the stencil design?",
+          "zh": "改钢网设计能提升良率吗？",
+          "tip": "改善",
+          "audio_file": "93f859d0b6e78df6c5d218a9d20c7bbeeccab5a6.mp3"
+        },
+        {
+          "en": "We need to do a small batch of 100 units first.",
+          "zh": "先做 100 台小批量",
+          "tip": "小批量",
+          "audio_file": "61776c0f549feaf6b4d13977086cbe6d840164f0.mp3"
+        },
+        {
+          "en": "Let's review the pilot run report together.",
+          "zh": "一起过一下试产报告",
+          "tip": "复盘",
+          "audio_file": "a959793df315fa7e8ebee24b4d73fdec449561ac.mp3"
+        },
+        {
+          "en": "Once the yield is stable, we'll move to mass production.",
+          "zh": "良率稳定后就转量产",
+          "tip": "转量产",
+          "audio_file": "c259f421900899f7fef7133fd979626959f46bad.mp3"
+        }
+      ]
     }
   ]
 }
