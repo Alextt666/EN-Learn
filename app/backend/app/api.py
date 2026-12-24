@@ -32,6 +32,7 @@ EXT_BY_MIME = {
 
 class LoginIn(BaseModel):
     password: str
+    remember: bool = True
 
 
 @public.post("/auth/login")
@@ -39,8 +40,8 @@ def login(body: LoginIn, response: Response):
     if not check_password(body.password):
         raise HTTPException(status_code=401, detail="密码不正确")
     with db() as conn:
-        set_session_cookie(response, conn)
-    return {"ok": True}
+        set_session_cookie(response, conn, remember=body.remember)
+    return {"ok": True, "remember": body.remember}
 
 
 @public.post("/auth/logout")

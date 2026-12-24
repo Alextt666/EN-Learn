@@ -156,7 +156,7 @@ speak.example.com {
 
 | 变量 | 默认 | 说明 |
 |---|---|---|
-| `APP_PASSWORD` | `changeme` | 登录密码，**务必修改** |
+| `APP_PASSWORD` | `alex` | 登录密码，公网部署建议覆盖 |
 | `COOKIE_SECURE` | `0` | HTTPS 访问时设为 `1` |
 | `TTS_DIR` | `backend/tts_assets` | 本地生成/本地优先查找的音频目录 |
 | `TTS_CDN_ORIGIN` | `https://mojian-tos.mobgi.com/` | 音频 CDN 域名 |

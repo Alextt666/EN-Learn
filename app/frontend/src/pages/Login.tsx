@@ -3,6 +3,7 @@ import { post } from '../api'
 
 export default function Login({ onSuccess }: { onSuccess: () => void }) {
   const [password, setPassword] = useState('')
+  const [remember, setRemember] = useState(true)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
 
@@ -12,7 +13,7 @@ export default function Login({ onSuccess }: { onSuccess: () => void }) {
     setBusy(true)
     setError('')
     try {
-      await post('/auth/login', { password })
+      await post('/auth/login', { password, remember })
       onSuccess()
     } catch (err) {
       setError((err as Error).message || '登录失败')
@@ -37,6 +38,14 @@ export default function Login({ onSuccess }: { onSuccess: () => void }) {
           autoComplete="current-password"
         />
         {error && <div className="error">{error}</div>}
+        <label className="checkbox-row">
+          <input
+            type="checkbox"
+            checked={remember}
+            onChange={(e) => setRemember(e.target.checked)}
+          />
+          <span>记住登录（30 天内免登录）</span>
+        </label>
         <button className="btn btn-primary btn-block" type="submit" disabled={busy || !password}>
           {busy ? '登录中…' : '进入'}
         </button>

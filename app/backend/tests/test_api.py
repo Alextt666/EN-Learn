@@ -196,6 +196,42 @@ def test_chunk_audio_redirects_to_cdn_when_not_local(client, monkeypatch):
     )
 
 
+def test_remember_login_cookie_and_renewal(client):
+    import time
+
+    from app import auth
+    from app.db import db
+
+    # remember=True → persistent cookie for 30 days
+    r = client.post("/api/auth/login", json={"password": "test-pass", "remember": True})
+    assert r.status_code == 200
+    sc = r.headers["set-cookie"]
+    assert "Max-Age=2592000" in sc
+    assert "HttpOnly" in sc
+
+    # remember=False → session cookie (no Max-Age)
+    r2 = client.post("/api/auth/login", json={"password": "test-pass", "remember": False})
+    assert r2.status_code == 200
+    assert "Max-Age" not in r2.headers["set-cookie"]
+
+    # token carries iat/exp/remember, exp is 30 days after iat
+    with db() as conn:
+        tok = auth.make_token(conn, remember=True)
+    payload = auth.verify_token(tok)
+    assert payload is not None
+    assert payload["remember"] is True
+    assert payload["exp"] - payload["iat"] == 30 * 86400
+
+    # an old "remember me" token gets renewed on the next authenticated request
+    with db() as conn:
+        old = auth.make_token(conn, remember=True, now=time.time() - 2 * 86400)
+    client.cookies.set(auth.COOKIE_NAME, old)
+    r3 = client.get("/api/today")
+    assert r3.status_code == 200
+    assert auth.COOKIE_NAME + "=" in r3.headers.get("set-cookie", "")
+    _login(client)  # restore the normal test cookie
+
+
 def test_generate_audio_falls_back_to_kokoro(monkeypatch):
     from app import tts
 

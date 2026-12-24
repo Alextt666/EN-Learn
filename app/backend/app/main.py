@@ -19,8 +19,8 @@ async def lifespan(_app: FastAPI):
     if not sync_content_file():
         seed_if_empty()
         seed_missing_chunks()
-    if APP_PASSWORD == "changeme":
-        print("WARNING: APP_PASSWORD 仍是默认值 changeme，请在环境变量中设置强密码")
+    if APP_PASSWORD == "alex":
+        print("NOTE: 正在使用默认密码 alex；公网部署建议用环境变量 APP_PASSWORD 覆盖")
     yield
 
 
