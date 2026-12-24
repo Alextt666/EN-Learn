@@ -53,6 +53,7 @@ def test_full_learning_loop(client):
     data = r.json()
     assert data["module"]["code"] == "G1"
     assert len(data["chunks"]) == 11
+    assert len(data["module"]["quiz"]) == 3
 
     # every module in the roadmap has content seeded
     mods = client.get("/api/modules").json()["modules"]

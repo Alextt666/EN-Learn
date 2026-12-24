@@ -11,6 +11,20 @@
       "material_note": "按你的简历写的范本：前端工程师 / 魔剪桌面编辑器 / AI 创作产品；先盲听，再跟读模仿，最后替换成你自己的数字。",
       "material_text": "Hi, I'm Alex, a frontend engineer with about six years of experience. I'm currently at Lingyizhihe, also known as Chuangliang, where I work on Magic Cut, a desktop video editor for short dramas and ad creatives. I mostly work on Electron desktop apps and AI-powered creation tools. Magic Cut is an Electron app that helps creators edit, preview and export videos in batches. My role is to build the core editing interactions, like the multi-track timeline, and keep it smooth when there are hundreds of media assets. The tricky part is keeping performance and memory under control at the same time. I also write supporting Go and PHP services, so I can debug across the client and the backend. Lately I've been working on AI features like video generation and speech-to-text workflows. Happy to go into more detail if that's useful. Could you tell me a bit about your team and what you're working on?",
       "material_audio": "001f352fba931db20d988d2755824c7dde0394b1.mp3",
+      "quiz": [
+        {
+          "q": "How many years of experience does Alex have?",
+          "a": "About six years."
+        },
+        {
+          "q": "What product does he work on, and what is it for?",
+          "a": "Magic Cut, a desktop video editor for short dramas and ad creatives."
+        },
+        {
+          "q": "What else does he do besides the client?",
+          "a": "He writes supporting Go and PHP services and works on AI features like video generation and speech-to-text."
+        }
+      ],
       "speaking_prompt": "用 60 秒介绍你自己和你的代表项目（魔剪桌面编辑器）",
       "writing_prompt": "给新合作的同事发一条英文 IM：自我介绍 + 你负责的项目 + 一句“有需要随时找我”。",
       "roleplay_prompt": "面试官或新同事问你“简单介绍一下你自己”——用上 3 个以上本周语块，60 秒内说清你是谁、做什么、代表项目。",
@@ -89,11 +103,25 @@
       "title": "会议表态、进度同步与约时间",
       "goal": "能在站会/例会里简洁表态、同步进度、提出阻塞并约到时间",
       "week_no": 2,
-      "material_title": "站会 / 周会片段或职场沟通短视频（1–2 分钟）",
+      "material_title": "魔剪站会：进度同步与阻塞（范本音频）",
       "material_url": "",
-      "material_note": "留意“进度、阻塞、需要谁配合”这三类表达。",
-      "material_text": "Okay, let's get started. Quick update from my side. I've finished the login refactor, and I'm now working on the new dashboard. I'm on track to finish by Friday. However, I'm blocked on the API key from the payment team until they approve our request. Could you help me unblock that after the meeting? Also, I'd like to add one thing here. The testing environment has been unstable since Monday, so please check your results carefully. That's a fair point, but I see it a bit differently. We may need one more day to be safe. Let's take that offline and check the details. Does Thursday at three work for you? Great. Let me follow up with you after the meeting.",
-      "material_audio": "cc2ff5ee13593e2948c95958d7ea40d38b3b5f39.mp3",
+      "material_note": "围绕时间轴重构、批量导出和 Windows 文件锁；留意进度、阻塞、约时间三类表达。",
+      "material_text": "Okay, let's get started. Quick update from my side. I've finished the timeline refactor, and I'm now working on batch export for Magic Cut. I'm on track to finish by Thursday. However, I'm blocked on the Windows file lock issue until the native team replies. Could you help me unblock the MCE export test environment? Also, I'd like to add one thing here. The memory usage goes up when we preview hundreds of clips, so please test with a large project. That's a fair point, but I see it a bit differently. We may need one more day to be safe. Let's take the memory issue offline and check the details. Does Thursday at three work for you? Great. Let me follow up with you after the meeting.",
+      "material_audio": "3e78c84ed889fcdd64dc7b90ce0fdb5f05687a15.mp3",
+      "quiz": [
+        {
+          "q": "What is the speaker working on now?",
+          "a": "Batch export for Magic Cut, after finishing the timeline refactor."
+        },
+        {
+          "q": "What is blocking the speaker?",
+          "a": "The Windows file lock issue; he is waiting for the native team to reply."
+        },
+        {
+          "q": "What will they discuss offline?",
+          "a": "The memory issue when previewing hundreds of clips."
+        }
+      ],
       "speaking_prompt": "用 60 秒汇报本周进展和一个阻塞",
       "writing_prompt": "给团队发一条进度同步 IM：完成什么、卡在哪、需要谁配合。",
       "roleplay_prompt": "站会：向团队同步进展、提出一个阻塞并请求协助。",
@@ -105,28 +133,28 @@
           "audio_file": "d9ad75c5c710b4472ff35165da2f9802d6e097f5.mp3"
         },
         {
-          "en": "I've finished ___ , and I'm now working on ___ .",
-          "zh": "我已经完成了 ___，现在在做 ___",
+          "en": "I've finished the timeline refactor, and I'm now working on batch export.",
+          "zh": "我完成了时间轴重构，现在在做批量导出",
           "tip": "进度句式",
-          "audio_file": "50ee0ab10cffa6327773b07b8682c667a4593e10.mp3"
+          "audio_file": "67f2d334b8a906dbc536f4aa2d472272be07825f.mp3"
         },
         {
-          "en": "I'm blocked on ___ until ___ .",
-          "zh": "我在 ___ 上卡住了，要等 ___",
+          "en": "I'm blocked on the Windows file lock issue until the native team replies.",
+          "zh": "Windows 文件锁问题卡住了，要等原生团队回复",
           "tip": "提阻塞",
-          "audio_file": "50b897301cc831dc0bc4307b991ad64fa2ee46f5.mp3"
+          "audio_file": "fcd82b7c6e732cd3d1dc1b4bc91f7408bd0a4203.mp3"
         },
         {
-          "en": "Could you help me unblock ___ ?",
-          "zh": "能帮我解决一下 ___ 吗",
+          "en": "Could you help me unblock the MCE export test environment?",
+          "zh": "能帮我协调一下 MCE 导出测试环境吗",
           "tip": "请求协助",
-          "audio_file": "3ffe486bc3040634097d17744ecad666eee9b7b3.mp3"
+          "audio_file": "7309f1c117a27917de721ba67e482e47c0c130aa.mp3"
         },
         {
-          "en": "I'm on track to finish by ___ .",
-          "zh": "我预计 ___ 前能完成",
+          "en": "I'm on track to finish by Thursday.",
+          "zh": "我预计周四前能完成",
           "tip": "给时间点",
-          "audio_file": "e6ee5743491105e0ddbf120be09565bc4377a600.mp3"
+          "audio_file": "2e6da460f4a2dfe601ee087d7b6ff7c24afc6873.mp3"
         },
         {
           "en": "That's a fair point, but I see it a bit differently.",
@@ -141,16 +169,16 @@
           "audio_file": "6a3036d9a7cc0f94e44b3a0cf76e26a117790993.mp3"
         },
         {
-          "en": "Let's take that offline.",
-          "zh": "这个我们线下再聊",
+          "en": "Let's take the memory issue offline.",
+          "zh": "内存问题我们线下再聊",
           "tip": "避免跑题",
-          "audio_file": "60ac603628832883ced53b85e305bf18da2bd20d.mp3"
+          "audio_file": "8e845b4abca14a7ee7a5088853137e1446ef5c5d.mp3"
         },
         {
-          "en": "Does ___ work for you?",
-          "zh": "___ 你方便吗",
+          "en": "Does Thursday at three work for you?",
+          "zh": "周四三点你方便吗",
           "tip": "约时间",
-          "audio_file": "d7a95649d457f3e55bc4bf7999d4e64a3dbf79a8.mp3"
+          "audio_file": "568b4a67913181e02481d9ebd559d140780ad2ad.mp3"
         },
         {
           "en": "Let me follow up with you after the meeting.",
@@ -166,32 +194,46 @@
       "title": "需求澄清与提问",
       "goal": "能复述需求、识别歧义、提出高质量澄清问题",
       "week_no": 3,
-      "material_title": "需求评审 / 产品对齐会议片段（1–2 分钟）",
+      "material_title": "需求澄清：批量导出多集（范本音频）",
       "material_url": "",
-      "material_note": "留意如何复述对方需求、如何确认范围和验收标准。",
-      "material_text": "Thanks for sharing the idea. Just to make sure I understand correctly, you're saying we need a way for users to export their data to a spreadsheet. Could you clarify what you mean by all data? Does that include history records? What's the scope of this? Does it include the admin side, or only the user side? What does success look like for this? Is this a must-have for launch, or can it wait until the next release? I also want to ask: what problem are we trying to solve here? If it's about reporting, maybe we don't need a full export. Do we have any existing data or docs on this? Let me play that back to you: one-click export, current records only, user side first. I'll write up the open questions and share them with the team. Who else should be in the loop on this?",
-      "material_audio": "f9e506fb53ed48468d548c5bf9ae7b2741dd6bf8.mp3",
+      "material_note": "产品经理提了一个模糊的批量导出需求；留意复述、澄清范围、确认验收标准。",
+      "material_text": "Thanks for sharing the idea. Just to make sure I understand correctly, you're saying we need batch export for multiple episodes. Could you clarify what you mean by one-click batch? Does it mean exporting all episodes with the same template? What's the scope of this? Does it include preview and export, or just export? What does success look like for this? Is this a must-have for launch, or can it wait for the next version? I also want to ask: what problem are we trying to solve here? If it's about saving time for short drama teams, maybe we can start with a simpler template. Do we have any existing data or docs on this? Let me play that back to you: multi-episode export, same template, export only. I'll write up the open questions and share them with the team. Who else should be in the loop on this?",
+      "material_audio": "d394bdcd0b442b403753a81c0b3b93c3ea63bbce.mp3",
+      "quiz": [
+        {
+          "q": "What feature is being discussed?",
+          "a": "Batch export for multiple episodes."
+        },
+        {
+          "q": "What does the speaker want clarified about one-click batch?",
+          "a": "Whether it means exporting all episodes with the same template."
+        },
+        {
+          "q": "What will the speaker do after the meeting?",
+          "a": "Write up the open questions and share them with the team."
+        }
+      ],
       "speaking_prompt": "用 60 秒复述一个需求并提 3 个澄清问题",
       "writing_prompt": "写一封需求澄清邮件，列出 3 个待确认问题。",
       "roleplay_prompt": "产品经理给了一个模糊需求，你逐条确认范围、验收标准和优先级。",
       "chunks": [
         {
-          "en": "Just to make sure I understand correctly, you're saying ___ .",
-          "zh": "我确认一下，你的意思是 ___",
+          "en": "Just to make sure I understand correctly, you're saying we need batch export for multiple episodes.",
+          "zh": "我确认一下，你的意思是需要多集批量导出",
           "tip": "复述确认",
-          "audio_file": "c60aec36e7d2c3bb94e58e3f1fb51567e00fb047.mp3"
+          "audio_file": "8640342e8a54af13c35f20f0af7ad938a233ec5e.mp3"
         },
         {
-          "en": "Could you clarify what you mean by ___ ?",
-          "zh": "能解释一下你说的 ___ 是指什么吗",
+          "en": "Could you clarify what you mean by 'one-click batch'?",
+          "zh": "能解释一下你说的“一键批量”具体指什么吗",
           "tip": "澄清歧义",
-          "audio_file": "7146080fe0606297e5b3f3ba3b98bc0b09aea37e.mp3"
+          "audio_file": "da788386b50e6b0a0d3bfe1a2a5907a6a353bea5.mp3"
         },
         {
-          "en": "What's the scope of this — does it include ___ ?",
-          "zh": "范围是什么——包括 ___ 吗",
+          "en": "What's the scope of this — does it include preview and export, or just export?",
+          "zh": "范围是什么——包括预览和导出，还是只导出",
           "tip": "确认范围",
-          "audio_file": "cfcd0248e9081491d72d686105ca66eb3f305bb7.mp3"
+          "audio_file": "ffe579c4f6704d0cd7c6372fa9f7f63640435b1e.mp3"
         },
         {
           "en": "What does success look like for this?",
@@ -200,10 +242,10 @@
           "audio_file": "875f3a16d7eea41c7ac41e4d0ebb9ca7cbd2c7f9.mp3"
         },
         {
-          "en": "Is this a must-have for launch, or can it wait?",
-          "zh": "这是上线必须的，还是可以往后放？",
+          "en": "Is this a must-have for launch, or can it wait for the next version?",
+          "zh": "这是上线必须的，还是可以放到下个版本？",
           "tip": "确认优先级",
-          "audio_file": "aa4bd7dfaca0ed347f756b70bc34e4fa877d5d45.mp3"
+          "audio_file": "72e4890e31630542299904d61f116156e6798889.mp3"
         },
         {
           "en": "What problem are we trying to solve here?",
@@ -243,11 +285,25 @@
       "title": "技术方案与取舍",
       "goal": "能用优缺点、代价、风险的语言讨论方案选型",
       "week_no": 4,
-      "material_title": "技术方案评审 / 架构分享片段（1–2 分钟）",
+      "material_title": "技术方案评审：导出放主进程还是独立进程（范本音频）",
       "material_url": "",
-      "material_note": "重点收集 trade-off、downside、risk、I'd go with 这类表达。",
-      "material_text": "We looked at two ways to build this. There are two options here, and each has trade-offs. Option A is to extend the existing service. It's simpler to build, but harder to maintain as the traffic grows. Option B is a separate service. It scales better, but it costs more upfront, and the team needs time to learn it. The main risk with B is that we don't have much experience with it yet. My recommendation would be option A for now, because we can ship it in three weeks and learn from real usage. I'd go with option A unless the traffic doubles in the next quarter. Before we commit, what's the cost of getting this wrong? Let's validate that assumption before we commit. Could we start with a small prototype and revisit later?",
-      "material_audio": "d1f243baaf1cdde87e148c9b54ef17f0d7792b24.mp3",
+      "material_note": "对比主进程导出、独立进程导出和 Web 版；留意 trade-off、downside、risk 表达。",
+      "material_text": "We looked at two ways to handle batch export in Magic Cut. There are two options here, and each has trade-offs. Option A is to run export in the main process. It's simpler to build, but it's risky because heavy work can freeze the UI. Option B is to run it in a separate process. The upside is it's safer, but the downside is it adds IPC overhead. We also talked about a web version. A web version is easier to update, but it can't access local files as freely. The main risk with the current plan is memory pressure during large exports. My recommendation would be option B, because stability matters more than speed here. I'd go with a worker pool unless the project size stays small. What's the cost of getting this wrong? Could we start with a prototype and revisit later? Let's validate that assumption before we commit.",
+      "material_audio": "2397d51ed2aeb639e82a5138e0d203b36f611a78.mp3",
+      "quiz": [
+        {
+          "q": "What is the downside of running export in a separate process?",
+          "a": "It adds IPC overhead."
+        },
+        {
+          "q": "Why might a web version not fit here?",
+          "a": "It can't access local files as freely."
+        },
+        {
+          "q": "What is the main risk of the current plan?",
+          "a": "Memory pressure during large exports."
+        }
+      ],
       "speaking_prompt": "用 60 秒说明两个方案的取舍",
       "writing_prompt": "写 3 句方案对比：优点 / 代价 / 建议。",
       "roleplay_prompt": "评审会上被问“为什么不选另一个方案”，用取舍语言回应。",
@@ -265,22 +321,22 @@
           "audio_file": "ca01a23e543361a49da739e8c83b9b33017ca728.mp3"
         },
         {
-          "en": "It's simpler to build, but harder to maintain.",
-          "zh": "做起来简单，但维护更难",
+          "en": "Running it in a separate process is safer, but it adds IPC overhead.",
+          "zh": "放到独立进程更安全，但会增加进程间通信开销",
           "tip": "对比",
-          "audio_file": "eeb403343c3585d5ee83cc84ce34420610de3a70.mp3"
+          "audio_file": "6ac0722c39e8eb7a3d9025a8e3b2ea63cbed6736.mp3"
         },
         {
-          "en": "It scales better, but it costs more upfront.",
-          "zh": "扩展性更好，但前期成本更高",
+          "en": "A web version is easier to update, but it can't access local files as freely.",
+          "zh": "Web 版更新更容易，但访问本地文件没这么自由",
           "tip": "对比",
-          "audio_file": "b3e0e090ed4359deb0da9b39abd9779f8cd26691.mp3"
+          "audio_file": "2e764ff7f5330f94430883de860cb1b77b6d4118.mp3"
         },
         {
-          "en": "The main risk is ___ .",
-          "zh": "主要风险是 ___",
+          "en": "The main risk is memory pressure during large exports.",
+          "zh": "主要风险是大批量导出时的内存压力",
           "tip": "说风险",
-          "audio_file": "5bb0e24447ccefb328e346f12696c93231b4f95e.mp3"
+          "audio_file": "6d88a88c4b0a06a3cae0ae0c4e42567a8eab523f.mp3"
         },
         {
           "en": "My recommendation would be ___ , because ___ .",
@@ -289,10 +345,10 @@
           "audio_file": "c1367d88df0ff844d17989609f1b26adf59b1756.mp3"
         },
         {
-          "en": "I'd go with option A unless ___ .",
-          "zh": "我倾向 A，除非 ___",
+          "en": "I'd go with a worker pool unless the project size stays small.",
+          "zh": "我倾向用 worker 池，除非项目规模一直很小",
           "tip": "有条件推荐",
-          "audio_file": "be26873f576fb0a4bf25a94e5512700e1ba0f2db.mp3"
+          "audio_file": "a09346e35a8037aad4e1ccab32d5e58421e71fc3.mp3"
         },
         {
           "en": "What's the cost of getting this wrong?",
@@ -301,10 +357,10 @@
           "audio_file": "ff7db007c4b51c3034615420ba2d6d809ecfa718.mp3"
         },
         {
-          "en": "Could we start with ___ and revisit later?",
-          "zh": "能不能先 ___，以后再评估？",
+          "en": "Could we start with a prototype and revisit later?",
+          "zh": "能不能先做个原型，以后再评估？",
           "tip": "渐进方案",
-          "audio_file": "9271d0d2a7e00506317e23577b43b49c8e0adb2d.mp3"
+          "audio_file": "151ff02791786934fd68f85d1e1f0b7d9a933789.mp3"
         },
         {
           "en": "Let's validate that assumption before we commit.",
@@ -320,38 +376,52 @@
       "title": "Bug 汇报、排期与延期沟通",
       "goal": "能清晰汇报问题、影响范围和排期风险",
       "week_no": 5,
-      "material_title": "线上事故复盘 / 缺陷汇报片段（1–2 分钟）",
+      "material_title": "Bug 汇报：中文文件名导出失败（范本音频）",
       "material_url": "",
-      "material_note": "留意“现象—影响—当前处理—预计恢复”的叙述顺序。",
-      "material_text": "Hi team, quick update on the checkout issue. We're seeing an issue where some orders are shown as paid even when the payment failed. It affects about two percent of users, mostly on Android. It started after yesterday's release. I've reproduced it on the test server, so we know the steps. We're looking into it right now, and we'll have an update in thirty minutes. We expect to have it fixed by six tonight. The root cause was a missing check in the callback handler. This will push the release by about one day. We can hit the date if we drop the new coupon feature, or we can ship both on Monday. Let me know which you prefer.",
-      "material_audio": "2a968971a9727945f713082e4ca58ac0a3f9f038.mp3",
+      "material_note": "现象—影响—当前处理—ETA—延期选项；留意 root cause、push the release。",
+      "material_text": "Hi team, quick update on the export issue. We're seeing an issue where export fails when the file name contains Chinese characters. It affects about three percent of Windows users, and it started after the last desktop release. I've reproduced it on Windows 11, so we know the steps. We're looking into it right now, and we'll have an update in thirty minutes. We expect to have it fixed by six tonight. The root cause was a file lock left by the download task. This will push the release by about one day. We can hit the date if we drop the new preset feature, or we can ship both on Monday. Let me know which you prefer.",
+      "material_audio": "bd1b0558ef53e83180c77663484e4500ef0bf5b9.mp3",
+      "quiz": [
+        {
+          "q": "What triggers the export failure?",
+          "a": "File names containing Chinese characters."
+        },
+        {
+          "q": "What was the root cause?",
+          "a": "A file lock left by the download task."
+        },
+        {
+          "q": "How can the team still hit the release date?",
+          "a": "By dropping the new preset feature."
+        }
+      ],
       "speaking_prompt": "用 60 秒汇报一个 Bug 和延期风险",
       "writing_prompt": "写一条事故进展更新：现状、影响、下一步、ETA。",
       "roleplay_prompt": "向负责人汇报线上问题：现象、影响范围、当前处理、预计恢复时间。",
       "chunks": [
         {
-          "en": "We're seeing an issue where ___ .",
-          "zh": "我们遇到一个问题：___",
+          "en": "We're seeing an issue where export fails when the file name contains Chinese characters.",
+          "zh": "我们遇到一个问题：文件名含中文时导出失败",
           "tip": "描述现象",
-          "audio_file": "446ea90b24f085c8d725422fc81bf6ad2305eea7.mp3"
+          "audio_file": "f67556a7b7b19b0ed346de022c9c3ca43ad67af9.mp3"
         },
         {
-          "en": "It affects ___ of users / requests.",
-          "zh": "影响 ___ 的用户 / 请求",
+          "en": "It affects about ___ % of Windows users.",
+          "zh": "影响大约 ___% 的 Windows 用户",
           "tip": "影响范围",
-          "audio_file": "58af85ab48bd33f905edcd741cc367688a403b0b.mp3"
+          "audio_file": "68a204692e7855f5be7b371989fe045aade65a30.mp3"
         },
         {
-          "en": "It started after ___ .",
-          "zh": "是在 ___ 之后开始的",
+          "en": "It started after the last desktop release.",
+          "zh": "是在上一次桌面端发布之后开始的",
           "tip": "时间线",
-          "audio_file": "aff7c97a9acd56f32ebba985531a9613dc0ddc3d.mp3"
+          "audio_file": "fadb7ef70e2bfdc2c221873c8d2bbe116edc1a11.mp3"
         },
         {
-          "en": "I've reproduced it on ___ .",
-          "zh": "我在 ___ 上复现了",
+          "en": "I've reproduced it on Windows 11.",
+          "zh": "我在 Windows 11 上复现了",
           "tip": "复现",
-          "audio_file": "d0a99c294cda3639e4ef88a90d12a9c6cc97f21c.mp3"
+          "audio_file": "f2783690165e31a3e65f72685401fcaf52f4eb67.mp3"
         },
         {
           "en": "We're looking into it right now.",
@@ -360,10 +430,10 @@
           "audio_file": "ce29b95f67082d73d167ce387d105430cf274964.mp3"
         },
         {
-          "en": "We'll have an update in ___ minutes.",
-          "zh": "我们 ___ 分钟后给更新",
+          "en": "We'll have an update in thirty minutes.",
+          "zh": "我们 30 分钟后给更新",
           "tip": "给更新节奏",
-          "audio_file": "6f7ab997ac696af26d9747d62b7ce7e4092d8b54.mp3"
+          "audio_file": "bfc65a17588037e9141992ad5a6494b4a070b73c.mp3"
         },
         {
           "en": "We expect to have it fixed by ___ .",
@@ -372,22 +442,22 @@
           "audio_file": "2dd823d63aba7475d6725557611e40a2d476a7cb.mp3"
         },
         {
-          "en": "The root cause was ___ .",
-          "zh": "根因是 ___",
+          "en": "The root cause was a file lock left by the download task.",
+          "zh": "根因是下载任务留下的文件锁",
           "tip": "复盘",
-          "audio_file": "1ec8f37b8dcd8d5d21f2fab3ee1658cdf48942dd.mp3"
+          "audio_file": "bd4282cd5f96cb1736b01714036e6c8e871c1c70.mp3"
         },
         {
-          "en": "This will push the release by about ___ .",
-          "zh": "这会让发布推迟大约 ___",
+          "en": "This will push the release by about one day.",
+          "zh": "这会让发布推迟大约一天",
           "tip": "延期沟通",
-          "audio_file": "3e39a75c1b0c3e26888dbefaaadd76278e79c5eb.mp3"
+          "audio_file": "7ce4fe62e0fb3a9b0db7bae02451cd14065a20bb.mp3"
         },
         {
-          "en": "We can hit the date if we drop ___ .",
-          "zh": "如果砍掉 ___，我们能按期交付",
+          "en": "We can hit the date if we drop the new preset feature.",
+          "zh": "如果砍掉新的预设功能，我们能按期交付",
           "tip": "给选项",
-          "audio_file": "07acd628ffc9c3ba781c19aff11778331984c39e.mp3"
+          "audio_file": "cacc7508686e210bea4fc3c3ea1c32d40edfc3ae.mp3"
         }
       ]
     },
@@ -397,11 +467,25 @@
       "title": "模型能力与局限",
       "goal": "能用非夸张的语言讨论模型能力、局限与适用场景",
       "week_no": 6,
-      "material_title": "AI 产品 / 模型评测相关英文讲解（1–2 分钟）",
+      "material_title": "AI 能力边界：高光识别模型（范本音频）",
       "material_url": "",
-      "material_note": "留意“capable of / struggles with / works well when”这类边界表达。",
-      "material_text": "Let me explain how we plan to use the model in our support tool. The model is good at summarizing long tickets and drafting replies, but it struggles with calculations and policy details. It works well when the question is simple and the context is clear, but it breaks down when the input is vague or has many exceptions. It can suggest a reply, but it can't approve a refund on its own. In our tests, it got about eighty-five percent of answers right. That looks good, but I wouldn't rely on it for billing issues without a check. We'd need a human in the loop for anything involving money or account changes. For simple questions, a simpler approach might be enough. Let me show you a quick example.",
-      "material_audio": "678307ade87d1c8bb289b37fd4be8b35b694e0a6.mp3",
+      "material_note": "高光识别、ASR、视频生成的能力和局限；留意 good at / struggles with / human in the loop。",
+      "material_text": "Let me explain how we plan to use the model in Magic Cut. The model is good at finding highlights in long videos, but it struggles with fast cuts and action scenes. The highlight model works well on dialogue scenes, but breaks down on fast cuts. It can generate a first draft of the cut, but it can't guarantee brand safety on its own. It also tends to miss context when the subtitle is short. In our tests, it got about eighty percent of highlights right. That looks good, but I wouldn't rely on it for final export without a check. We'd need a human in the loop for final review. For simple cuts, a rule-based approach might be enough. That's still a research problem, not a product feature. Let me show you a quick example from the last episode.",
+      "material_audio": "01e71c1c7558795f7d5c8897147347b765e9207d.mp3",
+      "quiz": [
+        {
+          "q": "On what kind of scenes does the highlight model break down?",
+          "a": "Fast cuts and action scenes."
+        },
+        {
+          "q": "How accurate was the model on highlights in the tests?",
+          "a": "About eighty percent."
+        },
+        {
+          "q": "What is suggested for simple cuts?",
+          "a": "A rule-based approach might be enough."
+        }
+      ],
       "speaking_prompt": "用 60 秒说明一个模型的适用边界",
       "writing_prompt": "写一段模型选型建议：场景、能力、局限、建议。",
       "roleplay_prompt": "向非技术同事解释模型能做什么、不能做什么、需要什么保障。",
@@ -413,16 +497,16 @@
           "audio_file": "22f5f34d4605b5c1a7dbe51e47ed1167651908a9.mp3"
         },
         {
-          "en": "It works well when ___ , but breaks down when ___ .",
-          "zh": "当 ___ 时效果好，当 ___ 时会失效",
+          "en": "The highlight model works well on dialogue scenes, but breaks down on fast cuts.",
+          "zh": "高光识别模型对对话场景效果好，但快切镜头会失效",
           "tip": "条件边界",
-          "audio_file": "25c84afb0a7f6f1a465a88bdd17f16406ff582e0.mp3"
+          "audio_file": "7c3c05fac1488d80392bc34cd88d7cac2bb2e73d.mp3"
         },
         {
-          "en": "It can ___ , but it can't ___ on its own.",
-          "zh": "它能 ___，但不能独立 ___",
+          "en": "It can generate a first draft, but it can't guarantee brand safety on its own.",
+          "zh": "它能生成初稿，但不能独立保证品牌安全",
           "tip": "能力范围",
-          "audio_file": "c8ad2e2b98f1557708453252bba8907d7b7ff68e.mp3"
+          "audio_file": "f8f9d3075e99a4969bec670393b66e7fddacea41.mp3"
         },
         {
           "en": "I wouldn't rely on it for ___ without a check.",
@@ -431,16 +515,16 @@
           "audio_file": "6ae9812070c3f5470dd423fce7ad1538476f70a7.mp3"
         },
         {
-          "en": "It tends to ___ when the input is ___ .",
-          "zh": "输入 ___ 时它往往会 ___",
+          "en": "It tends to miss context when the subtitle is short.",
+          "zh": "字幕短的时候它往往会漏掉上下文",
           "tip": "典型失效",
-          "audio_file": "a0043685a9a0205f84400c22e726c1a4f3875ca6.mp3"
+          "audio_file": "a6ec4acf0a05d8925631ed5f376686d9ea511903.mp3"
         },
         {
-          "en": "In our tests, it got about ___ % right.",
-          "zh": "测试里它的正确率大约 ___%",
+          "en": "In our tests, it got about ___ % of highlights right.",
+          "zh": "测试里它选对的高光点大约占 ___%",
           "tip": "用数据说话",
-          "audio_file": "cc7eb3715a78bbc71fdae3326b3e6e0e1e8ded47.mp3"
+          "audio_file": "6ece73a6e313167d6bd42309d1c8f2eb0e4fade0.mp3"
         },
         {
           "en": "That's still a research problem, not a product feature.",
@@ -449,22 +533,22 @@
           "audio_file": "0b962bdcf1d6ebeaea7c18e4527c4f54fc82f5e2.mp3"
         },
         {
-          "en": "For this use case, a simpler approach might be enough.",
-          "zh": "这个场景用更简单的方法可能就够了",
+          "en": "For simple cuts, a rule-based approach might be enough.",
+          "zh": "简单剪辑用规则方案可能就够了",
           "tip": "降级方案",
-          "audio_file": "d104b085a00b296db7a9ababa534690836553cdb.mp3"
+          "audio_file": "6d66d870741014393f7310ad0f9a01223d7ce228.mp3"
         },
         {
-          "en": "We'd need a human in the loop for ___ .",
-          "zh": "___ 这块需要人工把关",
+          "en": "We'd need a human in the loop for final review.",
+          "zh": "最终审核需要人工把关",
           "tip": "保障措施",
-          "audio_file": "cdf0a1ca902d0cb9ebc26f1d543cc34cb4199b08.mp3"
+          "audio_file": "92e0e336325db874d3b765abd6e5571ae8cffcfc.mp3"
         },
         {
-          "en": "Let me show you a quick example.",
-          "zh": "我举个简单的例子",
+          "en": "Let me show you a quick example from the last episode.",
+          "zh": "我拿上一集举个简单的例子",
           "tip": "演示",
-          "audio_file": "e53a7de5b015f186a282be3831c64e76b2267f6e.mp3"
+          "audio_file": "6f0744342427eb963b4caca1f7ab83ca2a7bb93d.mp3"
         }
       ]
     },
@@ -474,11 +558,25 @@
       "title": "数据、评测指标与部署成本",
       "goal": "能讨论数据质量、评测指标、上线门槛、部署与推理成本",
       "week_no": 7,
-      "material_title": "模型评测 / 推理部署英文分享（1–2 分钟）",
+      "material_title": "评测与成本：高光识别模型（范本音频）",
       "material_url": "",
-      "material_note": "留意 metric、benchmark、latency、throughput、cost per call 等说法。",
-      "material_text": "Here's where we are with the evaluation. We're tracking accuracy and response time as our main metrics. On the test set, the benchmark score improved by six points, from seventy-eight to eighty-four percent. That looks good on paper, but it doesn't reflect real usage, because our users ask longer questions. We need a labeled dataset of at least two thousand examples before we trust the number. Let's set a launch bar of ninety percent accuracy on the eval set for common questions. On the cost side, latency is around eight hundred milliseconds per request, and the cost works out to about two dollars per thousand calls. Can we cache the results to cut costs? The data quality is the bottleneck here. We should re-run the eval before we ship.",
-      "material_audio": "186826abb17eaa207d5d1c17f4fbf6bf5fd9fecd.mp3",
+      "material_note": "指标、标注数据量、上线门槛、延迟与单次成本；留意 latency、launch bar、bottleneck。",
+      "material_text": "Here's where we are with the evaluation of the highlight model. We're tracking accuracy and response time as our main metrics. On the test set, the benchmark score improved by six points, from seventy-four to eighty percent. That looks good on paper, but it doesn't reflect real usage, because our users upload very different kinds of videos. We need a labeled dataset of at least two thousand examples before we trust the number. Let's set a launch bar of eighty-five percent accuracy on the eval set for dialogue scenes. On the cost side, latency is around forty seconds per video, and the cost works out to about three dollars per thousand calls. Can we cache the results to cut costs? The data quality is the bottleneck here. We should re-run the eval before we ship.",
+      "material_audio": "f8b9bf5726347a41c638662649c1e36ced27c8cd.mp3",
+      "quiz": [
+        {
+          "q": "What are the two main metrics?",
+          "a": "Accuracy and response time."
+        },
+        {
+          "q": "How many labeled examples are needed?",
+          "a": "At least two thousand."
+        },
+        {
+          "q": "What is the cost per thousand calls?",
+          "a": "About three dollars."
+        }
+      ],
       "speaking_prompt": "用 60 秒说明评测指标和成本考虑",
       "writing_prompt": "写 3 句评测结论：指标、结果、是否达标。",
       "roleplay_prompt": "讨论评测方案：指标、数据集、上线门槛、推理成本。",
@@ -514,10 +612,10 @@
           "audio_file": "87bb2753d21d0d1074c287068f74647b445cd1d6.mp3"
         },
         {
-          "en": "Latency is around ___ milliseconds per request.",
-          "zh": "单次请求延迟大约 ___ 毫秒",
+          "en": "Latency is around ___ seconds per video.",
+          "zh": "单个视频的耗时大约 ___ 秒",
           "tip": "延迟",
-          "audio_file": "31b72da21c178f75ab988fbaf4f3c8119177d31e.mp3"
+          "audio_file": "d7e12f76171ad0ff057b805c87b297ef04605a31.mp3"
         },
         {
           "en": "The cost works out to about ___ per thousand calls.",
@@ -556,6 +654,20 @@
       "material_note": "留意 spec、sample、dimension、power consumption、deliverable 等表达。",
       "material_text": "Let me confirm the specs before we move forward. The dimensions are one hundred by sixty by twelve millimeters, and power consumption should stay under five watts. It needs to support USB-C and Bluetooth interfaces. Could you send us the latest spec sheet so we can compare it with our design? What's included in the first sample? Just the board, or the full enclosure as well? Can you confirm the lead time for the sample? We need the sample by January tenth to stay on schedule. Please flag any deviations from the spec in advance. Once the sample passes testing, we'll move to mass production. Any questions before we close the call?",
       "material_audio": "dce517e307201cd0bbc65a18e64e72a0f13d2bb1.mp3",
+      "quiz": [
+        {
+          "q": "What is the maximum power consumption?",
+          "a": "Under five watts."
+        },
+        {
+          "q": "What interfaces must the device support?",
+          "a": "USB-C and Bluetooth."
+        },
+        {
+          "q": "When is the sample needed?",
+          "a": "By January tenth."
+        }
+      ],
       "speaking_prompt": "用 60 秒确认一份规格并提问",
       "writing_prompt": "写邮件确认规格要点和待确认项。",
       "roleplay_prompt": "和供应商或硬件同事确认规格书：尺寸、功耗、接口、交付物。",
@@ -633,6 +745,20 @@
       "material_note": "留意 root cause、corrective action、batch、deadline 等表达。",
       "material_text": "Hi, we need to talk about the last batch. We found an issue during testing on twelve units. About three percent of the batch failed the power-on test. This doesn't meet our acceptance criteria. What's the root cause of this issue, and what corrective actions are you taking? Please send us an 8D report by Friday. We need to hold the shipment until this is resolved. Can you replace the defective units from the next production run? Let's schedule a call on Wednesday to walk through the findings. We need a clear timeline for the fix, including when the new parts will be ready. We value the partnership, but we can't accept the same issue twice.",
       "material_audio": "bfe4c5aeb613fac7053351ab03bcaf090bd93417.mp3",
+      "quiz": [
+        {
+          "q": "How many units failed, and which test did they fail?",
+          "a": "Twelve units failed the power-on test, about three percent of the batch."
+        },
+        {
+          "q": "What report is requested, and by when?",
+          "a": "An 8D report by Friday."
+        },
+        {
+          "q": "What happens to the shipment?",
+          "a": "It is held until the issue is resolved."
+        }
+      ],
       "speaking_prompt": "用 60 秒描述一个异常和需要对方做的事",
       "writing_prompt": "写一封异常通报：现象、影响、要求、期限。",
       "roleplay_prompt": "量产出现异常：描述现象、数量、影响，要求对方给原因和纠正措施。",
@@ -710,6 +836,20 @@
       "material_note": "留意“If you can…, we can…”这类条件交换句型。",
       "material_text": "Thanks for the proposal. I appreciate the interest, but we can't go that low. That's below our cost, to be honest. How did you arrive at that number? Is it based on a competitor's price? If you can commit to five thousand units a year, we can offer a five percent discount. We can offer a discount if you increase the order volume, and we can also include two years of support. That's the best we can do on price. Instead of cutting the price, we could add free training for your team. Our offer is valid until the end of the month. Let me check with my team and get back to you tomorrow. I think we're close. Let's find a middle ground.",
       "material_audio": "dd63ed65b8cdbdb2f80f5dd47c952bbe75248dfd.mp3",
+      "quiz": [
+        {
+          "q": "What discount is offered for committing to five thousand units a year?",
+          "a": "Five percent."
+        },
+        {
+          "q": "What alternative to cutting the price is suggested?",
+          "a": "Adding free training for the team."
+        },
+        {
+          "q": "How long is the offer valid?",
+          "a": "Until the end of the month."
+        }
+      ],
       "speaking_prompt": "用 60 秒回应一次压价并守住立场",
       "writing_prompt": "写一封报价跟进邮件：重申价值、条件、有效期。",
       "roleplay_prompt": "对方要求降价 15%，你守住价格并提出条件交换。",
@@ -787,6 +927,20 @@
       "material_note": "留意 lead time、payment terms、deposit、milestone 等表达。",
       "material_text": "Let's talk about delivery and payment. What's your required delivery date? Our standard lead time is eight weeks, but we can shorten it to six weeks if we expedite. The earliest we can ship is March fifteenth. Our standard payment terms are thirty days net. For a first order, we'd need a thirty percent deposit upfront. If you can pay fifty percent upfront, we can hold the price for six months. Can we split the payment into milestones, for example after the sample is approved and after the first shipment? What if we pay earlier in exchange for a longer warranty? That's possible. Let's put the agreed terms in writing so both teams can review them.",
       "material_audio": "e4bb3943d849b183b3e8d549869119274ecbe58a.mp3",
+      "quiz": [
+        {
+          "q": "What is the standard lead time, and how short can it be?",
+          "a": "Eight weeks standard, or six weeks if expedited."
+        },
+        {
+          "q": "What deposit is needed for a first order?",
+          "a": "Thirty percent upfront."
+        },
+        {
+          "q": "What benefit comes from paying fifty percent upfront?",
+          "a": "The price is held for six months."
+        }
+      ],
       "speaking_prompt": "用 60 秒提出交期/付款条件的交换",
       "writing_prompt": "写邮件确认交期与付款条件。",
       "roleplay_prompt": "对方要求提前交期或延长账期，你提出交换条件。",
@@ -864,6 +1018,20 @@
       "material_note": "留意 liability、indemnity、warranty、we'd propose 等表达。",
       "material_text": "We have some concerns about clause seven, the limitation of liability. Could you walk us through this clause? As written, this puts too much risk on our side, because our liability is unlimited while yours is capped. We'd propose changing it to a cap equal to the contract value. We also need a clearer definition of delivery. Does it mean when the goods leave your factory, or when they arrive at our warehouse? That's a deal-breaker for us if it's the first one. What's your flexibility on this point? Our legal team will need to review this before we sign. Let's mark this as open and come back to it after the call. Can we cap our liability at the total contract value?",
       "material_audio": "2d0d237e82525d9ad10cf7b5c40f68c85d42640f.mp3",
+      "quiz": [
+        {
+          "q": "Which clause is causing concern?",
+          "a": "Clause seven, the limitation of liability."
+        },
+        {
+          "q": "What change does the speaker propose?",
+          "a": "Cap liability at the contract value."
+        },
+        {
+          "q": "Why is the definition of delivery a deal-breaker?",
+          "a": "If it means when the goods leave the factory rather than when they arrive at the warehouse."
+        }
+      ],
       "speaking_prompt": "用 60 秒说明你对一条合同条款的异议",
       "writing_prompt": "写 3 句条款修改意见：原文、风险、建议措辞。",
       "roleplay_prompt": "对方提出苛刻条款（责任上限、违约、验收标准），你提出修改。",
@@ -941,6 +1109,20 @@
       "material_note": "留意“in exchange for / on the condition that / let me recap”等表达。",
       "material_text": "Let me summarize where we are. We can accept that, provided that you confirm the delivery date in writing. In exchange for a five percent discount, we'd need a two-year warranty. We're willing to move on the payment terms, but not on the price. That's our final offer. Let me make sure I have this right. So we've agreed on the unit price, the delivery schedule and the payment terms. The remaining open item is the training plan. Who will own the training plan, and by when? I'll send over a summary by end of day. It's been a productive discussion. Thanks for your flexibility.",
       "material_audio": "d21a785b8809be34a3e6390c34d0879220a17aa3.mp3",
+      "quiz": [
+        {
+          "q": "What do they get in exchange for a five percent discount?",
+          "a": "A two-year warranty."
+        },
+        {
+          "q": "Which item is still open?",
+          "a": "The training plan."
+        },
+        {
+          "q": "When will the summary be sent?",
+          "a": "By end of day."
+        }
+      ],
       "speaking_prompt": "用 60 秒总结一次谈判结果和下一步",
       "writing_prompt": "写会议纪要：达成共识、未决事项、下一步负责人和时间。",
       "roleplay_prompt": "综合谈判：在价格、交期、付款之间做让步交换并收尾。",

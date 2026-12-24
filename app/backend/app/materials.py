@@ -1,4 +1,4 @@
-"""Listening material scripts (1–2 min each) for every module.
+"""Listening material scripts (1–2 min each) and comprehension quizzes.
 
 Each script is written around the module's target chunks so the listening step
 naturally recycles the same language. Audio is generated locally with
@@ -19,65 +19,68 @@ MATERIAL_SCRIPTS: dict[str, str] = {
         "that's useful. Could you tell me a bit about your team and what you're working on?"
     ),
     "G2": (
-        "Okay, let's get started. Quick update from my side. I've finished the login refactor, and "
-        "I'm now working on the new dashboard. I'm on track to finish by Friday. However, I'm blocked "
-        "on the API key from the payment team until they approve our request. Could you help me "
-        "unblock that after the meeting? Also, I'd like to add one thing here. The testing environment "
-        "has been unstable since Monday, so please check your results carefully. That's a fair point, "
-        "but I see it a bit differently. We may need one more day to be safe. Let's take that offline "
-        "and check the details. Does Thursday at three work for you? Great. Let me follow up with you "
-        "after the meeting."
+        "Okay, let's get started. Quick update from my side. I've finished the timeline refactor, and "
+        "I'm now working on batch export for Magic Cut. I'm on track to finish by Thursday. However, "
+        "I'm blocked on the Windows file lock issue until the native team replies. Could you help me "
+        "unblock the MCE export test environment? Also, I'd like to add one thing here. The memory "
+        "usage goes up when we preview hundreds of clips, so please test with a large project. That's "
+        "a fair point, but I see it a bit differently. We may need one more day to be safe. Let's take "
+        "the memory issue offline and check the details. Does Thursday at three work for you? Great. "
+        "Let me follow up with you after the meeting."
     ),
     "S1": (
         "Thanks for sharing the idea. Just to make sure I understand correctly, you're saying we need "
-        "a way for users to export their data to a spreadsheet. Could you clarify what you mean by "
-        "all data? Does that include history records? What's the scope of this? Does it include the "
-        "admin side, or only the user side? What does success look like for this? Is this a must-have "
-        "for launch, or can it wait until the next release? I also want to ask: what problem are we "
-        "trying to solve here? If it's about reporting, maybe we don't need a full export. Do we have "
-        "any existing data or docs on this? Let me play that back to you: one-click export, current "
-        "records only, user side first. I'll write up the open questions and share them with the "
-        "team. Who else should be in the loop on this?"
+        "batch export for multiple episodes. Could you clarify what you mean by one-click batch? Does "
+        "it mean exporting all episodes with the same template? What's the scope of this? Does it "
+        "include preview and export, or just export? What does success look like for this? Is this a "
+        "must-have for launch, or can it wait for the next version? I also want to ask: what problem "
+        "are we trying to solve here? If it's about saving time for short drama teams, maybe we can "
+        "start with a simpler template. Do we have any existing data or docs on this? Let me play that "
+        "back to you: multi-episode export, same template, export only. I'll write up the open "
+        "questions and share them with the team. Who else should be in the loop on this?"
     ),
     "S2": (
-        "We looked at two ways to build this. There are two options here, and each has trade-offs. "
-        "Option A is to extend the existing service. It's simpler to build, but harder to maintain as "
-        "the traffic grows. Option B is a separate service. It scales better, but it costs more "
-        "upfront, and the team needs time to learn it. The main risk with B is that we don't have much "
-        "experience with it yet. My recommendation would be option A for now, because we can ship it "
-        "in three weeks and learn from real usage. I'd go with option A unless the traffic doubles in "
-        "the next quarter. Before we commit, what's the cost of getting this wrong? Let's validate "
-        "that assumption before we commit. Could we start with a small prototype and revisit later?"
+        "We looked at two ways to handle batch export in Magic Cut. There are two options here, and "
+        "each has trade-offs. Option A is to run export in the main process. It's simpler to build, "
+        "but it's risky because heavy work can freeze the UI. Option B is to run it in a separate "
+        "process. The upside is it's safer, but the downside is it adds IPC overhead. We also talked "
+        "about a web version. A web version is easier to update, but it can't access local files as "
+        "freely. The main risk with the current plan is memory pressure during large exports. My "
+        "recommendation would be option B, because stability matters more than speed here. I'd go "
+        "with a worker pool unless the project size stays small. What's the cost of getting this "
+        "wrong? Could we start with a prototype and revisit later? Let's validate that assumption "
+        "before we commit."
     ),
     "S3": (
-        "Hi team, quick update on the checkout issue. We're seeing an issue where some orders are "
-        "shown as paid even when the payment failed. It affects about two percent of users, mostly on "
-        "Android. It started after yesterday's release. I've reproduced it on the test server, so we "
-        "know the steps. We're looking into it right now, and we'll have an update in thirty minutes. "
-        "We expect to have it fixed by six tonight. The root cause was a missing check in the callback "
-        "handler. This will push the release by about one day. We can hit the date if we drop the new "
-        "coupon feature, or we can ship both on Monday. Let me know which you prefer."
+        "Hi team, quick update on the export issue. We're seeing an issue where export fails when the "
+        "file name contains Chinese characters. It affects about three percent of Windows users, and "
+        "it started after the last desktop release. I've reproduced it on Windows 11, so we know the "
+        "steps. We're looking into it right now, and we'll have an update in thirty minutes. We expect "
+        "to have it fixed by six tonight. The root cause was a file lock left by the download task. "
+        "This will push the release by about one day. We can hit the date if we drop the new preset "
+        "feature, or we can ship both on Monday. Let me know which you prefer."
     ),
     "A1": (
-        "Let me explain how we plan to use the model in our support tool. The model is good at "
-        "summarizing long tickets and drafting replies, but it struggles with calculations and policy "
-        "details. It works well when the question is simple and the context is clear, but it breaks "
-        "down when the input is vague or has many exceptions. It can suggest a reply, but it can't "
-        "approve a refund on its own. In our tests, it got about eighty-five percent of answers right. "
-        "That looks good, but I wouldn't rely on it for billing issues without a check. We'd need a "
-        "human in the loop for anything involving money or account changes. For simple questions, a "
-        "simpler approach might be enough. Let me show you a quick example."
+        "Let me explain how we plan to use the model in Magic Cut. The model is good at finding "
+        "highlights in long videos, but it struggles with fast cuts and action scenes. The highlight "
+        "model works well on dialogue scenes, but breaks down on fast cuts. It can generate a first "
+        "draft of the cut, but it can't guarantee brand safety on its own. It also tends to miss "
+        "context when the subtitle is short. In our tests, it got about eighty percent of highlights "
+        "right. That looks good, but I wouldn't rely on it for final export without a check. We'd "
+        "need a human in the loop for final review. For simple cuts, a rule-based approach might be "
+        "enough. That's still a research problem, not a product feature. Let me show you a quick "
+        "example from the last episode."
     ),
     "A2": (
-        "Here's where we are with the evaluation. We're tracking accuracy and response time as our "
-        "main metrics. On the test set, the benchmark score improved by six points, from seventy-eight "
-        "to eighty-four percent. That looks good on paper, but it doesn't reflect real usage, because "
-        "our users ask longer questions. We need a labeled dataset of at least two thousand examples "
-        "before we trust the number. Let's set a launch bar of ninety percent accuracy on the eval set "
-        "for common questions. On the cost side, latency is around eight hundred milliseconds per "
-        "request, and the cost works out to about two dollars per thousand calls. Can we cache the "
-        "results to cut costs? The data quality is the bottleneck here. We should re-run the eval "
-        "before we ship."
+        "Here's where we are with the evaluation of the highlight model. We're tracking accuracy and "
+        "response time as our main metrics. On the test set, the benchmark score improved by six "
+        "points, from seventy-four to eighty percent. That looks good on paper, but it doesn't reflect "
+        "real usage, because our users upload very different kinds of videos. We need a labeled "
+        "dataset of at least two thousand examples before we trust the number. Let's set a launch bar "
+        "of eighty-five percent accuracy on the eval set for dialogue scenes. On the cost side, "
+        "latency is around forty seconds per video, and the cost works out to about three dollars per "
+        "thousand calls. Can we cache the results to cut costs? The data quality is the bottleneck "
+        "here. We should re-run the eval before we ship."
     ),
     "H1": (
         "Let me confirm the specs before we move forward. The dimensions are one hundred by sixty by "
@@ -136,4 +139,73 @@ MATERIAL_SCRIPTS: dict[str, str] = {
         "training plan, and by when? I'll send over a summary by end of day. It's been a productive "
         "discussion. Thanks for your flexibility."
     ),
+}
+
+# Three short-answer comprehension questions per module's listening script.
+QUIZZES: dict[str, list[dict[str, str]]] = {
+    "G1": [
+        {"q": "How many years of experience does Alex have?", "a": "About six years."},
+        {"q": "What product does he work on, and what is it for?", "a": "Magic Cut, a desktop video editor for short dramas and ad creatives."},
+        {"q": "What else does he do besides the client?", "a": "He writes supporting Go and PHP services and works on AI features like video generation and speech-to-text."},
+    ],
+    "G2": [
+        {"q": "What is the speaker working on now?", "a": "Batch export for Magic Cut, after finishing the timeline refactor."},
+        {"q": "What is blocking the speaker?", "a": "The Windows file lock issue; he is waiting for the native team to reply."},
+        {"q": "What will they discuss offline?", "a": "The memory issue when previewing hundreds of clips."},
+    ],
+    "S1": [
+        {"q": "What feature is being discussed?", "a": "Batch export for multiple episodes."},
+        {"q": "What does the speaker want clarified about one-click batch?", "a": "Whether it means exporting all episodes with the same template."},
+        {"q": "What will the speaker do after the meeting?", "a": "Write up the open questions and share them with the team."},
+    ],
+    "S2": [
+        {"q": "What is the downside of running export in a separate process?", "a": "It adds IPC overhead."},
+        {"q": "Why might a web version not fit here?", "a": "It can't access local files as freely."},
+        {"q": "What is the main risk of the current plan?", "a": "Memory pressure during large exports."},
+    ],
+    "S3": [
+        {"q": "What triggers the export failure?", "a": "File names containing Chinese characters."},
+        {"q": "What was the root cause?", "a": "A file lock left by the download task."},
+        {"q": "How can the team still hit the release date?", "a": "By dropping the new preset feature."},
+    ],
+    "A1": [
+        {"q": "On what kind of scenes does the highlight model break down?", "a": "Fast cuts and action scenes."},
+        {"q": "How accurate was the model on highlights in the tests?", "a": "About eighty percent."},
+        {"q": "What is suggested for simple cuts?", "a": "A rule-based approach might be enough."},
+    ],
+    "A2": [
+        {"q": "What are the two main metrics?", "a": "Accuracy and response time."},
+        {"q": "How many labeled examples are needed?", "a": "At least two thousand."},
+        {"q": "What is the cost per thousand calls?", "a": "About three dollars."},
+    ],
+    "H1": [
+        {"q": "What is the maximum power consumption?", "a": "Under five watts."},
+        {"q": "What interfaces must the device support?", "a": "USB-C and Bluetooth."},
+        {"q": "When is the sample needed?", "a": "By January tenth."},
+    ],
+    "H2": [
+        {"q": "How many units failed, and which test did they fail?", "a": "Twelve units failed the power-on test, about three percent of the batch."},
+        {"q": "What report is requested, and by when?", "a": "An 8D report by Friday."},
+        {"q": "What happens to the shipment?", "a": "It is held until the issue is resolved."},
+    ],
+    "N1": [
+        {"q": "What discount is offered for committing to five thousand units a year?", "a": "Five percent."},
+        {"q": "What alternative to cutting the price is suggested?", "a": "Adding free training for the team."},
+        {"q": "How long is the offer valid?", "a": "Until the end of the month."},
+    ],
+    "N2": [
+        {"q": "What is the standard lead time, and how short can it be?", "a": "Eight weeks standard, or six weeks if expedited."},
+        {"q": "What deposit is needed for a first order?", "a": "Thirty percent upfront."},
+        {"q": "What benefit comes from paying fifty percent upfront?", "a": "The price is held for six months."},
+    ],
+    "N3": [
+        {"q": "Which clause is causing concern?", "a": "Clause seven, the limitation of liability."},
+        {"q": "What change does the speaker propose?", "a": "Cap liability at the contract value."},
+        {"q": "Why is the definition of delivery a deal-breaker?", "a": "If it means when the goods leave the factory rather than when they arrive at the warehouse."},
+    ],
+    "N4": [
+        {"q": "What do they get in exchange for a five percent discount?", "a": "A two-year warranty."},
+        {"q": "Which item is still open?", "a": "The training plan."},
+        {"q": "When will the summary be sent?", "a": "By end of day."},
+    ],
 }

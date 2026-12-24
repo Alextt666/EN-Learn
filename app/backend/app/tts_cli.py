@@ -89,6 +89,7 @@ def cmd_export(_args) -> int:
                         if m["material_text"] and tts.find_audio(m["material_text"])
                         else ""
                     ),
+                    "quiz": json.loads(m["quiz_json"] or "[]"),
                     "speaking_prompt": m["speaking_prompt"],
                     "writing_prompt": m["writing_prompt"],
                     "roleplay_prompt": m["roleplay_prompt"],
@@ -273,6 +274,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("kokoro-setup", help="下载 Kokoro-82M 模型文件").set_defaults(func=cmd_kokoro_setup)
 
     args = parser.parse_args(argv)
+    init_db()  # apply schema migrations before any command
     return args.func(args)
 
 

@@ -20,6 +20,7 @@ export interface Module {
   material_note: string
   material_text: string
   material_audio: string
+  quiz: { q: string; a: string }[]
   speaking_prompt: string
   writing_prompt: string
   roleplay_prompt: string

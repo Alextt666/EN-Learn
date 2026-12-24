@@ -31,6 +31,7 @@ CREATE TABLE IF NOT EXISTS modules (
   material_note TEXT NOT NULL DEFAULT '',
   material_text TEXT NOT NULL DEFAULT '',
   material_audio TEXT NOT NULL DEFAULT '',
+  quiz_json TEXT NOT NULL DEFAULT '[]',
   speaking_prompt TEXT NOT NULL DEFAULT '',
   writing_prompt TEXT NOT NULL DEFAULT '',
   roleplay_prompt TEXT NOT NULL DEFAULT '',
@@ -195,6 +196,8 @@ def init_db() -> None:
         for col in ("material_text", "material_audio"):
             if col not in mod_cols:
                 conn.execute(f"ALTER TABLE modules ADD COLUMN {col} TEXT NOT NULL DEFAULT ''")
+        if "quiz_json" not in mod_cols:
+            conn.execute("ALTER TABLE modules ADD COLUMN quiz_json TEXT NOT NULL DEFAULT '[]'")
 
 
 def get_setting(conn: sqlite3.Connection, key: str, default: str | None = None) -> str | None:

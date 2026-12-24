@@ -187,6 +187,7 @@ export default function Weekly() {
   const [completeness, setCompleteness] = useState<number | null>(null)
   const [recallMarks, setRecallMarks] = useState<Record<number, boolean>>({})
   const [recallRevealed, setRecallRevealed] = useState<Record<number, boolean>>({})
+  const [quizRevealed, setQuizRevealed] = useState<Record<number, boolean>>({})
   const [writing, setWriting] = useState('')
   const [useScore, setUseScore] = useState(0)
   const [notes, setNotes] = useState('')
@@ -259,6 +260,7 @@ export default function Weekly() {
     setCompleteness(null)
     setRecallMarks({})
     setRecallRevealed({})
+    setQuizRevealed({})
     setWriting('')
     setUseScore(0)
     setNotes('')
@@ -437,6 +439,28 @@ export default function Weekly() {
               />
             )}
           </div>
+          {module.quiz && module.quiz.length > 0 && (
+            <div className="stack">
+              <div className="field-label">理解题（先听再答，点开看参考答案）</div>
+              {module.quiz.map((item, i) => (
+                <div key={i} className="recall-row">
+                  <div className="recall-zh">
+                    {i + 1}. {item.q}
+                  </div>
+                  {quizRevealed[i] ? (
+                    <div className="recall-en">{item.a}</div>
+                  ) : (
+                    <button
+                      className="btn btn-soft btn-sm"
+                      onClick={() => setQuizRevealed((r) => ({ ...r, [i]: true }))}
+                    >
+                      显示参考答案
+                    </button>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
           <div className="field-label">答对几题？</div>
           <ScoreSeg
             options={[

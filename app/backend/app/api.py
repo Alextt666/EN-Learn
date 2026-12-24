@@ -1,3 +1,4 @@
+import json
 import random
 import uuid
 from datetime import date, datetime, timedelta
@@ -28,7 +29,18 @@ EXT_BY_MIME = {
 
 MODULE_COLS = """m.id, m.code, m.domain, m.title, m.goal, m.week_no,
     m.material_title, m.material_url, m.material_note, m.material_text, m.material_audio,
-    m.speaking_prompt, m.writing_prompt, m.roleplay_prompt, m.created_at"""
+    m.quiz_json, m.speaking_prompt, m.writing_prompt, m.roleplay_prompt, m.created_at"""
+
+
+def _mod(row) -> dict:
+    """Module row → dict with quiz_json parsed into `quiz`."""
+    d = dict(row)
+    raw = d.pop("quiz_json", None)
+    try:
+        d["quiz"] = json.loads(raw) if raw else []
+    except Exception:
+        d["quiz"] = []
+    return d
 
 
 # ----------------------------------------------------------- deps/auth ----
@@ -176,7 +188,7 @@ def list_modules(user_id: int = Depends(current_uid)):
                ORDER BY m.week_no, m.id""",
             (user_id, user_id),
         ).fetchall()
-    return {"modules": [dict(r) for r in rows]}
+    return {"modules": [_mod(r) for r in rows]}
 
 
 @protected.get("/modules/active")
@@ -185,7 +197,7 @@ def get_active_module(user_id: int = Depends(current_uid)):
         mod = _active_module(conn, user_id)
         if not mod:
             return {"module": None, "chunks": []}
-        return {"module": dict(mod), "chunks": _module_chunks(conn, mod["id"], user_id)}
+        return {"module": _mod(mod), "chunks": _module_chunks(conn, mod["id"], user_id)}
 
 
 @protected.get("/modules/{module_id}")
@@ -200,7 +212,7 @@ def get_module(module_id: int, user_id: int = Depends(current_uid)):
         ).fetchone()
         if not mod:
             raise HTTPException(status_code=404, detail="模块不存在")
-        return {"module": dict(mod), "chunks": _module_chunks(conn, module_id, user_id)}
+        return {"module": _mod(mod), "chunks": _module_chunks(conn, module_id, user_id)}
 
 
 class ChunkIn(BaseModel):
@@ -447,7 +459,7 @@ def get_today(user_id: int = Depends(current_uid)):
         return {
             "date": today,
             "log": log,
-            "module": dict(mod) if mod else None,
+            "module": _mod(mod) if mod else None,
             "due_count": _due_count(conn, user_id),
             "streak": _streak(conn, user_id),
         }
@@ -513,7 +525,7 @@ def weekly_current(user_id: int = Depends(current_uid)):
             (user_id, mod["id"]),
         ).fetchall()
         return {
-            "module": dict(mod),
+            "module": _mod(mod),
             "week_no": mod["week_no"],
             "recall_chunks": [{"id": c["id"], "en": c["en"], "zh": c["zh"]} for c in recall],
             "existing": dict(existing) if existing else None,
