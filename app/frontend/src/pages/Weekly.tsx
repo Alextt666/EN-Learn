@@ -173,6 +173,7 @@ export default function Weekly() {
   const [error, setError] = useState('')
 
   const [step, setStep] = useState(0)
+  const [dir, setDir] = useState<'next' | 'prev'>('next')
   const [retake, setRetake] = useState(false)
   const [result, setResult] = useState<WeeklyResult | null>(null)
   const [nextModule, setNextModule] = useState<NextModule | null>(null)
@@ -242,8 +243,15 @@ export default function Weekly() {
     setUseScore(Math.min(4, detected.length * 2))
   }, [writing])
 
+  const go = (next: number) => {
+    if (next === step) return
+    setDir(next > step ? 'next' : 'prev')
+    setStep(next)
+  }
+
   const resetWizard = () => {
     setStep(0)
+    setDir('next')
     setListen(0)
     setFluency(null)
     setChunksScore(null)
@@ -284,6 +292,7 @@ export default function Weekly() {
       })
       setResult(res.result)
       setNextModule(res.next_module)
+      setDir('next')
       setStep(4)
     } catch (e) {
       setError((e as Error).message)
@@ -342,15 +351,17 @@ export default function Weekly() {
           </div>
         </div>
         {error && <div className="error">{error}</div>}
-        <ResultView
-          result={current.existing}
-          module={module}
-          nextModule={current.next_module ?? null}
-          onAdvance={advance}
-          advanced={advanced}
-          advancing={advancing}
-          onRetake={startRetake}
-        />
+        <div className="wizard-step slide-next">
+          <ResultView
+            result={current.existing}
+            module={module}
+            nextModule={current.next_module ?? null}
+            onAdvance={advance}
+            advanced={advanced}
+            advancing={advancing}
+            onRetake={startRetake}
+          />
+        </div>
       </div>
     )
   }
@@ -365,15 +376,17 @@ export default function Weekly() {
           </div>
         </div>
         {error && <div className="error">{error}</div>}
-        <ResultView
-          result={result}
-          module={module}
-          nextModule={nextModule}
-          onAdvance={advance}
-          advanced={advanced}
-          advancing={advancing}
-          onRetake={startRetake}
-        />
+        <div className="wizard-step slide-next">
+          <ResultView
+            result={result}
+            module={module}
+            nextModule={nextModule}
+            onAdvance={advance}
+            advanced={advanced}
+            advancing={advancing}
+            onRetake={startRetake}
+          />
+        </div>
       </div>
     )
   }
@@ -400,6 +413,7 @@ export default function Weekly() {
 
       {error && <div className="error">{error}</div>}
 
+      <div key={step} className={`wizard-step slide-${dir}`}>
       {step === 0 && (
         <div className="card stack">
           <div className="step-title">听 <span className="muted small">3 分</span></div>
@@ -434,7 +448,7 @@ export default function Weekly() {
             value={listen}
             onChange={setListen}
           />
-          <button className="btn btn-primary btn-block" onClick={() => setStep(1)}>
+          <button className="btn btn-primary btn-block" onClick={() => go(1)}>
             下一步：说 →
           </button>
         </div>
@@ -478,10 +492,10 @@ export default function Weekly() {
           <div className="muted small">说的得分：{speakSubtotal} / 8</div>
 
           <div className="btn-row">
-            <button className="btn btn-ghost" onClick={() => setStep(0)}>
+            <button className="btn btn-ghost" onClick={() => go(0)}>
               ← 上一步
             </button>
-            <button className="btn btn-primary" disabled={!speakRated} onClick={() => setStep(2)}>
+            <button className="btn btn-primary" disabled={!speakRated} onClick={() => go(2)}>
               下一步：记 →
             </button>
           </div>
@@ -534,10 +548,10 @@ export default function Weekly() {
           })}
           <div className="muted small">已答对 {recallScore} / {recallChunks.length}</div>
           <div className="btn-row">
-            <button className="btn btn-ghost" onClick={() => setStep(1)}>
+            <button className="btn btn-ghost" onClick={() => go(1)}>
               ← 上一步
             </button>
-            <button className="btn btn-primary" disabled={!recallAnswered} onClick={() => setStep(3)}>
+            <button className="btn btn-primary" disabled={!recallAnswered} onClick={() => go(3)}>
               下一步：用 →
             </button>
           </div>
@@ -590,7 +604,7 @@ export default function Weekly() {
             预计总分：{listen + speakSubtotal + recallScore + useScore} / 20（提交后计算判定）
           </div>
           <div className="btn-row">
-            <button className="btn btn-ghost" onClick={() => setStep(2)}>
+            <button className="btn btn-ghost" onClick={() => go(2)}>
               ← 上一步
             </button>
             <button className="btn btn-primary" onClick={submit} disabled={submitting}>
@@ -599,6 +613,7 @@ export default function Weekly() {
           </div>
         </div>
       )}
+      </div>
     </div>
   )
 }
