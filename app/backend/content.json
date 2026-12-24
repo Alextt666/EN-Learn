@@ -1188,6 +1188,461 @@
           "audio_file": "e582e047882359bf4af9a6552ffe1ed0454ab918.mp3"
         }
       ]
+    },
+    {
+      "code": "D1",
+      "domain": "日常兴趣",
+      "title": "日常闲聊：健身与 PS5 游戏",
+      "goal": "能自然聊自己的爱好：健身习惯、训练安排、在玩的 PS5 游戏，并约朋友一起锻炼或联机",
+      "week_no": 15,
+      "material_title": "日常闲聊：健身习惯与 PS5 游戏（范本音频）",
+      "material_url": "",
+      "material_note": "聊训练频率、训练内容、恢复习惯和最近在玩的游戏；留意 hit the gym、split、story-driven。",
+      "material_text": "Hey, what do you like to do outside work? For me, I usually hit the gym three times a week. I'm focusing on strength training and a bit of cardio, and I try to get enough protein and sleep after a workout. What's your split like? I'm a bit sore from yesterday's leg day, so today is just stretching. When I'm at home, I'm playing a lot on PS5 at the moment. I'm really into story-driven games. Have you tried the new controller? The haptics feel great. Do you want to team up online this weekend? I usually play for an hour or two after work to unwind. It's a good way to relax.",
+      "material_audio": "cf643b69120ca32f939cf740b90d36866b42614b.mp3",
+      "quiz": [
+        {
+          "q": "How often does the speaker go to the gym?",
+          "a": "Three times a week."
+        },
+        {
+          "q": "What kind of games does the speaker like?",
+          "a": "Story-driven games."
+        },
+        {
+          "q": "How long does the speaker usually play after work?",
+          "a": "An hour or two, to unwind."
+        }
+      ],
+      "speaking_prompt": "用 60 秒聊聊你的健身习惯和最近在玩的 PS5 游戏",
+      "writing_prompt": "给朋友发一条英文消息：约他周末一起健身或联机打游戏。",
+      "roleplay_prompt": "同事或朋友问你周末一般做什么——用上 3 个本周语块，60 秒内聊健身和 PS5 的爱好。",
+      "chunks": [
+        {
+          "en": "I usually hit the gym three times a week.",
+          "zh": "我一般每周去三次健身房",
+          "tip": "说健身频率",
+          "audio_file": "8e2ef63e5d428a229dd80be29c81d9217ec56da9.mp3"
+        },
+        {
+          "en": "I'm focusing on strength training and a bit of cardio.",
+          "zh": "我主要练力量，加一点有氧",
+          "tip": "训练内容",
+          "audio_file": "7dc770b81f2f193b342cb2ec8c95fb506b95ac8b.mp3"
+        },
+        {
+          "en": "I try to get enough protein and sleep after a workout.",
+          "zh": "练完我会尽量补够蛋白质、睡够觉",
+          "tip": "恢复习惯",
+          "audio_file": "7d42d5952bedba9f36acdc1dfbbe6b15600f4676.mp3"
+        },
+        {
+          "en": "What's your split like?",
+          "zh": "你的训练分化是怎么安排的？",
+          "tip": "和健友聊训练",
+          "audio_file": "34f8887342694aa7ce3e377f3557edbba26aac70.mp3"
+        },
+        {
+          "en": "I'm a bit sore from yesterday's leg day.",
+          "zh": "昨天练腿，今天有点酸",
+          "tip": "日常吐槽",
+          "audio_file": "ab90a6189ca2fab9327a4d6d301ff4f1426c6ec3.mp3"
+        },
+        {
+          "en": "I'm playing ___ on PS5 at the moment.",
+          "zh": "我最近在 PS5 上玩 ___",
+          "tip": "引到游戏",
+          "audio_file": "ddd930f369654292e7f8946e89b78896f90ebaff.mp3"
+        },
+        {
+          "en": "I'm really into story-driven games.",
+          "zh": "我很喜欢剧情向游戏",
+          "tip": "说偏好",
+          "audio_file": "e644dcbc490d7cd93b77bc1b04a51e3dc45a3394.mp3"
+        },
+        {
+          "en": "Have you tried the new controller? The haptics feel great.",
+          "zh": "你试过新手柄吗？震动手感很棒",
+          "tip": "聊 PS5 特性",
+          "audio_file": "40fa70da97c7da232de65eac9c8d3e906c643ac5.mp3"
+        },
+        {
+          "en": "Do you want to team up online this weekend?",
+          "zh": "周末要不要一起联机？",
+          "tip": "约玩",
+          "audio_file": "ee29f5cc021b6192911ef3c6ca7e05c6d042577d.mp3"
+        },
+        {
+          "en": "I usually play for an hour or two after work to unwind.",
+          "zh": "我一般下班后玩一两个小时放松",
+          "tip": "说习惯",
+          "audio_file": "98686d18ee7be2b0509a4950c063b87d6a4247ff.mp3"
+        }
+      ]
+    },
+    {
+      "code": "T1",
+      "domain": "旅行",
+      "title": "旅行出行：签证、航班、打车与订票",
+      "goal": "能搞定出国旅行的出行环节：签证材料、值机行李、入境、打车、订票与改签",
+      "week_no": 16,
+      "material_title": "旅行出行：签证、值机、入境、打车、订票（范本音频）",
+      "material_url": "",
+      "material_note": "签证材料、靠窗座位、随身行李、入境目的、打车地址与票价、往返票与改签。",
+      "material_text": "Hi, I'm planning a trip abroad and I have a few questions. First, I'm applying for a tourist visa. What documents do I need? And how long does the visa process usually take? At the airport, I'd like a window seat, please. Is this bag okay as carry-on? When I arrive, I'll tell the officer: I'm here for sightseeing and I'll stay for ten days. Then I'll take a taxi. Could you take me to this address? How much is the fare to the airport? Before the trip, I also need to book tickets. I'd like to book a round-trip ticket to Tokyo. Is there a direct train, or do I need to transfer? One more thing: can I change the date on this ticket?",
+      "material_audio": "2dfa1370d81ffff4edbc2224dc1797d50ae4589a.mp3",
+      "quiz": [
+        {
+          "q": "What does the speaker want to know about the tourist visa?",
+          "a": "What documents are needed and how long the process takes."
+        },
+        {
+          "q": "What seat does the speaker ask for at the airport?",
+          "a": "A window seat."
+        },
+        {
+          "q": "What does the speaker ask about the train?",
+          "a": "Whether there is a direct train or a transfer is needed."
+        }
+      ],
+      "speaking_prompt": "用 60 秒说明你的出行安排：签证、航班座位、打车和订票",
+      "writing_prompt": "给同行伙伴发一条英文消息：确认航班座位、打车地址和往返票时间。",
+      "roleplay_prompt": "你在计划出国旅行：向客服咨询签证材料，在机场值机、入境，打车并订一张往返票。",
+      "chunks": [
+        {
+          "en": "I'm applying for a tourist visa. What documents do I need?",
+          "zh": "我在申请旅游签证，需要哪些材料？",
+          "tip": "签证",
+          "audio_file": "7e22f1438da0cf22039e39a871d87a49cb10d991.mp3"
+        },
+        {
+          "en": "How long does the visa process usually take?",
+          "zh": "签证一般要办多久？",
+          "tip": "签证",
+          "audio_file": "caa93b4b44b52c3abbea53ffb3a22b1bcd0d382c.mp3"
+        },
+        {
+          "en": "I'd like a window seat, please.",
+          "zh": "请给我一个靠窗座位",
+          "tip": "值机",
+          "audio_file": "41abf5a6b3aaf29ac5fb79c0c0143de54a9f1f65.mp3"
+        },
+        {
+          "en": "Is this bag okay as carry-on?",
+          "zh": "这个包能当随身行李吗？",
+          "tip": "行李",
+          "audio_file": "ecbb7366c6a0e6674ab9ca09aa60a0c2c9735cab.mp3"
+        },
+        {
+          "en": "I'm here for sightseeing and I'll stay for ten days.",
+          "zh": "我是来旅游的，待十天",
+          "tip": "入境",
+          "audio_file": "08ce7bc9794f97b6447616c2445193373d2d9183.mp3"
+        },
+        {
+          "en": "Could you take me to this address?",
+          "zh": "能送我到这个地址吗？",
+          "tip": "打车",
+          "audio_file": "f97cef340010adac1ca048d5e409a7519e91e016.mp3"
+        },
+        {
+          "en": "How much is the fare to the airport?",
+          "zh": "到机场多少钱？",
+          "tip": "打车问价",
+          "audio_file": "fcdfb870c08a55d1a33a8a460ee270ccda8be6c2.mp3"
+        },
+        {
+          "en": "I'd like to book a round-trip ticket to ___ .",
+          "zh": "我想订一张去 ___ 的往返票",
+          "tip": "订票",
+          "audio_file": "53b24bdcf4c63df7321d73904dd193676983f465.mp3"
+        },
+        {
+          "en": "Is there a direct train, or do I need to transfer?",
+          "zh": "有直达车吗，还是需要换乘？",
+          "tip": "交通/订票",
+          "audio_file": "c027e0213950dc5e49396d9d3caffd53fca7c97d.mp3"
+        },
+        {
+          "en": "Can I change the date on this ticket?",
+          "zh": "这张票能改日期吗？",
+          "tip": "改签",
+          "audio_file": "e43baede7c6c684a8cd34a95b814a48c03144b00.mp3"
+        }
+      ]
+    },
+    {
+      "code": "T2",
+      "domain": "旅行",
+      "title": "旅行吃住购：点餐、住店与砍价",
+      "goal": "能在旅行中完成点餐、入住酒店、购物砍价等日常交流",
+      "week_no": 17,
+      "material_title": "旅行吃住购：点餐、住店、砍价（范本音频）",
+      "material_url": "",
+      "material_note": "看菜单、推荐、忌口、买单、入住、早餐、延迟退房、问价与砍价成交。",
+      "material_text": "Good evening. Could I see the menu, please? What do you recommend? I'll have this one, no onions, please. Everything was great. Could we get the bill, please? Then we walk to the hotel. I have a reservation under the name Alex. Is breakfast included? Could I get a late checkout tomorrow? The next day, we go to a local market. How much is this? That's a bit expensive. Can you do a better price? I'll take it if you can make it twenty dollars. Thanks, that works for me.",
+      "material_audio": "1265a7abc91fd11274f4d1087ac5029ebd3c6f55.mp3",
+      "quiz": [
+        {
+          "q": "What does the speaker ask about the dish?",
+          "a": "No onions, please."
+        },
+        {
+          "q": "What two things does the speaker ask at the hotel?",
+          "a": "Whether breakfast is included and whether a late checkout is possible."
+        },
+        {
+          "q": "What is the speaker's condition for buying the item?",
+          "a": "If the seller can make it twenty dollars."
+        }
+      ],
+      "speaking_prompt": "用 60 秒模拟一次旅行：点餐、入住和砍价",
+      "writing_prompt": "给酒店发英文消息：确认预订、问早餐和延迟退房。",
+      "roleplay_prompt": "在餐厅点餐、酒店入住、市场砍价三个场景各说 2–3 句。",
+      "chunks": [
+        {
+          "en": "Could I see the menu, please?",
+          "zh": "能看一下菜单吗？",
+          "tip": "点餐",
+          "audio_file": "14b03476dfa7306284f9ace5f0e367f330874121.mp3"
+        },
+        {
+          "en": "What do you recommend?",
+          "zh": "有什么推荐的？",
+          "tip": "点餐",
+          "audio_file": "a7dcd01c49dae25e13054eb1ba2e9514898320ad.mp3"
+        },
+        {
+          "en": "I'll have this one, no onions, please.",
+          "zh": "我要这个，不要洋葱",
+          "tip": "点餐",
+          "audio_file": "a1985398e7a24876c531424976eaf58d6f5cc184.mp3"
+        },
+        {
+          "en": "Could we get the bill, please?",
+          "zh": "麻烦买单",
+          "tip": "结账",
+          "audio_file": "1fab31a3d498b48de0171bbd48b44b61d3aeaf1d.mp3"
+        },
+        {
+          "en": "I have a reservation under the name Alex.",
+          "zh": "我用 Alex 的名字订了房",
+          "tip": "入住",
+          "audio_file": "35df6a08464a4be94d5d6fbea0ec3a5bb38e6c5d.mp3"
+        },
+        {
+          "en": "Is breakfast included?",
+          "zh": "含早餐吗？",
+          "tip": "住店",
+          "audio_file": "77491351905168d9535c4e387b5587bca8616377.mp3"
+        },
+        {
+          "en": "Could I get a late checkout?",
+          "zh": "能延迟退房吗？",
+          "tip": "住店",
+          "audio_file": "61bed9f1637bafff84961c7eaad71112c158b709.mp3"
+        },
+        {
+          "en": "How much is this?",
+          "zh": "这个多少钱？",
+          "tip": "购物",
+          "audio_file": "edee0bca527db5656a3b148403987177149a6932.mp3"
+        },
+        {
+          "en": "That's a bit expensive. Can you do a better price?",
+          "zh": "有点贵，能便宜点吗？",
+          "tip": "砍价",
+          "audio_file": "6683525f693cc7f060cd6f1e04931d1a24686e7f.mp3"
+        },
+        {
+          "en": "I'll take it if you can make it ___ .",
+          "zh": "如果能 ___ 我就买了",
+          "tip": "砍价成交",
+          "audio_file": "a961521cd2c25146fe7b80cd3db90dbb184585de.mp3"
+        }
+      ]
+    },
+    {
+      "code": "O1",
+      "domain": "运营",
+      "title": "用户沟通与需求访谈",
+      "goal": "能和用户聊产品体验：还原使用场景、挖出真实痛点、了解期望并做好跟进",
+      "week_no": 18,
+      "material_title": "用户访谈：了解使用习惯与真实需求（范本音频）",
+      "material_url": "",
+      "material_note": "开场、还原使用场景、追问痛点、期望、NPS 打分与原因、收尾跟进。",
+      "material_text": "Hi, thanks for taking the time to talk with us today. We're trying to understand how people use Magic Cut. How have you been using the product lately? Could you walk me through the last time you used it? Take your time. What's the most frustrating part for you? What did you do when that happened? I see. And what would make this easier for you? Okay. On a scale of one to ten, how likely are you to recommend it? What's the main reason for that score? That's really helpful feedback. Anything else you'd like to add? Thank you. We'll share this with the team and keep you posted.",
+      "material_audio": "088694c4a4367c11ba00165f0ea21c3c5fa54140.mp3",
+      "quiz": [
+        {
+          "q": "What is the interview trying to understand?",
+          "a": "How people use Magic Cut."
+        },
+        {
+          "q": "What question follows the frustration question?",
+          "a": "What the user did when that happened."
+        },
+        {
+          "q": "What does the interviewer promise at the end?",
+          "a": "To share the feedback with the team and keep the user posted."
+        }
+      ],
+      "speaking_prompt": "用 60 秒向一位用户了解使用体验并追问一个痛点",
+      "writing_prompt": "写 3 句用户访谈后的跟进消息：感谢、总结发现、告知下一步。",
+      "roleplay_prompt": "你是产品运营，和一位老用户聊产品体验：还原最近一次使用，找出最头疼的地方和期望。",
+      "chunks": [
+        {
+          "en": "Thanks for taking the time to talk with us today.",
+          "zh": "感谢你今天抽时间跟我们聊",
+          "tip": "开场",
+          "audio_file": "c5a9f9cebefceb40cd255e272f76a7a8c4589adf.mp3"
+        },
+        {
+          "en": "How have you been using the product lately?",
+          "zh": "你最近是怎么用这个产品的？",
+          "tip": "了解使用",
+          "audio_file": "706372d1fb720913a70ae51bb7b5a2d6d4728ba6.mp3"
+        },
+        {
+          "en": "Could you walk me through the last time you used it?",
+          "zh": "能带我回顾一下你上次使用的过程吗？",
+          "tip": "还原场景",
+          "audio_file": "cbbe202bdb54c897858c7f50618357bc0e545f4a.mp3"
+        },
+        {
+          "en": "What's the most frustrating part for you?",
+          "zh": "对你来说最让人头疼的地方是什么？",
+          "tip": "挖痛点",
+          "audio_file": "c669c8b429b4350a4039a4c5c5f7c7ac358967e7.mp3"
+        },
+        {
+          "en": "What did you do when that happened?",
+          "zh": "发生这种情况时你是怎么处理的？",
+          "tip": "追问行为",
+          "audio_file": "bbd827f4d9e54251d8329d2cd854e8ba87ad29ca.mp3"
+        },
+        {
+          "en": "What would make this easier for you?",
+          "zh": "怎样会让你觉得更方便？",
+          "tip": "问期望",
+          "audio_file": "6147535e2a193616d530164e57f84102b43cb00a.mp3"
+        },
+        {
+          "en": "On a scale of one to ten, how likely are you to recommend it?",
+          "zh": "1 到 10 分，你有多大可能推荐它？",
+          "tip": "NPS",
+          "audio_file": "ed2938e7eb770620972eb7df74ea0844fa71deac.mp3"
+        },
+        {
+          "en": "What's the main reason for that score?",
+          "zh": "给这个分数的主要原因是？",
+          "tip": "追问原因",
+          "audio_file": "dc9f31cabda85c9cad7592441efc3af4a3e96beb.mp3"
+        },
+        {
+          "en": "That's really helpful feedback. Anything else you'd like to add?",
+          "zh": "这个反馈很有帮助，还有其他想补充的吗？",
+          "tip": "收尾",
+          "audio_file": "ee70c326b6a2f340c4b4a6eebde435b935e3bf63.mp3"
+        },
+        {
+          "en": "We'll share this with the team and keep you posted.",
+          "zh": "我们会同步给团队并告诉你进展",
+          "tip": "跟进",
+          "audio_file": "c7a42f7a11a5e15d0cf7bf6f1973f3b40196d782.mp3"
+        }
+      ]
+    },
+    {
+      "code": "L1",
+      "domain": "生活",
+      "title": "超市与饮食：蔬菜、饮品与奶茶",
+      "goal": "能在超市和饮品店完成购物：问位置、称重买菜、选饮品、点奶茶、结账支付",
+      "week_no": 19,
+      "material_title": "超市与饮品：蔬菜、牛奶、奶茶点单（范本音频）",
+      "material_url": "",
+      "material_note": "问蔬菜区、按重量/按个卖、买半公斤、低脂/全脂、无糖、少糖去冰、小料、袋子、手机支付。",
+      "material_text": "Excuse me, where can I find the vegetables? Are these apples sold by weight or by piece? Could I get half a kilo of tomatoes, please? And is this milk low-fat or full-fat? I'm trying to eat a bit healthier. Do you have any sugar-free drinks? Good. Later, I stop by a bubble tea shop. I'd like a bubble tea with less sugar and no ice. What toppings do you have? I'll take the pearls. Could I get a bag, please? Do you take mobile payment? Great. Where's the checkout counter? Thanks a lot.",
+      "material_audio": "2e7a6f428deb557c779a180ec77c7a7627caee56.mp3",
+      "quiz": [
+        {
+          "q": "How much tomatoes does the speaker want?",
+          "a": "Half a kilo."
+        },
+        {
+          "q": "How does the speaker order the bubble tea?",
+          "a": "With less sugar and no ice."
+        },
+        {
+          "q": "How does the speaker want to pay?",
+          "a": "By mobile payment."
+        }
+      ],
+      "speaking_prompt": "用 60 秒描述你在超市和奶茶店买东西的过程",
+      "writing_prompt": "给朋友发英文消息：问超市蔬菜区在哪、要不要带一杯奶茶。",
+      "roleplay_prompt": "在超市买蔬菜水果，再去奶茶店点一杯少糖去冰的奶茶并结账。",
+      "chunks": [
+        {
+          "en": "Excuse me, where can I find the vegetables?",
+          "zh": "请问蔬菜区在哪？",
+          "tip": "超市问路",
+          "audio_file": "2b7d4409c3f0ca89882a77636e354011fd54c832.mp3"
+        },
+        {
+          "en": "Are these apples sold by weight or by piece?",
+          "zh": "苹果是按重量卖还是按个卖？",
+          "tip": "称重",
+          "audio_file": "04bd4e911be10e7252323b7ec81df19c611412d5.mp3"
+        },
+        {
+          "en": "Could I get half a kilo of tomatoes?",
+          "zh": "我要半公斤西红柿",
+          "tip": "买蔬菜",
+          "audio_file": "34400b5e106a10435d8ed9488af7422e0a26bef0.mp3"
+        },
+        {
+          "en": "Is this milk low-fat or full-fat?",
+          "zh": "这牛奶是低脂还是全脂？",
+          "tip": "饮食",
+          "audio_file": "54b431c1a4501d596be6e7e5845ea1223e5e1f31.mp3"
+        },
+        {
+          "en": "Do you have any sugar-free drinks?",
+          "zh": "有无糖饮料吗？",
+          "tip": "饮品",
+          "audio_file": "5688a4d624b4f8d085b49663b9668d9ae0cfc356.mp3"
+        },
+        {
+          "en": "I'd like a bubble tea with less sugar and no ice.",
+          "zh": "我要一杯奶茶，少糖去冰",
+          "tip": "点奶茶",
+          "audio_file": "31f947898268844d272e7d9d8bd86a84f98c7f89.mp3"
+        },
+        {
+          "en": "What toppings do you have?",
+          "zh": "你们有什么小料？",
+          "tip": "点奶茶",
+          "audio_file": "b3f6c87f6c86d54cbce4c21ca52e0fd8f00f9bb5.mp3"
+        },
+        {
+          "en": "Could I get a bag, please?",
+          "zh": "能给个袋子吗？",
+          "tip": "结账",
+          "audio_file": "0237a0945a9417e3c274053dc2c172b6c50e50e3.mp3"
+        },
+        {
+          "en": "Do you take mobile payment?",
+          "zh": "能用手机支付吗？",
+          "tip": "支付",
+          "audio_file": "f7296f7c6d6c4d56dce843a2ef2797369a1a2a1f.mp3"
+        },
+        {
+          "en": "Where's the checkout counter?",
+          "zh": "收银台在哪？",
+          "tip": "收银",
+          "audio_file": "2a6719950e404134c69e346b05302b6665159ae4.mp3"
+        }
+      ]
     }
   ]
 }

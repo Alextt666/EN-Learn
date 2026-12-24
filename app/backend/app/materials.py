@@ -139,6 +139,50 @@ MATERIAL_SCRIPTS: dict[str, str] = {
         "training plan, and by when? I'll send over a summary by end of day. It's been a productive "
         "discussion. Thanks for your flexibility."
     ),
+    "D1": (
+        "Hey, what do you like to do outside work? For me, I usually hit the gym three times a week. "
+        "I'm focusing on strength training and a bit of cardio, and I try to get enough protein and "
+        "sleep after a workout. What's your split like? I'm a bit sore from yesterday's leg day, so "
+        "today is just stretching. When I'm at home, I'm playing a lot on PS5 at the moment. I'm "
+        "really into story-driven games. Have you tried the new controller? The haptics feel great. "
+        "Do you want to team up online this weekend? I usually play for an hour or two after work to "
+        "unwind. It's a good way to relax."
+    ),
+    "T1": (
+        "Hi, I'm planning a trip abroad and I have a few questions. First, I'm applying for a tourist "
+        "visa. What documents do I need? And how long does the visa process usually take? At the "
+        "airport, I'd like a window seat, please. Is this bag okay as carry-on? When I arrive, I'll "
+        "tell the officer: I'm here for sightseeing and I'll stay for ten days. Then I'll take a "
+        "taxi. Could you take me to this address? How much is the fare to the airport? Before the "
+        "trip, I also need to book tickets. I'd like to book a round-trip ticket to Tokyo. Is there a "
+        "direct train, or do I need to transfer? One more thing: can I change the date on this "
+        "ticket?"
+    ),
+    "T2": (
+        "Good evening. Could I see the menu, please? What do you recommend? I'll have this one, no "
+        "onions, please. Everything was great. Could we get the bill, please? Then we walk to the "
+        "hotel. I have a reservation under the name Alex. Is breakfast included? Could I get a late "
+        "checkout tomorrow? The next day, we go to a local market. How much is this? That's a bit "
+        "expensive. Can you do a better price? I'll take it if you can make it twenty dollars. "
+        "Thanks, that works for me."
+    ),
+    "O1": (
+        "Hi, thanks for taking the time to talk with us today. We're trying to understand how people "
+        "use Magic Cut. How have you been using the product lately? Could you walk me through the "
+        "last time you used it? Take your time. What's the most frustrating part for you? What did "
+        "you do when that happened? I see. And what would make this easier for you? Okay. On a scale "
+        "of one to ten, how likely are you to recommend it? What's the main reason for that score? "
+        "That's really helpful feedback. Anything else you'd like to add? Thank you. We'll share this "
+        "with the team and keep you posted."
+    ),
+    "L1": (
+        "Excuse me, where can I find the vegetables? Are these apples sold by weight or by piece? "
+        "Could I get half a kilo of tomatoes, please? And is this milk low-fat or full-fat? I'm "
+        "trying to eat a bit healthier. Do you have any sugar-free drinks? Good. Later, I stop by a "
+        "bubble tea shop. I'd like a bubble tea with less sugar and no ice. What toppings do you "
+        "have? I'll take the pearls. Could I get a bag, please? Do you take mobile payment? Great. "
+        "Where's the checkout counter? Thanks a lot."
+    ),
 }
 
 # Three short-answer comprehension questions per module's listening script.
@@ -207,5 +251,31 @@ QUIZZES: dict[str, list[dict[str, str]]] = {
         {"q": "What do they get in exchange for a five percent discount?", "a": "A two-year warranty."},
         {"q": "Which item is still open?", "a": "The training plan."},
         {"q": "When will the summary be sent?", "a": "By end of day."},
+    ],
+
+    "D1": [
+        {"q": "How often does the speaker go to the gym?", "a": "Three times a week."},
+        {"q": "What kind of games does the speaker like?", "a": "Story-driven games."},
+        {"q": "How long does the speaker usually play after work?", "a": "An hour or two, to unwind."},
+    ],
+    "T1": [
+        {"q": "What does the speaker want to know about the tourist visa?", "a": "What documents are needed and how long the process takes."},
+        {"q": "What seat does the speaker ask for at the airport?", "a": "A window seat."},
+        {"q": "What does the speaker ask about the train?", "a": "Whether there is a direct train or a transfer is needed."},
+    ],
+    "T2": [
+        {"q": "What does the speaker ask about the dish?", "a": "No onions, please."},
+        {"q": "What two things does the speaker ask at the hotel?", "a": "Whether breakfast is included and whether a late checkout is possible."},
+        {"q": "What is the speaker's condition for buying the item?", "a": "If the seller can make it twenty dollars."},
+    ],
+    "O1": [
+        {"q": "What is the interview trying to understand?", "a": "How people use Magic Cut."},
+        {"q": "What question follows the frustration question?", "a": "What the user did when that happened."},
+        {"q": "What does the interviewer promise at the end?", "a": "To share the feedback with the team and keep the user posted."},
+    ],
+    "L1": [
+        {"q": "How much tomatoes does the speaker want?", "a": "Half a kilo."},
+        {"q": "How does the speaker order the bubble tea?", "a": "With less sugar and no ice."},
+        {"q": "How does the speaker want to pay?", "a": "By mobile payment."},
     ],
 }
