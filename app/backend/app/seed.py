@@ -1,4 +1,9 @@
-"""Seed modules from the study plan. Runs once, when the modules table is empty."""
+"""Seed modules from the study plan.
+
+- `seed_if_empty`: first run, creates the module roadmap and all chunks.
+- `seed_missing_chunks`: fills modules that exist but have zero chunks
+  (databases seeded before a module's content was written).
+"""
 
 from .db import db, now_iso
 
@@ -37,7 +42,18 @@ MODULES = [
         "roleplay_prompt": "站会：向团队同步进展、提出一个阻塞并请求协助。",
         "speaking_prompt": "用 60 秒汇报本周进展和一个阻塞",
         "writing_prompt": "给团队发一条进度同步 IM：完成什么、卡在哪、需要谁配合。",
-        "chunks": [],
+        "chunks": [
+            ("Quick update from my side.", "我这边快速同步一下", "站会开场"),
+            ("I've finished ___ , and I'm now working on ___ .", "我已经完成了 ___，现在在做 ___", "进度句式"),
+            ("I'm blocked on ___ until ___ .", "我在 ___ 上卡住了，要等 ___", "提阻塞"),
+            ("Could you help me unblock ___ ?", "能帮我解决一下 ___ 吗", "请求协助"),
+            ("I'm on track to finish by ___ .", "我预计 ___ 前能完成", "给时间点"),
+            ("That's a fair point, but I see it a bit differently.", "有道理，但我看法略有不同", "礼貌表态"),
+            ("I'd like to add one thing here.", "我想补充一点", "插话"),
+            ("Let's take that offline.", "这个我们线下再聊", "避免跑题"),
+            ("Does ___ work for you?", "___ 你方便吗", "约时间"),
+            ("Let me follow up with you after the meeting.", "会后我找你跟进", "收尾"),
+        ],
     },
     {
         "code": "S1",
@@ -50,7 +66,18 @@ MODULES = [
         "roleplay_prompt": "产品经理给了一个模糊需求，你逐条确认范围、验收标准和优先级。",
         "speaking_prompt": "用 60 秒复述一个需求并提 3 个澄清问题",
         "writing_prompt": "写一封需求澄清邮件，列出 3 个待确认问题。",
-        "chunks": [],
+        "chunks": [
+            ("Just to make sure I understand correctly, you're saying ___ .", "我确认一下，你的意思是 ___", "复述确认"),
+            ("Could you clarify what you mean by ___ ?", "能解释一下你说的 ___ 是指什么吗", "澄清歧义"),
+            ("What's the scope of this — does it include ___ ?", "范围是什么——包括 ___ 吗", "确认范围"),
+            ("What does success look like for this?", "怎么算做成？验收标准是什么？", "验收标准"),
+            ("Is this a must-have for launch, or can it wait?", "这是上线必须的，还是可以往后放？", "确认优先级"),
+            ("What problem are we trying to solve here?", "我们要解决的核心问题是什么？", "回到本质"),
+            ("Do we have any existing data or docs on this?", "这个有现成的数据或文档吗？", "找依据"),
+            ("Let me play that back to you.", "我复述一遍给你听", "确认理解"),
+            ("I'll write up the open questions and share them.", "我把待确认的问题整理出来发大家", "收尾"),
+            ("Who else should be in the loop on this?", "这个还需要同步给谁？", "确认干系人"),
+        ],
     },
     {
         "code": "S2",
@@ -63,7 +90,18 @@ MODULES = [
         "roleplay_prompt": "评审会上被问“为什么不选另一个方案”，用取舍语言回应。",
         "speaking_prompt": "用 60 秒说明两个方案的取舍",
         "writing_prompt": "写 3 句方案对比：优点 / 代价 / 建议。",
-        "chunks": [],
+        "chunks": [
+            ("There are two options here, and each has trade-offs.", "这里有两个方案，各有取舍", "开场"),
+            ("The upside is ___ , but the downside is ___ .", "好处是 ___，代价是 ___", "核心句式"),
+            ("It's simpler to build, but harder to maintain.", "做起来简单，但维护更难", "对比"),
+            ("It scales better, but it costs more upfront.", "扩展性更好，但前期成本更高", "对比"),
+            ("The main risk is ___ .", "主要风险是 ___", "说风险"),
+            ("My recommendation would be ___ , because ___ .", "我建议 ___，因为 ___", "给建议"),
+            ("I'd go with option A unless ___ .", "我倾向 A，除非 ___", "有条件推荐"),
+            ("What's the cost of getting this wrong?", "做错了代价有多大？", "评估风险"),
+            ("Could we start with ___ and revisit later?", "能不能先 ___，以后再评估？", "渐进方案"),
+            ("Let's validate that assumption before we commit.", "定之前先验证这个假设", "收尾"),
+        ],
     },
     {
         "code": "S3",
@@ -76,7 +114,18 @@ MODULES = [
         "roleplay_prompt": "向负责人汇报线上问题：现象、影响范围、当前处理、预计恢复时间。",
         "speaking_prompt": "用 60 秒汇报一个 Bug 和延期风险",
         "writing_prompt": "写一条事故进展更新：现状、影响、下一步、ETA。",
-        "chunks": [],
+        "chunks": [
+            ("We're seeing an issue where ___ .", "我们遇到一个问题：___", "描述现象"),
+            ("It affects ___ of users / requests.", "影响 ___ 的用户 / 请求", "影响范围"),
+            ("It started after ___ .", "是在 ___ 之后开始的", "时间线"),
+            ("I've reproduced it on ___ .", "我在 ___ 上复现了", "复现"),
+            ("We're looking into it right now.", "我们正在排查", "当前处理"),
+            ("We'll have an update in ___ minutes.", "我们 ___ 分钟后给更新", "给更新节奏"),
+            ("We expect to have it fixed by ___ .", "预计 ___ 前修复", "ETA"),
+            ("The root cause was ___ .", "根因是 ___", "复盘"),
+            ("This will push the release by about ___ .", "这会让发布推迟大约 ___", "延期沟通"),
+            ("We can hit the date if we drop ___ .", "如果砍掉 ___，我们能按期交付", "给选项"),
+        ],
     },
     {
         "code": "A1",
@@ -89,7 +138,18 @@ MODULES = [
         "roleplay_prompt": "向非技术同事解释模型能做什么、不能做什么、需要什么保障。",
         "speaking_prompt": "用 60 秒说明一个模型的适用边界",
         "writing_prompt": "写一段模型选型建议：场景、能力、局限、建议。",
-        "chunks": [],
+        "chunks": [
+            ("The model is good at ___ , but it struggles with ___ .", "这个模型擅长 ___，但不擅长 ___", "说边界"),
+            ("It works well when ___ , but breaks down when ___ .", "当 ___ 时效果好，当 ___ 时会失效", "条件边界"),
+            ("It can ___ , but it can't ___ on its own.", "它能 ___，但不能独立 ___", "能力范围"),
+            ("I wouldn't rely on it for ___ without a check.", "___ 这种场景我不会不加校验就依赖它", "风险提示"),
+            ("It tends to ___ when the input is ___ .", "输入 ___ 时它往往会 ___", "典型失效"),
+            ("In our tests, it got about ___ % right.", "测试里它的正确率大约 ___%", "用数据说话"),
+            ("That's still a research problem, not a product feature.", "这还是研究问题，不是能直接上的产品功能", "管理预期"),
+            ("For this use case, a simpler approach might be enough.", "这个场景用更简单的方法可能就够了", "降级方案"),
+            ("We'd need a human in the loop for ___ .", "___ 这块需要人工把关", "保障措施"),
+            ("Let me show you a quick example.", "我举个简单的例子", "演示"),
+        ],
     },
     {
         "code": "A2",
@@ -102,7 +162,18 @@ MODULES = [
         "roleplay_prompt": "讨论评测方案：指标、数据集、上线门槛、推理成本。",
         "speaking_prompt": "用 60 秒说明评测指标和成本考虑",
         "writing_prompt": "写 3 句评测结论：指标、结果、是否达标。",
-        "chunks": [],
+        "chunks": [
+            ("We're tracking ___ and ___ as our main metrics.", "我们主要看 ___ 和 ___ 两个指标", "说指标"),
+            ("The benchmark score improved by ___ points.", "基准分数提升了 ___ 分", "结果"),
+            ("That looks good on paper, but it doesn't reflect real usage.", "纸面上不错，但不反映真实使用", "警惕离线指标"),
+            ("We need a labeled dataset of at least ___ examples.", "至少需要 ___ 条标注数据", "数据量"),
+            ("Let's set a launch bar of ___ % accuracy on the eval set.", "把上线门槛定在评测集 ___% 准确率", "上线门槛"),
+            ("Latency is around ___ milliseconds per request.", "单次请求延迟大约 ___ 毫秒", "延迟"),
+            ("The cost works out to about ___ per thousand calls.", "成本大约是每千次调用 ___", "成本"),
+            ("Can we cache the results to cut costs?", "能不能缓存结果来降成本？", "降本"),
+            ("The data quality is the bottleneck here.", "瓶颈在数据质量上", "指出瓶颈"),
+            ("We should re-run the eval before we ship.", "上线前要重跑一次评测", "流程"),
+        ],
     },
     {
         "code": "H1",
@@ -115,7 +186,18 @@ MODULES = [
         "roleplay_prompt": "和供应商或硬件同事确认规格书：尺寸、功耗、接口、交付物。",
         "speaking_prompt": "用 60 秒确认一份规格并提问",
         "writing_prompt": "写邮件确认规格要点和待确认项。",
-        "chunks": [],
+        "chunks": [
+            ("Let me confirm the specs before we move forward.", "推进之前我先确认一下规格", "开场"),
+            ("The dimensions are ___ by ___ by ___ millimeters.", "尺寸是 ___ × ___ × ___ 毫米", "尺寸"),
+            ("Power consumption should stay under ___ watts.", "功耗要控制在 ___ 瓦以内", "功耗"),
+            ("It needs to support ___ and ___ interfaces.", "需要支持 ___ 和 ___ 接口", "接口"),
+            ("Could you send us the latest spec sheet?", "能发一下最新的规格书吗？", "要文档"),
+            ("What's included in the first sample?", "首批样品包含什么？", "交付物"),
+            ("Can you confirm the lead time for the sample?", "能确认一下样品的交期吗？", "打样周期"),
+            ("We need the sample by ___ to stay on schedule.", "为了不拖进度，___ 前要拿到样品", "时间要求"),
+            ("Please flag any deviations from the spec.", "和规格有出入的地方请标出来", "偏差"),
+            ("Once the sample passes testing, we'll move to mass production.", "样品测试通过后我们就转量产", "下一步"),
+        ],
     },
     {
         "code": "H2",
@@ -128,7 +210,18 @@ MODULES = [
         "roleplay_prompt": "量产出现异常：描述现象、数量、影响，要求对方给原因和纠正措施。",
         "speaking_prompt": "用 60 秒描述一个异常和需要对方做的事",
         "writing_prompt": "写一封异常通报：现象、影响、要求、期限。",
-        "chunks": [],
+        "chunks": [
+            ("We found an issue during testing on ___ units.", "测试中发现 ___ 台有问题", "现象 + 数量"),
+            ("About ___ % of the batch failed the ___ test.", "这批大约 ___% 没通过 ___ 测试", "不良率"),
+            ("This doesn't meet our acceptance criteria.", "这不符合我们的验收标准", "定性"),
+            ("What's the root cause of this issue?", "这个问题的根因是什么？", "追原因"),
+            ("What corrective actions are you taking?", "你们在采取什么纠正措施？", "要措施"),
+            ("Please send us an 8D report by ___ .", "请在 ___ 前发 8D 报告", "要求 + 期限"),
+            ("We need to hold the shipment until this is resolved.", "问题解决前我们要暂缓出货", "施压"),
+            ("Can you replace the defective units?", "不良品能更换吗？", "换货"),
+            ("Let's schedule a call to walk through the findings.", "我们约个会过一遍发现的问题", "约会议"),
+            ("We need a clear timeline for the fix.", "修复需要一个明确的时间表", "要时间表"),
+        ],
     },
     {
         "code": "N1",
@@ -141,7 +234,18 @@ MODULES = [
         "roleplay_prompt": "对方要求降价 15%，你守住价格并提出条件交换。",
         "speaking_prompt": "用 60 秒回应一次压价并守住立场",
         "writing_prompt": "写一封报价跟进邮件：重申价值、条件、有效期。",
-        "chunks": [],
+        "chunks": [
+            ("I appreciate the interest, but we can't go that low.", "理解你的兴趣，但这个价我们做不了", "守住价格"),
+            ("That's below our cost, to be honest.", "说实话，那已经低于我们的成本了", "底线"),
+            ("How did you arrive at that number?", "这个数字你们是怎么算出来的？", "反问"),
+            ("If you can commit to ___ , we can offer ___ .", "如果你们能承诺 ___，我们可以给 ___", "条件交换"),
+            ("We can offer a discount if you increase the order volume.", "如果增加订单量，我们可以给折扣", "量换价"),
+            ("That's the best we can do on price.", "价格上这已经是我们的极限了", "封口"),
+            ("Instead of cutting the price, we could add ___ .", "与其降价，不如我们加送 ___", "换筹码"),
+            ("Let me check with my team and get back to you.", "我跟团队确认一下再回复你", "缓冲"),
+            ("Our offer is valid until ___ .", "我们的报价有效期到 ___", "期限"),
+            ("I think we're close — let's find a middle ground.", "我觉得快谈拢了，找个中间点吧", "收尾"),
+        ],
     },
     {
         "code": "N2",
@@ -154,7 +258,18 @@ MODULES = [
         "roleplay_prompt": "对方要求提前交期或延长账期，你提出交换条件。",
         "speaking_prompt": "用 60 秒提出交期/付款条件的交换",
         "writing_prompt": "写邮件确认交期与付款条件。",
-        "chunks": [],
+        "chunks": [
+            ("What's your required delivery date?", "你们要求什么时候交货？", "问需求"),
+            ("Our standard lead time is ___ weeks.", "我们标准交期是 ___ 周", "给标准"),
+            ("We can shorten it to ___ weeks if we expedite.", "加急的话可以缩短到 ___ 周", "给选项"),
+            ("The earliest we can ship is ___ .", "最早 ___ 能发货", "交期底线"),
+            ("Our standard payment terms are ___ days net.", "我们标准账期是 ___ 天", "付款条件"),
+            ("We'd need a ___ % deposit upfront.", "需要预付 ___% 定金", "定金"),
+            ("If you can pay ___ % upfront, we can hold the price.", "如果预付 ___%，我们可以维持价格", "交换"),
+            ("Can we split the payment into milestones?", "能不能按里程碑分期付款？", "分期"),
+            ("What if we pay earlier in exchange for a longer warranty?", "如果我们提前付款，能换更长的质保吗？", "交换"),
+            ("Let's put the agreed terms in writing.", "把谈好的条件写下来", "落纸面"),
+        ],
     },
     {
         "code": "N3",
@@ -167,7 +282,18 @@ MODULES = [
         "roleplay_prompt": "对方提出苛刻条款（责任上限、违约、验收标准），你提出修改。",
         "speaking_prompt": "用 60 秒说明你对一条合同条款的异议",
         "writing_prompt": "写 3 句条款修改意见：原文、风险、建议措辞。",
-        "chunks": [],
+        "chunks": [
+            ("We have some concerns about clause ___ .", "我们对第 ___ 条有顾虑", "提异议"),
+            ("Could you walk us through this clause?", "能给我们解释一下这条吗？", "要求解释"),
+            ("As written, this puts too much risk on our side.", "按现在的写法，风险过多压在我们这边", "说风险"),
+            ("We'd propose changing it to ___ .", "我们建议改成 ___", "给替代措辞"),
+            ("Can we cap our liability at ___ ?", "能把我们的责任上限设为 ___ 吗？", "责任上限"),
+            ("We need a clearer definition of ___ .", "___ 需要一个更清晰的定义", "定义"),
+            ("That's a deal-breaker for us.", "这条对我们来说没法接受", "红线"),
+            ("What's your flexibility on this point?", "这点上你们有多大余地？", "探底"),
+            ("Our legal team will need to review this.", "我们的法务需要审一下", "缓冲"),
+            ("Let's mark this as open and come back to it.", "这条先标为待定，回头再谈", "搁置"),
+        ],
     },
     {
         "code": "N4",
@@ -180,9 +306,29 @@ MODULES = [
         "roleplay_prompt": "综合谈判：在价格、交期、付款之间做让步交换并收尾。",
         "speaking_prompt": "用 60 秒总结一次谈判结果和下一步",
         "writing_prompt": "写会议纪要：达成共识、未决事项、下一步负责人和时间。",
-        "chunks": [],
+        "chunks": [
+            ("We can accept that, provided that ___ .", "我们可以接受，前提是 ___", "条件挂钩"),
+            ("In exchange for ___ , we'd need ___ .", "作为 ___ 的交换，我们需要 ___", "交换"),
+            ("We're willing to move on ___ , but not on ___ .", "___ 我们可以让，但 ___ 不行", "划边界"),
+            ("That's our final offer.", "这是我们的最终报价", "封口"),
+            ("Let me make sure I have this right.", "我确认一下我理解得对不对", "总结前"),
+            ("So we've agreed on ___ , ___ and ___ .", "那么我们达成了 ___、___ 和 ___", "总结共识"),
+            ("The remaining open item is ___ .", "剩下的未决项是 ___", "未决"),
+            ("Who will own ___ , and by when?", "___ 由谁负责，什么时候完成？", "行动项"),
+            ("I'll send over a summary by end of day.", "我今天下班前把纪要发出来", "纪要"),
+            ("It's been a productive discussion — thanks for your flexibility.", "谈得很有成效，感谢你们的灵活配合", "收尾"),
+        ],
     },
 ]
+
+
+def _insert_chunks(conn, module_id: int, chunks, now: str) -> None:
+    for pos, (en, zh, tip) in enumerate(chunks):
+        c = conn.execute(
+            "INSERT INTO chunks(module_id, position, en, zh, tip, created_at) VALUES(?,?,?,?,?,?)",
+            (module_id, pos, en, zh, tip, now),
+        )
+        conn.execute("INSERT INTO card_state(chunk_id, due) VALUES(?, ?)", (c.lastrowid, now))
 
 
 def seed_if_empty() -> None:
@@ -213,13 +359,21 @@ def seed_if_empty() -> None:
                     now,
                 ),
             )
-            module_id = cur.lastrowid
-            for pos, (en, zh, tip) in enumerate(mod["chunks"]):
-                c = conn.execute(
-                    "INSERT INTO chunks(module_id, position, en, zh, tip, created_at) VALUES(?,?,?,?,?,?)",
-                    (module_id, pos, en, zh, tip, now),
-                )
-                conn.execute(
-                    "INSERT INTO card_state(chunk_id, due) VALUES(?, ?)",
-                    (c.lastrowid, now),
-                )
+            _insert_chunks(conn, cur.lastrowid, mod["chunks"], now)
+
+
+def seed_missing_chunks() -> None:
+    """Fill modules that exist in the DB but have no chunks at all."""
+    with db() as conn:
+        now = now_iso()
+        for mod in MODULES:
+            if not mod["chunks"]:
+                continue
+            row = conn.execute("SELECT id FROM modules WHERE code = ?", (mod["code"],)).fetchone()
+            if not row:
+                continue
+            count = conn.execute(
+                "SELECT COUNT(*) AS n FROM chunks WHERE module_id = ?", (row["id"],)
+            ).fetchone()["n"]
+            if count == 0:
+                _insert_chunks(conn, row["id"], mod["chunks"], now)

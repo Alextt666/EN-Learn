@@ -1,0 +1,973 @@
+{
+  "modules": [
+    {
+      "code": "G1",
+      "domain": "通用职场",
+      "title": "自我介绍与介绍岗位/项目",
+      "goal": "能在 60 秒内说清“我是谁、我做什么、我的项目在做什么”，并在对方追问时补充细节",
+      "week_no": 1,
+      "material_title": "工程师自我介绍 / 项目介绍短视频（自选 1–2 分钟）",
+      "material_url": "",
+      "material_note": "如技术会议开场、团队介绍 vlog；听懂 70–80% 即可，同一段反复听一周。",
+      "speaking_prompt": "用 60 秒介绍你和你的项目",
+      "writing_prompt": "给新合作的同事发一条 IM：自我介绍 + 一句当前项目 + 一句“有需要随时找我”。",
+      "roleplay_prompt": "新同事或客户第一次认识你，问你“你在做什么？”——用上 3 个本周语块，60 秒内说清楚。",
+      "chunks": [
+        {
+          "en": "I'm a software engineer on the ___ team.",
+          "zh": "我是 ___ 团队的软件工程师",
+          "tip": "开场一句话定位",
+          "audio_file": "54c4ec6d0cc146f00ed39e24f955936e16649b1e.mp3"
+        },
+        {
+          "en": "I mostly work on ___ .",
+          "zh": "我主要做 ___",
+          "tip": "说核心职责，别背简历",
+          "audio_file": "23e465ead5e67774ba08498b2abff7016255a46f.mp3"
+        },
+        {
+          "en": "Right now I'm focused on ___ .",
+          "zh": "目前我专注在 ___",
+          "tip": "引到当前项目",
+          "audio_file": "bda998fc97cffb149650006294a9546b85134d3d.mp3"
+        },
+        {
+          "en": "It's a ___ that helps ___ (do) ___ .",
+          "zh": "这是一个帮 ___ 做 ___ 的 ___",
+          "tip": "一句话讲清项目价值",
+          "audio_file": "6e57ad753eb319613efd9a43e297724594d7d72f.mp3"
+        },
+        {
+          "en": "My role is to ___ .",
+          "zh": "我的角色是 ___",
+          "tip": "说清自己负责哪块",
+          "audio_file": "c4e0fcd46088153c19748c5beb77c5b48e5c151a.mp3"
+        },
+        {
+          "en": "The tricky part is ___ .",
+          "zh": "难点在于 ___",
+          "tip": "展示专业度，也是好话题",
+          "audio_file": "1185877b540ce13f00bbe815b7e12a7416f335a9.mp3"
+        },
+        {
+          "en": "We're still at an early stage.",
+          "zh": "我们还在早期阶段",
+          "tip": "管理对方预期",
+          "audio_file": "64e2ed6a5bd6044fd4b358eb5ec2a5eb8101421c.mp3"
+        },
+        {
+          "en": "Happy to go into more detail if that's useful.",
+          "zh": "需要的话我可以展开讲",
+          "tip": "收尾并把球抛回去",
+          "audio_file": "27faf53a73806659d768d56eabbc7de307d25ee1.mp3"
+        },
+        {
+          "en": "Could you tell me a bit about your team?",
+          "zh": "能介绍一下你们团队吗",
+          "tip": "反问，延续对话",
+          "audio_file": "6fcb4df32ab20b5be0d891f544fd7dc6f46c3349.mp3"
+        }
+      ]
+    },
+    {
+      "code": "G2",
+      "domain": "通用职场",
+      "title": "会议表态、进度同步与约时间",
+      "goal": "能在站会/例会里简洁表态、同步进度、提出阻塞并约到时间",
+      "week_no": 2,
+      "material_title": "站会 / 周会片段或职场沟通短视频（1–2 分钟）",
+      "material_url": "",
+      "material_note": "留意“进度、阻塞、需要谁配合”这三类表达。",
+      "speaking_prompt": "用 60 秒汇报本周进展和一个阻塞",
+      "writing_prompt": "给团队发一条进度同步 IM：完成什么、卡在哪、需要谁配合。",
+      "roleplay_prompt": "站会：向团队同步进展、提出一个阻塞并请求协助。",
+      "chunks": [
+        {
+          "en": "Quick update from my side.",
+          "zh": "我这边快速同步一下",
+          "tip": "站会开场",
+          "audio_file": "d9ad75c5c710b4472ff35165da2f9802d6e097f5.mp3"
+        },
+        {
+          "en": "I've finished ___ , and I'm now working on ___ .",
+          "zh": "我已经完成了 ___，现在在做 ___",
+          "tip": "进度句式",
+          "audio_file": "50ee0ab10cffa6327773b07b8682c667a4593e10.mp3"
+        },
+        {
+          "en": "I'm blocked on ___ until ___ .",
+          "zh": "我在 ___ 上卡住了，要等 ___",
+          "tip": "提阻塞",
+          "audio_file": "50b897301cc831dc0bc4307b991ad64fa2ee46f5.mp3"
+        },
+        {
+          "en": "Could you help me unblock ___ ?",
+          "zh": "能帮我解决一下 ___ 吗",
+          "tip": "请求协助",
+          "audio_file": "3ffe486bc3040634097d17744ecad666eee9b7b3.mp3"
+        },
+        {
+          "en": "I'm on track to finish by ___ .",
+          "zh": "我预计 ___ 前能完成",
+          "tip": "给时间点",
+          "audio_file": "e6ee5743491105e0ddbf120be09565bc4377a600.mp3"
+        },
+        {
+          "en": "That's a fair point, but I see it a bit differently.",
+          "zh": "有道理，但我看法略有不同",
+          "tip": "礼貌表态",
+          "audio_file": "587364d978bee3e484e2b193695be2277f24a5d9.mp3"
+        },
+        {
+          "en": "I'd like to add one thing here.",
+          "zh": "我想补充一点",
+          "tip": "插话",
+          "audio_file": "6a3036d9a7cc0f94e44b3a0cf76e26a117790993.mp3"
+        },
+        {
+          "en": "Let's take that offline.",
+          "zh": "这个我们线下再聊",
+          "tip": "避免跑题",
+          "audio_file": "60ac603628832883ced53b85e305bf18da2bd20d.mp3"
+        },
+        {
+          "en": "Does ___ work for you?",
+          "zh": "___ 你方便吗",
+          "tip": "约时间",
+          "audio_file": "d7a95649d457f3e55bc4bf7999d4e64a3dbf79a8.mp3"
+        },
+        {
+          "en": "Let me follow up with you after the meeting.",
+          "zh": "会后我找你跟进",
+          "tip": "收尾",
+          "audio_file": "2b880d70e2dbf157e04056468f9fb668f707c04d.mp3"
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "domain": "软件工程",
+      "title": "需求澄清与提问",
+      "goal": "能复述需求、识别歧义、提出高质量澄清问题",
+      "week_no": 3,
+      "material_title": "需求评审 / 产品对齐会议片段（1–2 分钟）",
+      "material_url": "",
+      "material_note": "留意如何复述对方需求、如何确认范围和验收标准。",
+      "speaking_prompt": "用 60 秒复述一个需求并提 3 个澄清问题",
+      "writing_prompt": "写一封需求澄清邮件，列出 3 个待确认问题。",
+      "roleplay_prompt": "产品经理给了一个模糊需求，你逐条确认范围、验收标准和优先级。",
+      "chunks": [
+        {
+          "en": "Just to make sure I understand correctly, you're saying ___ .",
+          "zh": "我确认一下，你的意思是 ___",
+          "tip": "复述确认",
+          "audio_file": "c60aec36e7d2c3bb94e58e3f1fb51567e00fb047.mp3"
+        },
+        {
+          "en": "Could you clarify what you mean by ___ ?",
+          "zh": "能解释一下你说的 ___ 是指什么吗",
+          "tip": "澄清歧义",
+          "audio_file": "7146080fe0606297e5b3f3ba3b98bc0b09aea37e.mp3"
+        },
+        {
+          "en": "What's the scope of this — does it include ___ ?",
+          "zh": "范围是什么——包括 ___ 吗",
+          "tip": "确认范围",
+          "audio_file": "cfcd0248e9081491d72d686105ca66eb3f305bb7.mp3"
+        },
+        {
+          "en": "What does success look like for this?",
+          "zh": "怎么算做成？验收标准是什么？",
+          "tip": "验收标准",
+          "audio_file": "875f3a16d7eea41c7ac41e4d0ebb9ca7cbd2c7f9.mp3"
+        },
+        {
+          "en": "Is this a must-have for launch, or can it wait?",
+          "zh": "这是上线必须的，还是可以往后放？",
+          "tip": "确认优先级",
+          "audio_file": "aa4bd7dfaca0ed347f756b70bc34e4fa877d5d45.mp3"
+        },
+        {
+          "en": "What problem are we trying to solve here?",
+          "zh": "我们要解决的核心问题是什么？",
+          "tip": "回到本质",
+          "audio_file": "b4c3b262f2f4252e11406686d89c074084e88ac6.mp3"
+        },
+        {
+          "en": "Do we have any existing data or docs on this?",
+          "zh": "这个有现成的数据或文档吗？",
+          "tip": "找依据",
+          "audio_file": "97854b05c93dadd3b80957f7e2989068d3b40bb5.mp3"
+        },
+        {
+          "en": "Let me play that back to you.",
+          "zh": "我复述一遍给你听",
+          "tip": "确认理解",
+          "audio_file": "d01562fa0ff5b00dff70c6deb3f259e561897e15.mp3"
+        },
+        {
+          "en": "I'll write up the open questions and share them.",
+          "zh": "我把待确认的问题整理出来发大家",
+          "tip": "收尾",
+          "audio_file": "a54a422199858fb1175436b4b8bca2c3e2907003.mp3"
+        },
+        {
+          "en": "Who else should be in the loop on this?",
+          "zh": "这个还需要同步给谁？",
+          "tip": "确认干系人",
+          "audio_file": "a801e8bb449581c2f1386d6ceb13e49b12103b00.mp3"
+        }
+      ]
+    },
+    {
+      "code": "S2",
+      "domain": "软件工程",
+      "title": "技术方案与取舍",
+      "goal": "能用优缺点、代价、风险的语言讨论方案选型",
+      "week_no": 4,
+      "material_title": "技术方案评审 / 架构分享片段（1–2 分钟）",
+      "material_url": "",
+      "material_note": "重点收集 trade-off、downside、risk、I'd go with 这类表达。",
+      "speaking_prompt": "用 60 秒说明两个方案的取舍",
+      "writing_prompt": "写 3 句方案对比：优点 / 代价 / 建议。",
+      "roleplay_prompt": "评审会上被问“为什么不选另一个方案”，用取舍语言回应。",
+      "chunks": [
+        {
+          "en": "There are two options here, and each has trade-offs.",
+          "zh": "这里有两个方案，各有取舍",
+          "tip": "开场",
+          "audio_file": "34057065a2f679bf740184fd4fbb99b6a823736d.mp3"
+        },
+        {
+          "en": "The upside is ___ , but the downside is ___ .",
+          "zh": "好处是 ___，代价是 ___",
+          "tip": "核心句式",
+          "audio_file": "ca01a23e543361a49da739e8c83b9b33017ca728.mp3"
+        },
+        {
+          "en": "It's simpler to build, but harder to maintain.",
+          "zh": "做起来简单，但维护更难",
+          "tip": "对比",
+          "audio_file": "eeb403343c3585d5ee83cc84ce34420610de3a70.mp3"
+        },
+        {
+          "en": "It scales better, but it costs more upfront.",
+          "zh": "扩展性更好，但前期成本更高",
+          "tip": "对比",
+          "audio_file": "b3e0e090ed4359deb0da9b39abd9779f8cd26691.mp3"
+        },
+        {
+          "en": "The main risk is ___ .",
+          "zh": "主要风险是 ___",
+          "tip": "说风险",
+          "audio_file": "5bb0e24447ccefb328e346f12696c93231b4f95e.mp3"
+        },
+        {
+          "en": "My recommendation would be ___ , because ___ .",
+          "zh": "我建议 ___，因为 ___",
+          "tip": "给建议",
+          "audio_file": "c1367d88df0ff844d17989609f1b26adf59b1756.mp3"
+        },
+        {
+          "en": "I'd go with option A unless ___ .",
+          "zh": "我倾向 A，除非 ___",
+          "tip": "有条件推荐",
+          "audio_file": "be26873f576fb0a4bf25a94e5512700e1ba0f2db.mp3"
+        },
+        {
+          "en": "What's the cost of getting this wrong?",
+          "zh": "做错了代价有多大？",
+          "tip": "评估风险",
+          "audio_file": "ff7db007c4b51c3034615420ba2d6d809ecfa718.mp3"
+        },
+        {
+          "en": "Could we start with ___ and revisit later?",
+          "zh": "能不能先 ___，以后再评估？",
+          "tip": "渐进方案",
+          "audio_file": "9271d0d2a7e00506317e23577b43b49c8e0adb2d.mp3"
+        },
+        {
+          "en": "Let's validate that assumption before we commit.",
+          "zh": "定之前先验证这个假设",
+          "tip": "收尾",
+          "audio_file": "b83abed096bad18433d7124dc62529cabb0c119e.mp3"
+        }
+      ]
+    },
+    {
+      "code": "S3",
+      "domain": "软件工程",
+      "title": "Bug 汇报、排期与延期沟通",
+      "goal": "能清晰汇报问题、影响范围和排期风险",
+      "week_no": 5,
+      "material_title": "线上事故复盘 / 缺陷汇报片段（1–2 分钟）",
+      "material_url": "",
+      "material_note": "留意“现象—影响—当前处理—预计恢复”的叙述顺序。",
+      "speaking_prompt": "用 60 秒汇报一个 Bug 和延期风险",
+      "writing_prompt": "写一条事故进展更新：现状、影响、下一步、ETA。",
+      "roleplay_prompt": "向负责人汇报线上问题：现象、影响范围、当前处理、预计恢复时间。",
+      "chunks": [
+        {
+          "en": "We're seeing an issue where ___ .",
+          "zh": "我们遇到一个问题：___",
+          "tip": "描述现象",
+          "audio_file": "446ea90b24f085c8d725422fc81bf6ad2305eea7.mp3"
+        },
+        {
+          "en": "It affects ___ of users / requests.",
+          "zh": "影响 ___ 的用户 / 请求",
+          "tip": "影响范围",
+          "audio_file": "58af85ab48bd33f905edcd741cc367688a403b0b.mp3"
+        },
+        {
+          "en": "It started after ___ .",
+          "zh": "是在 ___ 之后开始的",
+          "tip": "时间线",
+          "audio_file": "aff7c97a9acd56f32ebba985531a9613dc0ddc3d.mp3"
+        },
+        {
+          "en": "I've reproduced it on ___ .",
+          "zh": "我在 ___ 上复现了",
+          "tip": "复现",
+          "audio_file": "d0a99c294cda3639e4ef88a90d12a9c6cc97f21c.mp3"
+        },
+        {
+          "en": "We're looking into it right now.",
+          "zh": "我们正在排查",
+          "tip": "当前处理",
+          "audio_file": "ce29b95f67082d73d167ce387d105430cf274964.mp3"
+        },
+        {
+          "en": "We'll have an update in ___ minutes.",
+          "zh": "我们 ___ 分钟后给更新",
+          "tip": "给更新节奏",
+          "audio_file": "6f7ab997ac696af26d9747d62b7ce7e4092d8b54.mp3"
+        },
+        {
+          "en": "We expect to have it fixed by ___ .",
+          "zh": "预计 ___ 前修复",
+          "tip": "ETA",
+          "audio_file": "2dd823d63aba7475d6725557611e40a2d476a7cb.mp3"
+        },
+        {
+          "en": "The root cause was ___ .",
+          "zh": "根因是 ___",
+          "tip": "复盘",
+          "audio_file": "1ec8f37b8dcd8d5d21f2fab3ee1658cdf48942dd.mp3"
+        },
+        {
+          "en": "This will push the release by about ___ .",
+          "zh": "这会让发布推迟大约 ___",
+          "tip": "延期沟通",
+          "audio_file": "3e39a75c1b0c3e26888dbefaaadd76278e79c5eb.mp3"
+        },
+        {
+          "en": "We can hit the date if we drop ___ .",
+          "zh": "如果砍掉 ___，我们能按期交付",
+          "tip": "给选项",
+          "audio_file": "07acd628ffc9c3ba781c19aff11778331984c39e.mp3"
+        }
+      ]
+    },
+    {
+      "code": "A1",
+      "domain": "AI",
+      "title": "模型能力与局限",
+      "goal": "能用非夸张的语言讨论模型能力、局限与适用场景",
+      "week_no": 6,
+      "material_title": "AI 产品 / 模型评测相关英文讲解（1–2 分钟）",
+      "material_url": "",
+      "material_note": "留意“capable of / struggles with / works well when”这类边界表达。",
+      "speaking_prompt": "用 60 秒说明一个模型的适用边界",
+      "writing_prompt": "写一段模型选型建议：场景、能力、局限、建议。",
+      "roleplay_prompt": "向非技术同事解释模型能做什么、不能做什么、需要什么保障。",
+      "chunks": [
+        {
+          "en": "The model is good at ___ , but it struggles with ___ .",
+          "zh": "这个模型擅长 ___，但不擅长 ___",
+          "tip": "说边界",
+          "audio_file": "22f5f34d4605b5c1a7dbe51e47ed1167651908a9.mp3"
+        },
+        {
+          "en": "It works well when ___ , but breaks down when ___ .",
+          "zh": "当 ___ 时效果好，当 ___ 时会失效",
+          "tip": "条件边界",
+          "audio_file": "25c84afb0a7f6f1a465a88bdd17f16406ff582e0.mp3"
+        },
+        {
+          "en": "It can ___ , but it can't ___ on its own.",
+          "zh": "它能 ___，但不能独立 ___",
+          "tip": "能力范围",
+          "audio_file": "c8ad2e2b98f1557708453252bba8907d7b7ff68e.mp3"
+        },
+        {
+          "en": "I wouldn't rely on it for ___ without a check.",
+          "zh": "___ 这种场景我不会不加校验就依赖它",
+          "tip": "风险提示",
+          "audio_file": "6ae9812070c3f5470dd423fce7ad1538476f70a7.mp3"
+        },
+        {
+          "en": "It tends to ___ when the input is ___ .",
+          "zh": "输入 ___ 时它往往会 ___",
+          "tip": "典型失效",
+          "audio_file": "a0043685a9a0205f84400c22e726c1a4f3875ca6.mp3"
+        },
+        {
+          "en": "In our tests, it got about ___ % right.",
+          "zh": "测试里它的正确率大约 ___%",
+          "tip": "用数据说话",
+          "audio_file": "cc7eb3715a78bbc71fdae3326b3e6e0e1e8ded47.mp3"
+        },
+        {
+          "en": "That's still a research problem, not a product feature.",
+          "zh": "这还是研究问题，不是能直接上的产品功能",
+          "tip": "管理预期",
+          "audio_file": "0b962bdcf1d6ebeaea7c18e4527c4f54fc82f5e2.mp3"
+        },
+        {
+          "en": "For this use case, a simpler approach might be enough.",
+          "zh": "这个场景用更简单的方法可能就够了",
+          "tip": "降级方案",
+          "audio_file": "d104b085a00b296db7a9ababa534690836553cdb.mp3"
+        },
+        {
+          "en": "We'd need a human in the loop for ___ .",
+          "zh": "___ 这块需要人工把关",
+          "tip": "保障措施",
+          "audio_file": "cdf0a1ca902d0cb9ebc26f1d543cc34cb4199b08.mp3"
+        },
+        {
+          "en": "Let me show you a quick example.",
+          "zh": "我举个简单的例子",
+          "tip": "演示",
+          "audio_file": "e53a7de5b015f186a282be3831c64e76b2267f6e.mp3"
+        }
+      ]
+    },
+    {
+      "code": "A2",
+      "domain": "AI",
+      "title": "数据、评测指标与部署成本",
+      "goal": "能讨论数据质量、评测指标、上线门槛、部署与推理成本",
+      "week_no": 7,
+      "material_title": "模型评测 / 推理部署英文分享（1–2 分钟）",
+      "material_url": "",
+      "material_note": "留意 metric、benchmark、latency、throughput、cost per call 等说法。",
+      "speaking_prompt": "用 60 秒说明评测指标和成本考虑",
+      "writing_prompt": "写 3 句评测结论：指标、结果、是否达标。",
+      "roleplay_prompt": "讨论评测方案：指标、数据集、上线门槛、推理成本。",
+      "chunks": [
+        {
+          "en": "We're tracking ___ and ___ as our main metrics.",
+          "zh": "我们主要看 ___ 和 ___ 两个指标",
+          "tip": "说指标",
+          "audio_file": "8a162a57577ebaf1c7d081fcde321bc5a75221b9.mp3"
+        },
+        {
+          "en": "The benchmark score improved by ___ points.",
+          "zh": "基准分数提升了 ___ 分",
+          "tip": "结果",
+          "audio_file": "1718ad45b904ed83c55ecf3b03d046c813dad4f8.mp3"
+        },
+        {
+          "en": "That looks good on paper, but it doesn't reflect real usage.",
+          "zh": "纸面上不错，但不反映真实使用",
+          "tip": "警惕离线指标",
+          "audio_file": "74292679a27e046506ec946a2a1be4c5dff2f72b.mp3"
+        },
+        {
+          "en": "We need a labeled dataset of at least ___ examples.",
+          "zh": "至少需要 ___ 条标注数据",
+          "tip": "数据量",
+          "audio_file": "1cd700a1f29a2071b7c4a1e00810477c3f96ec85.mp3"
+        },
+        {
+          "en": "Let's set a launch bar of ___ % accuracy on the eval set.",
+          "zh": "把上线门槛定在评测集 ___% 准确率",
+          "tip": "上线门槛",
+          "audio_file": "87bb2753d21d0d1074c287068f74647b445cd1d6.mp3"
+        },
+        {
+          "en": "Latency is around ___ milliseconds per request.",
+          "zh": "单次请求延迟大约 ___ 毫秒",
+          "tip": "延迟",
+          "audio_file": "31b72da21c178f75ab988fbaf4f3c8119177d31e.mp3"
+        },
+        {
+          "en": "The cost works out to about ___ per thousand calls.",
+          "zh": "成本大约是每千次调用 ___",
+          "tip": "成本",
+          "audio_file": "0c1a831ba7ebe3a80153f6c6ef7cf3fcb93e2a85.mp3"
+        },
+        {
+          "en": "Can we cache the results to cut costs?",
+          "zh": "能不能缓存结果来降成本？",
+          "tip": "降本",
+          "audio_file": "e6c1771b0d2de7f872bed8a84432ed8713efca4b.mp3"
+        },
+        {
+          "en": "The data quality is the bottleneck here.",
+          "zh": "瓶颈在数据质量上",
+          "tip": "指出瓶颈",
+          "audio_file": "6d71230171d433f34c0335d2b5067f32a676f2b9.mp3"
+        },
+        {
+          "en": "We should re-run the eval before we ship.",
+          "zh": "上线前要重跑一次评测",
+          "tip": "流程",
+          "audio_file": "503b9b469c9848d2ddf3581d42a22515408988f5.mp3"
+        }
+      ]
+    },
+    {
+      "code": "H1",
+      "domain": "硬件",
+      "title": "规格书、打样与样品确认",
+      "goal": "能确认规格、提出技术问题、明确交付物",
+      "week_no": 8,
+      "material_title": "硬件规格 / 打样沟通相关英文视频或会议片段（1–2 分钟）",
+      "material_url": "",
+      "material_note": "留意 spec、sample、dimension、power consumption、deliverable 等表达。",
+      "speaking_prompt": "用 60 秒确认一份规格并提问",
+      "writing_prompt": "写邮件确认规格要点和待确认项。",
+      "roleplay_prompt": "和供应商或硬件同事确认规格书：尺寸、功耗、接口、交付物。",
+      "chunks": [
+        {
+          "en": "Let me confirm the specs before we move forward.",
+          "zh": "推进之前我先确认一下规格",
+          "tip": "开场",
+          "audio_file": "cc88fd657e0b36a6ffa4100919bbed83b4e6ec37.mp3"
+        },
+        {
+          "en": "The dimensions are ___ by ___ by ___ millimeters.",
+          "zh": "尺寸是 ___ × ___ × ___ 毫米",
+          "tip": "尺寸",
+          "audio_file": "d2f64a66de236b44d8cf179cf6dbcc33e45f9d6b.mp3"
+        },
+        {
+          "en": "Power consumption should stay under ___ watts.",
+          "zh": "功耗要控制在 ___ 瓦以内",
+          "tip": "功耗",
+          "audio_file": "b7fe5ae08b5ae6c30cc7e752e2bb5e31623589ce.mp3"
+        },
+        {
+          "en": "It needs to support ___ and ___ interfaces.",
+          "zh": "需要支持 ___ 和 ___ 接口",
+          "tip": "接口",
+          "audio_file": "fc789dd7a4b0dddd2f141aa49b4172256fefdcc1.mp3"
+        },
+        {
+          "en": "Could you send us the latest spec sheet?",
+          "zh": "能发一下最新的规格书吗？",
+          "tip": "要文档",
+          "audio_file": "8a49132b022ebe9e5fecd0a7a6cd68fead59dbad.mp3"
+        },
+        {
+          "en": "What's included in the first sample?",
+          "zh": "首批样品包含什么？",
+          "tip": "交付物",
+          "audio_file": "7fb6dc3d05e1e55c89b7ec1e7a45baccfe168743.mp3"
+        },
+        {
+          "en": "Can you confirm the lead time for the sample?",
+          "zh": "能确认一下样品的交期吗？",
+          "tip": "打样周期",
+          "audio_file": "282a65034ed824956b592ab1352973c736766a0f.mp3"
+        },
+        {
+          "en": "We need the sample by ___ to stay on schedule.",
+          "zh": "为了不拖进度，___ 前要拿到样品",
+          "tip": "时间要求",
+          "audio_file": "90fbeaedaccf1c14823dff3d68d80d87f1c52824.mp3"
+        },
+        {
+          "en": "Please flag any deviations from the spec.",
+          "zh": "和规格有出入的地方请标出来",
+          "tip": "偏差",
+          "audio_file": "127ca11d77ee4a64e0ced8d9e051d50586da47c6.mp3"
+        },
+        {
+          "en": "Once the sample passes testing, we'll move to mass production.",
+          "zh": "样品测试通过后我们就转量产",
+          "tip": "下一步",
+          "audio_file": "ecf7ddcde470e0fc27b73355ee33fbd46c0a2508.mp3"
+        }
+      ]
+    },
+    {
+      "code": "H2",
+      "domain": "硬件",
+      "title": "供应商沟通、测试问题与量产异常",
+      "goal": "能描述测试/量产问题并推动对方给出原因和纠正措施",
+      "week_no": 9,
+      "material_title": "供应商沟通 / 质量异常处理英文片段（1–2 分钟）",
+      "material_url": "",
+      "material_note": "留意 root cause、corrective action、batch、deadline 等表达。",
+      "speaking_prompt": "用 60 秒描述一个异常和需要对方做的事",
+      "writing_prompt": "写一封异常通报：现象、影响、要求、期限。",
+      "roleplay_prompt": "量产出现异常：描述现象、数量、影响，要求对方给原因和纠正措施。",
+      "chunks": [
+        {
+          "en": "We found an issue during testing on ___ units.",
+          "zh": "测试中发现 ___ 台有问题",
+          "tip": "现象 + 数量",
+          "audio_file": "4f9ca6246a7821aedac423101bb08a85fec493cb.mp3"
+        },
+        {
+          "en": "About ___ % of the batch failed the ___ test.",
+          "zh": "这批大约 ___% 没通过 ___ 测试",
+          "tip": "不良率",
+          "audio_file": "bbe7721fb01d7d2582b1154ff6b4d7712066931d.mp3"
+        },
+        {
+          "en": "This doesn't meet our acceptance criteria.",
+          "zh": "这不符合我们的验收标准",
+          "tip": "定性",
+          "audio_file": "e183f57379e3ac96a54f5f3e163db4800e6bbe1e.mp3"
+        },
+        {
+          "en": "What's the root cause of this issue?",
+          "zh": "这个问题的根因是什么？",
+          "tip": "追原因",
+          "audio_file": "a684140b03b79bcdb30018a8035a23d25e5feb80.mp3"
+        },
+        {
+          "en": "What corrective actions are you taking?",
+          "zh": "你们在采取什么纠正措施？",
+          "tip": "要措施",
+          "audio_file": "0294fc3f0204d4d1d4ce204beee6cde6558710f6.mp3"
+        },
+        {
+          "en": "Please send us an 8D report by ___ .",
+          "zh": "请在 ___ 前发 8D 报告",
+          "tip": "要求 + 期限",
+          "audio_file": "224cad48a28b439f12ff7a863399aed77cc1c8c5.mp3"
+        },
+        {
+          "en": "We need to hold the shipment until this is resolved.",
+          "zh": "问题解决前我们要暂缓出货",
+          "tip": "施压",
+          "audio_file": "5cfcde053c1cd28a81ccb8e17fc32fd2ff7422c5.mp3"
+        },
+        {
+          "en": "Can you replace the defective units?",
+          "zh": "不良品能更换吗？",
+          "tip": "换货",
+          "audio_file": "b734d3f4567625fe153a816a0f7fef6bfebfe409.mp3"
+        },
+        {
+          "en": "Let's schedule a call to walk through the findings.",
+          "zh": "我们约个会过一遍发现的问题",
+          "tip": "约会议",
+          "audio_file": "bd55c2a9dbbecb4d6c58b55fd64dc7746d870cce.mp3"
+        },
+        {
+          "en": "We need a clear timeline for the fix.",
+          "zh": "修复需要一个明确的时间表",
+          "tip": "要时间表",
+          "audio_file": "96448be97257cc35accadff8968805dc4ec83599.mp3"
+        }
+      ]
+    },
+    {
+      "code": "N1",
+      "domain": "商务谈判",
+      "title": "价格与折扣",
+      "goal": "能守住价格、回应压价、用条件换让步",
+      "week_no": 10,
+      "material_title": "价格谈判 / 销售对话英文片段（1–2 分钟）",
+      "material_url": "",
+      "material_note": "留意“If you can…, we can…”这类条件交换句型。",
+      "speaking_prompt": "用 60 秒回应一次压价并守住立场",
+      "writing_prompt": "写一封报价跟进邮件：重申价值、条件、有效期。",
+      "roleplay_prompt": "对方要求降价 15%，你守住价格并提出条件交换。",
+      "chunks": [
+        {
+          "en": "I appreciate the interest, but we can't go that low.",
+          "zh": "理解你的兴趣，但这个价我们做不了",
+          "tip": "守住价格",
+          "audio_file": "ede98f121233d5d9116be16e4590eede3c4e29ce.mp3"
+        },
+        {
+          "en": "That's below our cost, to be honest.",
+          "zh": "说实话，那已经低于我们的成本了",
+          "tip": "底线",
+          "audio_file": "12f959182462221e1cd6545be728a456beb9554d.mp3"
+        },
+        {
+          "en": "How did you arrive at that number?",
+          "zh": "这个数字你们是怎么算出来的？",
+          "tip": "反问",
+          "audio_file": "ce5dec3f8cfebacd5792b815e5ebcad31c3d6e88.mp3"
+        },
+        {
+          "en": "If you can commit to ___ , we can offer ___ .",
+          "zh": "如果你们能承诺 ___，我们可以给 ___",
+          "tip": "条件交换",
+          "audio_file": "df52fb98b5b5ef3c0817bdb20ed6614bd5329d56.mp3"
+        },
+        {
+          "en": "We can offer a discount if you increase the order volume.",
+          "zh": "如果增加订单量，我们可以给折扣",
+          "tip": "量换价",
+          "audio_file": "b0e46854141a4f89c92da9919df784c072a8bfa3.mp3"
+        },
+        {
+          "en": "That's the best we can do on price.",
+          "zh": "价格上这已经是我们的极限了",
+          "tip": "封口",
+          "audio_file": "367d242a8628c296982092a6ef86b8653e97120f.mp3"
+        },
+        {
+          "en": "Instead of cutting the price, we could add ___ .",
+          "zh": "与其降价，不如我们加送 ___",
+          "tip": "换筹码",
+          "audio_file": "71bad0803900bc3259a0aea12e5be05735f3a3b2.mp3"
+        },
+        {
+          "en": "Let me check with my team and get back to you.",
+          "zh": "我跟团队确认一下再回复你",
+          "tip": "缓冲",
+          "audio_file": "6b1dbda41051baf24ba01a3d34dd361d8bf2e53a.mp3"
+        },
+        {
+          "en": "Our offer is valid until ___ .",
+          "zh": "我们的报价有效期到 ___",
+          "tip": "期限",
+          "audio_file": "90d590914b6902e0f1005408328e2e9e19934315.mp3"
+        },
+        {
+          "en": "I think we're close — let's find a middle ground.",
+          "zh": "我觉得快谈拢了，找个中间点吧",
+          "tip": "收尾",
+          "audio_file": "7e496cac4ff3315e85c16045f660615d65c88a2d.mp3"
+        }
+      ]
+    },
+    {
+      "code": "N2",
+      "domain": "商务谈判",
+      "title": "交期与付款条件",
+      "goal": "能谈交期、账期、付款节点并做交换",
+      "week_no": 11,
+      "material_title": "合同 / 订单条款谈判英文片段（1–2 分钟）",
+      "material_url": "",
+      "material_note": "留意 lead time、payment terms、deposit、milestone 等表达。",
+      "speaking_prompt": "用 60 秒提出交期/付款条件的交换",
+      "writing_prompt": "写邮件确认交期与付款条件。",
+      "roleplay_prompt": "对方要求提前交期或延长账期，你提出交换条件。",
+      "chunks": [
+        {
+          "en": "What's your required delivery date?",
+          "zh": "你们要求什么时候交货？",
+          "tip": "问需求",
+          "audio_file": "235dda97d1d00048ef509921a320c75bf71d6ac0.mp3"
+        },
+        {
+          "en": "Our standard lead time is ___ weeks.",
+          "zh": "我们标准交期是 ___ 周",
+          "tip": "给标准",
+          "audio_file": "ad2c5b92adbdf0930c666b888f83479d8949a585.mp3"
+        },
+        {
+          "en": "We can shorten it to ___ weeks if we expedite.",
+          "zh": "加急的话可以缩短到 ___ 周",
+          "tip": "给选项",
+          "audio_file": "ef51a3f1eed44db40819279f8dcae51d79c8f2d9.mp3"
+        },
+        {
+          "en": "The earliest we can ship is ___ .",
+          "zh": "最早 ___ 能发货",
+          "tip": "交期底线",
+          "audio_file": "41f7ace933a5d1d68b55d31bf8440a4c87b302cb.mp3"
+        },
+        {
+          "en": "Our standard payment terms are ___ days net.",
+          "zh": "我们标准账期是 ___ 天",
+          "tip": "付款条件",
+          "audio_file": "5396c4066385c23d90dc81d996aa6eeaa5bdc3a1.mp3"
+        },
+        {
+          "en": "We'd need a ___ % deposit upfront.",
+          "zh": "需要预付 ___% 定金",
+          "tip": "定金",
+          "audio_file": "ae20be7676c320341c41fb728b394ae34ae4d5de.mp3"
+        },
+        {
+          "en": "If you can pay ___ % upfront, we can hold the price.",
+          "zh": "如果预付 ___%，我们可以维持价格",
+          "tip": "交换",
+          "audio_file": "316b830a98702ea95edc7b96b5ca271051ab7fd8.mp3"
+        },
+        {
+          "en": "Can we split the payment into milestones?",
+          "zh": "能不能按里程碑分期付款？",
+          "tip": "分期",
+          "audio_file": "2529141099849ddea7f2b09eefb10c1fa551ec73.mp3"
+        },
+        {
+          "en": "What if we pay earlier in exchange for a longer warranty?",
+          "zh": "如果我们提前付款，能换更长的质保吗？",
+          "tip": "交换",
+          "audio_file": "10837436eac026ced7491bcd15f355a587da5369.mp3"
+        },
+        {
+          "en": "Let's put the agreed terms in writing.",
+          "zh": "把谈好的条件写下来",
+          "tip": "落纸面",
+          "audio_file": "668b335603a6484c4fe60bf319de725fb34c5faa.mp3"
+        }
+      ]
+    },
+    {
+      "code": "N3",
+      "domain": "商务谈判",
+      "title": "合同条款与异议处理",
+      "goal": "能提出条款异议、解释风险、给替代措辞",
+      "week_no": 13,
+      "material_title": "合同条款讨论英文片段（1–2 分钟）",
+      "material_url": "",
+      "material_note": "留意 liability、indemnity、warranty、we'd propose 等表达。",
+      "speaking_prompt": "用 60 秒说明你对一条合同条款的异议",
+      "writing_prompt": "写 3 句条款修改意见：原文、风险、建议措辞。",
+      "roleplay_prompt": "对方提出苛刻条款（责任上限、违约、验收标准），你提出修改。",
+      "chunks": [
+        {
+          "en": "We have some concerns about clause ___ .",
+          "zh": "我们对第 ___ 条有顾虑",
+          "tip": "提异议",
+          "audio_file": "aac914a4bf5c5e99e77ae87feb452f9cac92d9b0.mp3"
+        },
+        {
+          "en": "Could you walk us through this clause?",
+          "zh": "能给我们解释一下这条吗？",
+          "tip": "要求解释",
+          "audio_file": "89fa07c1ddcbbb89bf9802ea3b9413025e82fbe6.mp3"
+        },
+        {
+          "en": "As written, this puts too much risk on our side.",
+          "zh": "按现在的写法，风险过多压在我们这边",
+          "tip": "说风险",
+          "audio_file": "ac0a119d86cce0741bcd249f684f14f459d29b55.mp3"
+        },
+        {
+          "en": "We'd propose changing it to ___ .",
+          "zh": "我们建议改成 ___",
+          "tip": "给替代措辞",
+          "audio_file": "a3117d6889abc6e20a91d98c42fae20402b46bc0.mp3"
+        },
+        {
+          "en": "Can we cap our liability at ___ ?",
+          "zh": "能把我们的责任上限设为 ___ 吗？",
+          "tip": "责任上限",
+          "audio_file": "47d82b9e801fac703f741ee5c4c8862c32422728.mp3"
+        },
+        {
+          "en": "We need a clearer definition of ___ .",
+          "zh": "___ 需要一个更清晰的定义",
+          "tip": "定义",
+          "audio_file": "a28e368853f64f5bf2ec366c02e56cadce7e4507.mp3"
+        },
+        {
+          "en": "That's a deal-breaker for us.",
+          "zh": "这条对我们来说没法接受",
+          "tip": "红线",
+          "audio_file": "9413a939d21e9a3341e0ca8fdf392d5e6a9e327b.mp3"
+        },
+        {
+          "en": "What's your flexibility on this point?",
+          "zh": "这点上你们有多大余地？",
+          "tip": "探底",
+          "audio_file": "c978c111674e2509f3e82a6316e55bcd4c8ed8c9.mp3"
+        },
+        {
+          "en": "Our legal team will need to review this.",
+          "zh": "我们的法务需要审一下",
+          "tip": "缓冲",
+          "audio_file": "a1f0dd4471bbcf940e3d41fed99ea0a82f0484f7.mp3"
+        },
+        {
+          "en": "Let's mark this as open and come back to it.",
+          "zh": "这条先标为待定，回头再谈",
+          "tip": "搁置",
+          "audio_file": "4002fd0c5a269c548b359be9f2693aaa4ac3bff4.mp3"
+        }
+      ]
+    },
+    {
+      "code": "N4",
+      "domain": "商务谈判",
+      "title": "让步交换、条件挂钩与收尾",
+      "goal": "能条件挂钩、控制让步节奏、总结收尾并写纪要",
+      "week_no": 14,
+      "material_title": "完整谈判对话或谈判教学片段（1–2 分钟）",
+      "material_url": "",
+      "material_note": "留意“in exchange for / on the condition that / let me recap”等表达。",
+      "speaking_prompt": "用 60 秒总结一次谈判结果和下一步",
+      "writing_prompt": "写会议纪要：达成共识、未决事项、下一步负责人和时间。",
+      "roleplay_prompt": "综合谈判：在价格、交期、付款之间做让步交换并收尾。",
+      "chunks": [
+        {
+          "en": "We can accept that, provided that ___ .",
+          "zh": "我们可以接受，前提是 ___",
+          "tip": "条件挂钩",
+          "audio_file": "9e3ea962443e38a40589002160ab5a4c07dd6f62.mp3"
+        },
+        {
+          "en": "In exchange for ___ , we'd need ___ .",
+          "zh": "作为 ___ 的交换，我们需要 ___",
+          "tip": "交换",
+          "audio_file": "7fd7b659e1e7e957b7efdba9d4d0efc765e1ed55.mp3"
+        },
+        {
+          "en": "We're willing to move on ___ , but not on ___ .",
+          "zh": "___ 我们可以让，但 ___ 不行",
+          "tip": "划边界",
+          "audio_file": "4dfa2e30139c9b4b44de40ff4fa678e970df5984.mp3"
+        },
+        {
+          "en": "That's our final offer.",
+          "zh": "这是我们的最终报价",
+          "tip": "封口",
+          "audio_file": "41fa779610e341a5d293d96c79ae3478f0e5c249.mp3"
+        },
+        {
+          "en": "Let me make sure I have this right.",
+          "zh": "我确认一下我理解得对不对",
+          "tip": "总结前",
+          "audio_file": "d1ca37c679b18effbf535121a0f216ceab304802.mp3"
+        },
+        {
+          "en": "So we've agreed on ___ , ___ and ___ .",
+          "zh": "那么我们达成了 ___、___ 和 ___",
+          "tip": "总结共识",
+          "audio_file": "7e01086c47f617231c56d5f20fbca5a804b2be56.mp3"
+        },
+        {
+          "en": "The remaining open item is ___ .",
+          "zh": "剩下的未决项是 ___",
+          "tip": "未决",
+          "audio_file": "c6fded7baf5c5e85351abebefae299311a725416.mp3"
+        },
+        {
+          "en": "Who will own ___ , and by when?",
+          "zh": "___ 由谁负责，什么时候完成？",
+          "tip": "行动项",
+          "audio_file": "01b55755671944c0a34bf4d250660868085280e1.mp3"
+        },
+        {
+          "en": "I'll send over a summary by end of day.",
+          "zh": "我今天下班前把纪要发出来",
+          "tip": "纪要",
+          "audio_file": "f6a3e75ca8ba733435d7bf1d8f909ebca2b5e399.mp3"
+        },
+        {
+          "en": "It's been a productive discussion — thanks for your flexibility.",
+          "zh": "谈得很有成效，感谢你们的灵活配合",
+          "tip": "收尾",
+          "audio_file": "e582e047882359bf4af9a6552ffe1ed0454ab918.mp3"
+        }
+      ]
+    }
+  ]
+}

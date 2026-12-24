@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, post } from '../api'
 import Countdown from '../components/Countdown'
-import { speak, useRecorder } from '../hooks'
+import { speakChunk, useRecorder } from '../hooks'
 import type { Chunk, DailyLog, Module, TodayData } from '../types'
 
 type StepKey = 'listen' | 'chunks' | 'shadow' | 'speak'
@@ -92,7 +92,7 @@ function ShadowRow({ chunk, moduleId }: { chunk: Chunk; moduleId: number }) {
         <div className="chunk-zh muted">{chunk.zh}</div>
       </div>
       <div className="chunk-actions">
-        <button className="icon-btn" title="朗读" onClick={() => speak(chunk.en)}>
+        <button className="icon-btn" title="朗读" onClick={() => speakChunk(chunk.id, chunk.en)}>
           🔊
         </button>
         <button

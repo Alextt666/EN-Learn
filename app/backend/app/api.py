@@ -1,13 +1,14 @@
 import random
 import uuid
 from datetime import date, datetime, timedelta
+from pathlib import Path
 from typing import Literal
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Response, UploadFile
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, RedirectResponse
 from pydantic import BaseModel, Field
 
-from . import srs
+from . import srs, tts
 from .auth import check_password, clear_session_cookie, require_auth, set_session_cookie
 from .config import RECORDINGS_DIR
 from .db import db, now_iso, today_str
@@ -77,8 +78,12 @@ def _module_chunks(conn, module_id: int):
 
 def _due_count(conn) -> int:
     row = conn.execute(
-        """SELECT COUNT(*) AS n FROM card_state cs JOIN chunks c ON c.id = cs.chunk_id
-           WHERE cs.due <= ? AND c.archived = 0 AND cs.leech = 0""",
+        """SELECT COUNT(*) AS n
+           FROM card_state cs
+           JOIN chunks c ON c.id = cs.chunk_id
+           JOIN modules m ON m.id = c.module_id
+           WHERE cs.due <= ? AND c.archived = 0 AND cs.leech = 0
+             AND m.status IN ('active', 'done')""",
         (now_iso(),),
     ).fetchone()
     return row["n"]
@@ -182,6 +187,42 @@ def archive_chunk(chunk_id: int):
     return {"ok": True}
 
 
+@protected.get("/chunks/{chunk_id}/audio")
+def get_chunk_audio(chunk_id: int):
+    """Serve pre-generated audio: local tts_assets first, else 302 to the TOS CDN.
+
+    Never generates audio on the server.
+    """
+    with db() as conn:
+        row = conn.execute(
+            "SELECT id, en, audio_file FROM chunks WHERE id = ?", (chunk_id,)
+        ).fetchone()
+    if not row:
+        raise HTTPException(status_code=404, detail="语块不存在")
+    headers = {"Cache-Control": "private, max-age=86400"}
+
+    audio_file = row["audio_file"] or ""
+    if audio_file:
+        safe_name = Path(audio_file).name
+        local = tts.TTS_DIR / safe_name
+        if local.is_file() and local.stat().st_size > 0:
+            media_type = tts.MIME_BY_SUFFIX.get(local.suffix, "application/octet-stream")
+            return FileResponse(local, media_type=media_type, headers=headers)
+        if tts.CDN_PREFIX:
+            return RedirectResponse(tts.cdn_url_for_file(safe_name), status_code=302, headers=headers)
+
+    # 兼容未带 audio_file 的旧数据：先找本地文件，再按默认 edge 文件名跳 CDN
+    path = tts.find_audio(row["en"])
+    if path:
+        media_type = tts.MIME_BY_SUFFIX.get(path.suffix, "application/octet-stream")
+        return FileResponse(path, media_type=media_type, headers=headers)
+    if tts.CDN_PREFIX:
+        url = tts.cdn_audio_url(row["en"])
+        if url:
+            return RedirectResponse(url, status_code=302, headers=headers)
+    raise HTTPException(status_code=404, detail="该语块还没有生成音频")
+
+
 @protected.post("/modules/next")
 def advance_module():
     with db() as conn:
@@ -210,6 +251,7 @@ def review_queue():
                JOIN chunks c ON c.id = cs.chunk_id
                JOIN modules m ON m.id = c.module_id
                WHERE cs.due <= ? AND c.archived = 0 AND cs.leech = 0
+                 AND m.status IN ('active', 'done')
                ORDER BY cs.due ASC LIMIT 60""",
             (now,),
         ).fetchall()
@@ -581,8 +623,10 @@ def get_progress():
         stats = {
             "streak": _streak(conn),
             "active_cards": conn.execute(
-                "SELECT COUNT(*) AS n FROM card_state cs JOIN chunks c ON c.id = cs.chunk_id "
-                "WHERE c.archived = 0 AND cs.leech = 0"
+                "SELECT COUNT(*) AS n FROM card_state cs "
+                "JOIN chunks c ON c.id = cs.chunk_id "
+                "JOIN modules m ON m.id = c.module_id "
+                "WHERE c.archived = 0 AND cs.leech = 0 AND m.status IN ('active', 'done')"
             ).fetchone()["n"],
             "due_count": _due_count(conn),
             "total_reviews": conn.execute("SELECT COUNT(*) AS n FROM reviews").fetchone()["n"],

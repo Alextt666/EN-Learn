@@ -6,14 +6,19 @@ from fastapi.staticfiles import StaticFiles
 
 from . import api
 from .config import APP_PASSWORD, FRONTEND_DIST
+from .content import sync_content_file
 from .db import init_db
-from .seed import seed_if_empty
+from .seed import seed_if_empty, seed_missing_chunks
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     init_db()
-    seed_if_empty()
+    # content.json (exported locally) is the source of truth when present;
+    # otherwise fall back to the built-in seed data.
+    if not sync_content_file():
+        seed_if_empty()
+        seed_missing_chunks()
     if APP_PASSWORD == "changeme":
         print("WARNING: APP_PASSWORD 仍是默认值 changeme，请在环境变量中设置强密码")
     yield

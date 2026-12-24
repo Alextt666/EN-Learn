@@ -19,6 +19,7 @@ if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
 
 export function speak(text: string, rate = 0.95) {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return
+  stopAudio()
   const synth = window.speechSynthesis
   if (!cachedVoices.length) refreshVoices()
   synth.cancel()
@@ -36,6 +37,32 @@ export function speak(text: string, rate = 0.95) {
   }
   utter.rate = rate
   synth.speak(utter)
+}
+
+// Server-side TTS (edge-tts) with browser TTS as fallback.
+let currentAudio: HTMLAudioElement | null = null
+
+export function stopAudio() {
+  if (currentAudio) {
+    currentAudio.pause()
+    currentAudio = null
+  }
+}
+
+export function speakChunk(chunkId: number, fallbackText: string) {
+  if (typeof window === 'undefined') return
+  stopAudio()
+  window.speechSynthesis?.cancel()
+  const audio = new Audio(`/api/chunks/${chunkId}/audio`)
+  currentAudio = audio
+  audio.onended = () => {
+    if (currentAudio === audio) currentAudio = null
+  }
+  audio.play().catch(() => {
+    if (currentAudio === audio) currentAudio = null
+    // 502 / network error → fall back to the browser voice
+    if (audio.error) speak(fallbackText)
+  })
 }
 
 // ------------------------------------------------------------- recorder ----

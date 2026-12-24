@@ -18,6 +18,8 @@ COPY backend/requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY backend/app ./app
+# content.json is exported locally; audio is served from TOS CDN (302), not baked into the image
+COPY backend/content.json ./content.json
 COPY --from=frontend /app/frontend/dist /app/frontend/dist
 
 EXPOSE 8000

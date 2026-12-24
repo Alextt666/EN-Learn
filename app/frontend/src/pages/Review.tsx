@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, post } from '../api'
-import { speak } from '../hooks'
+import { speakChunk } from '../hooks'
 import type { ReviewCard } from '../types'
 
 const GRADES = [
@@ -68,7 +68,7 @@ export default function Review() {
         e.preventDefault()
         if (!revealed) {
           setRevealed(true)
-          speak(current.en)
+          speakChunk(current.chunk_id, current.en)
         }
         return
       }
@@ -138,7 +138,7 @@ export default function Review() {
                 className="btn btn-primary btn-block btn-lg"
                 onClick={() => {
                   setRevealed(true)
-                  speak(current.en)
+                  speakChunk(current.chunk_id, current.en)
                 }}
               >
                 显示答案（空格）
@@ -146,7 +146,7 @@ export default function Review() {
             ) : (
               <div className="flash-answer">
                 <div className="flash-en">{current.en}</div>
-                <button className="btn btn-ghost btn-sm" onClick={() => speak(current.en)}>
+                <button className="btn btn-ghost btn-sm" onClick={() => speakChunk(current.chunk_id, current.en)}>
                   🔊 再听一遍
                 </button>
                 <div className="grade-grid">

@@ -35,6 +35,7 @@ CREATE TABLE IF NOT EXISTS chunks (
   zh TEXT NOT NULL DEFAULT '',
   tip TEXT NOT NULL DEFAULT '',
   archived INTEGER NOT NULL DEFAULT 0,
+  audio_file TEXT NOT NULL DEFAULT '',
   created_at TEXT NOT NULL
 );
 
@@ -141,6 +142,9 @@ def db():
 def init_db() -> None:
     with db() as conn:
         conn.executescript(SCHEMA)
+        cols = {r["name"] for r in conn.execute("PRAGMA table_info(chunks)").fetchall()}
+        if "audio_file" not in cols:
+            conn.execute("ALTER TABLE chunks ADD COLUMN audio_file TEXT NOT NULL DEFAULT ''")
 
 
 def get_setting(conn: sqlite3.Connection, key: str, default: str | None = None) -> str | None:

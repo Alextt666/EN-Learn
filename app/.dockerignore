@@ -3,6 +3,8 @@
 data
 backend/.venv
 backend/data
+backend/models
+backend/tts_assets
 backend/.pytest_cache
 **/__pycache__
 frontend/node_modules

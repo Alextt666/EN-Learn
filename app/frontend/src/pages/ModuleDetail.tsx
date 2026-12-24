@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api, del, post } from '../api'
-import { speak } from '../hooks'
+import { speakChunk } from '../hooks'
 import type { Chunk, Module } from '../types'
 
 export default function ModuleDetail() {
@@ -119,7 +119,7 @@ export default function ModuleDetail() {
                 </div>
               </div>
               <div className="chunk-actions">
-                <button className="icon-btn" title="朗读" onClick={() => speak(c.en)}>
+                <button className="icon-btn" title="朗读" onClick={() => speakChunk(c.id, c.en)}>
                   🔊
                 </button>
                 <button className="icon-btn" title="归档" onClick={() => archive(c.id)}>

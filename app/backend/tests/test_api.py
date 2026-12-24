@@ -1,5 +1,6 @@
 """API smoke tests against a temporary data directory."""
 
+import asyncio
 import os
 import tempfile
 
@@ -8,6 +9,8 @@ import pytest
 # Point the app at a throwaway data dir before importing app modules.
 _tmp = tempfile.mkdtemp(prefix="speak10-test-")
 os.environ["DATA_DIR"] = _tmp
+os.environ["TTS_DIR"] = os.path.join(_tmp, "tts")
+os.environ["TTS_CDN_PREFIX"] = ""
 os.environ["APP_PASSWORD"] = "test-pass"
 
 from fastapi.testclient import TestClient  # noqa: E402
@@ -45,6 +48,11 @@ def test_full_learning_loop(client):
     data = r.json()
     assert data["module"]["code"] == "G1"
     assert len(data["chunks"]) == 9
+
+    # every module in the roadmap has content seeded
+    mods = client.get("/api/modules").json()["modules"]
+    assert len(mods) == 13
+    assert all(m["chunk_count"] >= 9 for m in mods), [(m["code"], m["chunk_count"]) for m in mods]
 
     # today + steps
     r = client.get("/api/today")
@@ -129,9 +137,83 @@ def test_full_learning_loop(client):
     # advance module
     r = client.post("/api/modules/next")
     assert r.json()["module"]["code"] == "G2"
-    assert client.get("/api/modules/active").json()["module"]["code"] == "G2"
+    active = client.get("/api/modules/active").json()
+    assert active["module"]["code"] == "G2"
+    assert len(active["chunks"]) == 10
+
+    # an old DB whose modules were seeded without chunks gets filled on startup
+    from app.db import db
+    from app.seed import seed_missing_chunks
+
+    with db() as conn:
+        conn.execute("DELETE FROM chunks WHERE module_id = ?", (active["module"]["id"],))
+    assert len(client.get("/api/modules/active").json()["chunks"]) == 0
+    seed_missing_chunks()
+    assert len(client.get("/api/modules/active").json()["chunks"]) == 10
 
     # progress
     p = client.get("/api/progress").json()
     assert p["stats"]["modules_done"] == 1
     assert len(p["results"]) == 1
+
+
+def test_chunk_audio_serves_pre_generated_file(client, monkeypatch):
+    _login(client)
+    from app import tts
+
+    async def fake_edge(text: str) -> bytes:
+        return b"fake-mp3-bytes"
+
+    monkeypatch.setattr(tts, "synthesize_edge", fake_edge)
+    chunks = client.get("/api/modules/active").json()["chunks"]
+    with_blank = next(c for c in chunks if "___" in c["en"])
+    plain = next(c for c in chunks if "___" not in c["en"])
+
+    path, provider = asyncio.run(tts.generate_audio(with_blank["en"], "edge"))
+    assert provider == "edge" and path.suffix == ".mp3"
+
+    r = client.get(f"/api/chunks/{with_blank['id']}/audio")
+    assert r.status_code == 200
+    assert r.headers["content-type"].startswith("audio/mpeg")
+    assert r.content == b"fake-mp3-bytes"
+
+    # 未生成的语块返回 404，前端会回退浏览器 TTS（服务端不生成）
+    r2 = client.get(f"/api/chunks/{plain['id']}/audio")
+    assert r2.status_code == 404
+
+
+def test_chunk_audio_redirects_to_cdn_when_not_local(client, monkeypatch):
+    _login(client)
+    from app import tts
+
+    monkeypatch.setattr(tts, "CDN_PREFIX", "tos_beijing/magic_cut/client-mixed-shear/audio/20261224en/")
+    chunks = client.get("/api/modules/active").json()["chunks"]
+    plain = next(c for c in chunks if "___" not in c["en"])
+    r = client.get(f"/api/chunks/{plain['id']}/audio", follow_redirects=False)
+    assert r.status_code == 302
+    assert r.headers["location"].startswith(
+        "https://mojian-tos.mobgi.com/tos_beijing/magic_cut/client-mixed-shear/audio/20261224en/"
+    )
+
+
+def test_generate_audio_falls_back_to_kokoro(monkeypatch):
+    from app import tts
+
+    async def edge_down(text: str) -> bytes:
+        raise tts.TTSUnavailable("edge down")
+
+    def fake_kokoro(text: str) -> bytes:
+        return b"RIFF-fake-wav"
+
+    monkeypatch.setattr(tts, "synthesize_edge", edge_down)
+    monkeypatch.setattr(tts, "synthesize_kokoro", fake_kokoro)
+
+    text = "Fallback test sentence ___ ."
+    path, provider = asyncio.run(tts.generate_audio(text, "auto"))
+    assert provider == "kokoro"
+    assert path.suffix == ".wav"
+    assert tts.find_audio(text) == path
+    assert tts.normalize_text(text) == "Fallback test sentence blank ."
+    # 再次生成直接命中缓存
+    again, used = asyncio.run(tts.generate_audio(text, "edge"))
+    assert used == "kokoro" and again == path

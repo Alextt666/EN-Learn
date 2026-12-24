@@ -1,6 +1,9 @@
 backend/.venv
 backend/data
+backend/models
+backend/tts_assets
 backend/.smoke-data
+backend/.tts-check
 backend/.pytest_cache
 **/__pycache__
 frontend/node_modules
