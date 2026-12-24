@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, post } from '../api'
 import Countdown from '../components/Countdown'
+import Loading from '../components/Loading'
 import { speakChunk, useRecorder } from '../hooks'
 import type { Chunk, DailyLog, Module, TodayData } from '../types'
 
@@ -247,7 +248,11 @@ export default function Today() {
   }
 
   if (!data) {
-    return <div className="page"><div className="muted">加载中…</div></div>
+    return (
+      <div className="page">
+        <Loading minHeight={320} />
+      </div>
+    )
   }
 
   const module = data.module

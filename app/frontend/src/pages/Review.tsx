@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, post } from '../api'
+import Loading from '../components/Loading'
 import { speakChunk } from '../hooks'
 import type { ReviewCard } from '../types'
 
@@ -151,7 +152,7 @@ export default function Review() {
       {error && <div className="error">{error}</div>}
       {notice && <div className="banner banner-amber">{notice}</div>}
 
-      {loading && <div className="muted">加载中…</div>}
+      {loading && <Loading />}
 
       {!loading && !current && (
         <div className="card empty-card">

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api } from '../api'
+import Loading from '../components/Loading'
 import { shortDate, verdictTone } from '../lib'
 import type { ProgressData, Recording } from '../types'
 
@@ -23,7 +24,7 @@ export default function Progress() {
   if (!data) {
     return (
       <div className="page">
-        {error ? <div className="error">{error}</div> : <div className="muted">加载中…</div>}
+        {error ? <div className="error">{error}</div> : <Loading minHeight={320} />}
       </div>
     )
   }

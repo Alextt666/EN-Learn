@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { api } from './api'
+import Loading from './components/Loading'
 import { applyMode, getStoredMode, saveMode, type ResolvedTheme, type ThemeMode } from './theme'
 import Inbox from './pages/Inbox'
 import Login from './pages/Login'
@@ -117,7 +118,11 @@ export default function App() {
   }, [])
 
   if (auth === 'loading') {
-    return <div className="center-screen muted">加载中…</div>
+    return (
+      <div className="center-screen">
+        <Loading />
+      </div>
+    )
   }
   if (auth === 'out') {
     return <Login onSuccess={() => setAuth('in')} />

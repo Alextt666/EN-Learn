@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { api, post } from '../api'
+import Loading, { LoadingOverlay } from '../components/Loading'
 import type { Module } from '../types'
 
 const STATUS_LABEL: Record<string, string> = {
@@ -281,7 +282,7 @@ export default function Modules() {
 
       {error && <div className="error">{error}</div>}
       {notice && <div className="banner banner-green">{notice}</div>}
-      {loading && <div className="muted">加载中…</div>}
+      {loading && <Loading minHeight={300} />}
       <div className="module-list" ref={listRef}>
         {modules.map((m) =>
           dragId === m.id ? (
@@ -344,6 +345,8 @@ export default function Modules() {
           ),
         )}
       </div>
+
+      <LoadingOverlay show={switchingId !== null} label="切换中…" />
 
       {dragModule &&
         createPortal(

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api, del, post } from '../api'
+import Loading from '../components/Loading'
 import { speakChunk } from '../hooks'
 import type { Chunk, Module, User } from '../types'
 
@@ -66,7 +67,7 @@ export default function ModuleDetail() {
         <Link className="link" to="/modules">
           ← 全部模块
         </Link>
-        {error ? <div className="error">{error}</div> : <div className="muted">加载中…</div>}
+        {error ? <div className="error">{error}</div> : <Loading minHeight={300} />}
       </div>
     )
   }
