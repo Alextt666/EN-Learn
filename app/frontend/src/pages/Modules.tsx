@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { api, post } from '../api'
 import type { Module } from '../types'
@@ -27,6 +28,7 @@ export default function Modules() {
   const pointerRef = useRef({ x: 0, y: 0 })
   const rafRef = useRef<number | null>(null)
   const ghostRef = useRef<HTMLDivElement | null>(null)
+  const listRef = useRef<HTMLDivElement | null>(null)
   const cardRefs = useRef(new Map<number, HTMLDivElement>())
   const flipFromRef = useRef<Map<number, number> | null>(null)
   const moveFrameRef = useRef<() => void>(() => {})
@@ -77,26 +79,25 @@ export default function Modules() {
     const id = dragIdRef.current
     if (id == null) return
     const { x, y } = pointerRef.current
+    const listEl = listRef.current
+    if (!listEl) return
 
-    // floating ghost follows the pointer (direct DOM write, no React render)
-    const ghost = ghostRef.current
-    if (ghost) {
-      ghost.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -130%)`
-    }
+    // auto-scroll near viewport edges (kept small so the page stays smooth)
+    if (y < 90) window.scrollBy(0, -12)
+    else if (y > window.innerHeight - 90) window.scrollBy(0, 12)
 
-    // auto-scroll near viewport edges
-    if (y < 90) window.scrollBy(0, -14)
-    else if (y > window.innerHeight - 90) window.scrollBy(0, 14)
-
-    // insertion index: compare pointer Y with the midpoints of the real cards
-    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-module-id]'))
-    const tops = new Map<number, number>()
+    // Insertion index from layout offsets (offsetTop ignores FLIP transforms and
+    // is relative to .module-list, so page scrolling doesn't disturb it).
+    const listTop = listEl.getBoundingClientRect().top
+    const cards = Array.from(listEl.querySelectorAll<HTMLElement>('[data-module-id]'))
+    const offsets = new Map<number, number>()
     let insertAt = 0
     for (const el of cards) {
       const cardId = Number(el.dataset.moduleId)
-      const rect = el.getBoundingClientRect()
-      tops.set(cardId, rect.top)
-      if (y > rect.top + rect.height / 2) insertAt += 1
+      const top = el.offsetTop
+      offsets.set(cardId, top)
+      const mid = listTop + top + el.offsetHeight / 2
+      if (y > mid) insertAt += 1
       else break
     }
 
@@ -107,7 +108,7 @@ export default function Modules() {
     const target = Math.max(0, Math.min(insertAt, rest.length))
     if (from === target) return
 
-    flipFromRef.current = tops
+    flipFromRef.current = offsets
     const next = [...rest]
     next.splice(target, 0, prev[from])
     setModules(next)
@@ -122,7 +123,7 @@ export default function Modules() {
     const moved: { el: HTMLDivElement; dy: number }[] = []
     cardRefs.current.forEach((el, id) => {
       const oldTop = from.get(id)
-      const newTop = el.getBoundingClientRect().top
+      const newTop = el.offsetTop
       if (oldTop !== undefined && Math.abs(oldTop - newTop) > 0.5) {
         moved.push({ el, dy: oldTop - newTop })
       }
@@ -181,8 +182,24 @@ export default function Modules() {
     setDragId(m.id)
     document.body.classList.add('dragging-active')
 
+    // keep pointer events coming even after the dragged card unmounts
+    try {
+      document.body.setPointerCapture(e.pointerId)
+    } catch {
+      // ignore browsers that don't allow capture here
+    }
+    const preventTouch = (ev: TouchEvent) => {
+      ev.preventDefault()
+    }
+    document.addEventListener('touchmove', preventTouch, { passive: false })
+
     const onMove = (ev: PointerEvent) => {
       pointerRef.current = { x: ev.clientX, y: ev.clientY }
+      // move the floating ghost immediately (direct DOM write, no React render)
+      const ghost = ghostRef.current
+      if (ghost) {
+        ghost.style.transform = `translate3d(${ev.clientX}px, ${ev.clientY}px, 0) translate(-50%, -130%)`
+      }
       if (rafRef.current == null) {
         rafRef.current = requestAnimationFrame(() => moveFrameRef.current())
       }
@@ -191,6 +208,7 @@ export default function Modules() {
       window.removeEventListener('pointermove', onMove)
       window.removeEventListener('pointerup', onUp)
       window.removeEventListener('pointercancel', onUp)
+      document.removeEventListener('touchmove', preventTouch)
       if (rafRef.current != null) {
         cancelAnimationFrame(rafRef.current)
         rafRef.current = null
@@ -264,7 +282,7 @@ export default function Modules() {
       {error && <div className="error">{error}</div>}
       {notice && <div className="banner banner-green">{notice}</div>}
       {loading && <div className="muted">加载中…</div>}
-      <div className="module-list">
+      <div className="module-list" ref={listRef}>
         {modules.map((m) =>
           dragId === m.id ? (
             <div
@@ -327,19 +345,21 @@ export default function Modules() {
         )}
       </div>
 
-      {dragModule && (
-        <div
-          ref={ghostRef}
-          className="drag-ghost"
-          style={{
-            transform: `translate3d(${pointerRef.current.x}px, ${pointerRef.current.y}px, 0) translate(-50%, -130%)`,
-          }}
-          aria-hidden="true"
-        >
-          <span className="chip">{dragModule.code}</span>
-          <span className="drag-ghost-title">{dragModule.title}</span>
-        </div>
-      )}
+      {dragModule &&
+        createPortal(
+          <div
+            ref={ghostRef}
+            className="drag-ghost"
+            style={{
+              transform: `translate3d(${pointerRef.current.x}px, ${pointerRef.current.y}px, 0) translate(-50%, -130%)`,
+            }}
+            aria-hidden="true"
+          >
+            <span className="chip">{dragModule.code}</span>
+            <span className="drag-ghost-title">{dragModule.title}</span>
+          </div>,
+          document.body,
+        )}
     </div>
   )
 }
