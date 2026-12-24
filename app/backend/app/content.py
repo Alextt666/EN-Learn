@@ -49,6 +49,8 @@ def sync_content_file() -> bool:
                 str(mod.get("material_title") or ""),
                 str(mod.get("material_url") or ""),
                 str(mod.get("material_note") or ""),
+                str(mod.get("material_text") or ""),
+                str(mod.get("material_audio") or ""),
                 str(mod.get("speaking_prompt") or ""),
                 str(mod.get("writing_prompt") or ""),
                 str(mod.get("roleplay_prompt") or ""),
@@ -59,6 +61,7 @@ def sync_content_file() -> bool:
                     """UPDATE modules
                        SET domain=?, title=?, goal=?, week_no=?,
                            material_title=?, material_url=?, material_note=?,
+                           material_text=?, material_audio=?,
                            speaking_prompt=?, writing_prompt=?, roleplay_prompt=?
                        WHERE id=?""",
                     (*meta, module_id),
@@ -69,8 +72,9 @@ def sync_content_file() -> bool:
                 cur = conn.execute(
                     """INSERT INTO modules(code, domain, title, goal, week_no, status,
                            material_title, material_url, material_note,
+                           material_text, material_audio,
                            speaking_prompt, writing_prompt, roleplay_prompt, created_at)
-                       VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                       VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                     (code, *meta[:4], status, *meta[4:], now),
                 )
                 module_id = cur.lastrowid

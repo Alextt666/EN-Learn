@@ -6,6 +6,7 @@
 """
 
 from .db import db, now_iso
+from .materials import MATERIAL_SCRIPTS
 
 MODULES = [
     {
@@ -341,9 +342,9 @@ def seed_if_empty() -> None:
             status = "active" if idx == 0 else "planned"
             cur = conn.execute(
                 """INSERT INTO modules(code, domain, title, goal, week_no, status,
-                       material_title, material_note, speaking_prompt, writing_prompt,
+                       material_title, material_note, material_text, speaking_prompt, writing_prompt,
                        roleplay_prompt, created_at)
-                   VALUES(?,?,?,?,?,?,?,?,?,?,?,?)""",
+                   VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                 (
                     mod["code"],
                     mod["domain"],
@@ -353,6 +354,7 @@ def seed_if_empty() -> None:
                     status,
                     mod["material_title"],
                     mod["material_note"],
+                    MATERIAL_SCRIPTS.get(mod["code"], ""),
                     mod["speaking_prompt"],
                     mod["writing_prompt"],
                     mod["roleplay_prompt"],
@@ -360,6 +362,20 @@ def seed_if_empty() -> None:
                 ),
             )
             _insert_chunks(conn, cur.lastrowid, mod["chunks"], now)
+
+
+def fill_material_scripts() -> int:
+    """Fill material_text for modules that don't have a script yet (existing DBs)."""
+    updated = 0
+    with db() as conn:
+        for code, text in MATERIAL_SCRIPTS.items():
+            cur = conn.execute(
+                "UPDATE modules SET material_text = ? WHERE code = ? "
+                "AND (material_text IS NULL OR material_text = '')",
+                (text, code),
+            )
+            updated += cur.rowcount
+    return updated
 
 
 def seed_missing_chunks() -> None:

@@ -24,6 +24,7 @@ function StepDone({ done, onDone }: { done: boolean; onDone: () => void }) {
 }
 
 function ListenBody({ module, done, onDone }: { module: Module; done: boolean; onDone: () => void }) {
+  const [showText, setShowText] = useState(false)
   return (
     <div className="stack">
       <div>
@@ -35,6 +36,24 @@ function ListenBody({ module, done, onDone }: { module: Module; done: boolean; o
         )}
         <p className="muted small">{module.material_note}</p>
       </div>
+      {module.material_audio && (
+        <>
+          <audio
+            className="audio"
+            controls
+            preload="none"
+            src={`/api/modules/${module.id}/material-audio`}
+          />
+          <div className="btn-row">
+            <button className="btn btn-ghost btn-sm" onClick={() => setShowText((s) => !s)}>
+              {showText ? '隐藏原文' : '显示原文'}
+            </button>
+          </div>
+          {showText && module.material_text && (
+            <div className="prompt-box material-text">{module.material_text}</div>
+          )}
+        </>
+      )}
       <Countdown seconds={180} onDone={done ? undefined : onDone} />
       <StepDone done={done} onDone={onDone} />
     </div>

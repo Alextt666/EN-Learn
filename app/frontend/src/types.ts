@@ -9,6 +9,8 @@ export interface Module {
   material_title: string
   material_url: string
   material_note: string
+  material_text: string
+  material_audio: string
   speaking_prompt: string
   writing_prompt: string
   roleplay_prompt: string

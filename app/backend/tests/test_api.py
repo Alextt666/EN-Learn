@@ -232,6 +232,20 @@ def test_remember_login_cookie_and_renewal(client):
     _login(client)  # restore the normal test cookie
 
 
+def test_material_audio_redirects_to_cdn(client, monkeypatch):
+    _login(client)
+    from app import tts
+
+    monkeypatch.setattr(tts, "CDN_PREFIX", "tos_beijing/magic_cut/client-mixed-shear/audio/20261224en/")
+    mod = client.get("/api/modules/active").json()["module"]
+    assert mod["material_text"], "listening script should be synced"
+    r = client.get(f"/api/modules/{mod['id']}/material-audio", follow_redirects=False)
+    assert r.status_code == 302
+    assert r.headers["location"].startswith(
+        "https://mojian-tos.mobgi.com/tos_beijing/magic_cut/client-mixed-shear/audio/20261224en/"
+    )
+
+
 def test_generate_audio_falls_back_to_kokoro(monkeypatch):
     from app import tts
 

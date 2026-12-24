@@ -21,6 +21,8 @@ CREATE TABLE IF NOT EXISTS modules (
   material_title TEXT NOT NULL DEFAULT '',
   material_url TEXT NOT NULL DEFAULT '',
   material_note TEXT NOT NULL DEFAULT '',
+  material_text TEXT NOT NULL DEFAULT '',
+  material_audio TEXT NOT NULL DEFAULT '',
   speaking_prompt TEXT NOT NULL DEFAULT '',
   writing_prompt TEXT NOT NULL DEFAULT '',
   roleplay_prompt TEXT NOT NULL DEFAULT '',
@@ -145,6 +147,10 @@ def init_db() -> None:
         cols = {r["name"] for r in conn.execute("PRAGMA table_info(chunks)").fetchall()}
         if "audio_file" not in cols:
             conn.execute("ALTER TABLE chunks ADD COLUMN audio_file TEXT NOT NULL DEFAULT ''")
+        mod_cols = {r["name"] for r in conn.execute("PRAGMA table_info(modules)").fetchall()}
+        for col in ("material_text", "material_audio"):
+            if col not in mod_cols:
+                conn.execute(f"ALTER TABLE modules ADD COLUMN {col} TEXT NOT NULL DEFAULT ''")
 
 
 def get_setting(conn: sqlite3.Connection, key: str, default: str | None = None) -> str | None:

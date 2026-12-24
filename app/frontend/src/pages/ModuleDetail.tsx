@@ -95,6 +95,15 @@ export default function ModuleDetail() {
           </a>
         )}
         <div className="muted small">{module.material_note}</div>
+        {module.material_audio && (
+          <audio
+            className="audio"
+            controls
+            preload="none"
+            src={`/api/modules/${module.id}/material-audio`}
+          />
+        )}
+        {module.material_text && <div className="prompt-box material-text">{module.material_text}</div>}
       </div>
 
       <div className="card">

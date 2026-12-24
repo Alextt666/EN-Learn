@@ -224,6 +224,32 @@ def get_chunk_audio(chunk_id: int):
     raise HTTPException(status_code=404, detail="该语块还没有生成音频")
 
 
+@protected.get("/modules/{module_id}/material-audio")
+def get_material_audio(module_id: int):
+    """Serve the module's listening material audio: local file or 302 to TOS CDN."""
+    with db() as conn:
+        row = conn.execute(
+            "SELECT id, material_text, material_audio FROM modules WHERE id = ?", (module_id,)
+        ).fetchone()
+    if not row:
+        raise HTTPException(status_code=404, detail="模块不存在")
+    headers = {"Cache-Control": "private, max-age=86400"}
+    audio_file = row["material_audio"] or ""
+    if audio_file:
+        safe_name = Path(audio_file).name
+        local = tts.TTS_DIR / safe_name
+        if local.is_file() and local.stat().st_size > 0:
+            media_type = tts.MIME_BY_SUFFIX.get(local.suffix, "application/octet-stream")
+            return FileResponse(local, media_type=media_type, headers=headers)
+        if tts.CDN_PREFIX:
+            return RedirectResponse(tts.cdn_url_for_file(safe_name), status_code=302, headers=headers)
+    if row["material_text"] and tts.CDN_PREFIX:
+        url = tts.cdn_audio_url(row["material_text"])
+        if url:
+            return RedirectResponse(url, status_code=302, headers=headers)
+    raise HTTPException(status_code=404, detail="该模块还没有听力材料音频")
+
+
 @protected.post("/modules/next")
 def advance_module():
     with db() as conn:

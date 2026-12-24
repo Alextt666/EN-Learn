@@ -414,6 +414,14 @@ export default function Weekly() {
               </a>
             )}
             <div className="muted small">{module.material_note}</div>
+            {module.material_audio && (
+              <audio
+                className="audio"
+                controls
+                preload="none"
+                src={`/api/modules/${module.id}/material-audio`}
+              />
+            )}
           </div>
           <div className="field-label">答对几题？</div>
           <ScoreSeg
